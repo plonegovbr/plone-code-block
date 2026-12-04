@@ -1,277 +1,129 @@
-# Code Block for Volto (@plonegovbr/volto-code-block)
+# Code Block for Plone (plone-code-block)
 
-Add-on with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plone.org) projects with [Volto](https://github.com/plone/volto).
+Add-ons with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plone.org) projects, for both [Volto](https://github.com/plone/volto) and [Plone Aurora](https://github.com/plone/aurora).
 
-[![npm](https://img.shields.io/npm/v/@plonegovbr/volto-code-block)](https://www.npmjs.com/package/@plonegovbr/volto-code-block)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/)
 [![CI](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml)
+[![Storybook](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/)
+
+**plone-code-block** is a monorepo that ships three npm packages, released together in the same version.
+A site installs the add-on of its frontend, Volto or Plone Aurora, which brings the shared core with it.
+Both add-ons store the same block data, so a page written in one frontend shows the same in the other.
+
+| Package | Registry | Description |
+| --- | --- | --- |
+| [`@plonegovbr/volto-code-block`](https://github.com/plonegovbr/plone-code-block/tree/main/packages/volto-code-block) | [npm](https://www.npmjs.com/package/@plonegovbr/volto-code-block) | Volto add-on: blocks, settings and layout |
+| [`@plonegovbr/aurora-code-block`](https://github.com/plonegovbr/plone-code-block/tree/main/packages/aurora-code-block) | [npm](https://www.npmjs.com/package/@plonegovbr/aurora-code-block) | Plone Aurora add-on: blocks, settings and layout |
+| [`@plonegovbr/code-block-core`](https://github.com/plonegovbr/plone-code-block/tree/main/packages/code-block-core) | [npm](https://www.npmjs.com/package/@plonegovbr/code-block-core) | Host-neutral code editor, syntax highlighter, Mermaid diagram and GitHub Gist views shared by both add-ons |
 
 ## Features
 
-- **Code Block** (`codeBlock`): source code with syntax highlighting, line numbers and a caption.
-- **Mermaid Diagram** (`mermaidBlock`): diagrams rendered from their text definition.
-- **Gist Block** (`gistBlock`): embedded GitHub Gists.
+- **Code Block / Code Snippet** (`codeBlock`): source code with syntax highlighting, line numbers, a copy button and a caption.
+- **Mermaid Diagram** (`mermaidBlock`): diagrams rendered from their text definition, with a live preview while editing.
+- **Gist Block** (`gistBlock`): embedded GitHub Gists, whole or one of their files.
 
-All blocks are also available inside the grid and accordion blocks, and they are documented for the [`@blocks-schema` endpoint](https://6.docs.plone.org/volto/reference/blocks-schema-endpoint.html) of Volto 19.6 and later.
+No backend add-on is required.
 
-## Screenshots
+### Screenshots
 
-### Code Block with Dark style
+#### Code Block with Dark style
 
-<img alt="Screenshot" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-dark.png" width="500" />
+<img alt="Code Block with Dark style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-dark.png" width="500" />
 
-### Code Block with Light style
+#### Code Block with Light style
 
-<img alt="Screenshot" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-light.png" width="500" />
+<img alt="Code Block with Light style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-light.png" width="500" />
 
-## Examples
-
-@plonegovbr/volto-code-block can be seen in action at the following sites:
-
-- [Plone Brasil](https://plone.org.br)
-
-You can also check its [Storybook](https://plonegovbr.github.io/plone-code-block/).
-
-## Configuration
-
-### Languages
-
-The languages offered in the block settings are in `config.settings.codeBlock.languages`. Each item is an object containing:
-
-- `label`: Friendly name for the language, for example `Python`.
-- `language`: Reference to the `prismjs` language component.
-
-To change them, start from the existing languages in the configuration of your project or add-on. The Mermaid block needs the `mermaid` language for its syntax highlighting, and languages with no grammar are shown as plain text. For example, this adds Markdown highlighting, which is not loaded by default:
-
-```typescript
-import type { ConfigType } from '@plone/registry';
-import { languages } from '@plonegovbr/volto-code-block';
-import type { CodeBlockSettings } from '@plonegovbr/volto-code-block/helpers/languages';
-
-import 'prismjs/components/prism-markdown';
-
-const applyConfig = (config: ConfigType) => {
-  const settings = config.settings.codeBlock as CodeBlockSettings;
-
-  config.settings.codeBlock = {
-    languages: {
-      ...settings.languages,
-      markdown: { label: 'Markdown', language: languages.markdown },
-    },
-  };
-
-  return config;
-};
-
-export default applyConfig;
-```
-
-### Defaults
-
-`config.blocks.blocksConfig.codeBlock` sets the language and the style used when a block has none:
-
-- `defaultLanguage`: `python`
-- `defaultStyle`: `dark`
+You can also explore the components and guides in the [Storybook](https://plonegovbr.github.io/plone-code-block/).
 
 ## Installation
 
-This add-on is developed and tested with Volto 19.6. The `@blocks-schema` endpoint, which serves the documentation of its blocks, requires Volto 19.6.0 or later.
-
-Add `@plonegovbr/volto-code-block` to the `dependencies` and `addons` keys of your `package.json`:
-
-```json
-"addons": [
-    "@plonegovbr/volto-code-block"
-],
-"dependencies": {
-    "@plonegovbr/volto-code-block": "*"
-}
-```
-
-Install the dependencies and start Volto. From the `frontend` folder of your project, run:
-
-```shell
-make install
-make start
-```
-
-Or, from the root of your project, run:
-
-```shell
-make frontend-install
-make frontend-start
-```
-
-## Test installation
-
-Visit http://localhost:3000/ in a browser, log in, edit a page, and add a **Code Block**, **Mermaid Diagram** or **Gist Block** from the text group of the block chooser.
-
+- For **Volto**, see [`packages/volto-code-block/README.md`](https://github.com/plonegovbr/plone-code-block/blob/main/packages/volto-code-block/README.md).
+- For **Plone Aurora**, see [`packages/aurora-code-block/README.md`](https://github.com/plonegovbr/plone-code-block/blob/main/packages/aurora-code-block/README.md).
 
 ## Development
 
-The development of this add-on is done in isolation using pnpm workspaces, `mrs-developer` and a checkout of Volto core.
-For this reason, it only works with pnpm.
-
-
-### Prerequisites ✅
-
--   An [operating system](https://6.docs.plone.org/install/create-project-cookieplone.html#prerequisites-for-installation) that runs all the requirements mentioned.
--   [nvm](https://6.docs.plone.org/install/create-project-cookieplone.html#nvm)
--   [Node.js and pnpm](https://6.docs.plone.org/install/create-project.html#node-js) 24
--   [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
--   [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
--   [Docker](https://docs.docker.com/get-started/get-docker/) (optional)
-
-### Installation 🔧
-
-1.  Clone this repository, then change your working directory.
-
-    ```shell
-    git clone git@github.com:plonegovbr/plone-code-block.git
-    cd plone-code-block
-    ```
-
-2.  Install this code base.
-
-    ```shell
-    make install
-    ```
-
-
-### Make convenience commands
-
-Run `make help` to list the available commands.
+### Repository structure
 
 ```text
-help                             Show this help
-clean                            Clean environment
-install                          Installs the add-on in a development environment
-start                            Starts Volto, allowing reloading of the add-on during development
-build                            Build a production bundle for distribution of the project with the add-on
-build-deps                       Build dependencies
-i18n                             Sync i18n
-ci-i18n                          Check if i18n is not synced
-format                           Format codebase
-lint                             Lint, or catch and remove problems, in code base
-typecheck                        Type check the add-on with tsc
-release                          Release the add-on on npmjs.org
-release-dry-run                  Dry-run the release of the add-on on npmjs.org
-test                             Run unit tests
-ci-test                          Run unit tests in CI
-backend-docker-start             Starts a Docker-based backend for development
-storybook-start                  Start Storybook server on port 6006
-storybook-build                  Build Storybook
-acceptance-frontend-dev-start    Start acceptance frontend in development mode
-acceptance-frontend-prod-start   Start acceptance frontend in production mode
-acceptance-backend-start         Start backend acceptance server
-ci-acceptance-backend-start      Start backend acceptance server in headless mode for CI
-install-acceptance               Install the Playwright browsers used by the acceptance tests
-acceptance-test                  Start the acceptance tests in interactive (UI) mode
-ci-acceptance-test               Run the acceptance tests in headless mode for CI
+plone-code-block/
+├── backend/                     # Demo Plone backend with example content for /volto and /aurora
+├── volto/                       # Volto app to develop and test @plonegovbr/volto-code-block
+├── aurora/                      # Plone Aurora app to develop and test @plonegovbr/aurora-code-block
+└── packages/
+    ├── code-block-core/         # @plonegovbr/code-block-core
+    ├── volto-code-block/        # @plonegovbr/volto-code-block
+    └── aurora-code-block/       # @plonegovbr/aurora-code-block
 ```
 
-### Development environment set up
+### Prerequisites
 
-Install package requirements.
+- [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
+- [Node.js 24 and pnpm](https://6.docs.plone.org/install/create-project.html#node-js) (via Corepack)
+- [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
+- [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
+- [Docker](https://docs.docker.com/get-started/get-docker/) (optional, for acceptance tests and the local stack)
+
+### Installation
 
 ```shell
+git clone git@github.com:plonegovbr/plone-code-block.git
+cd plone-code-block
 make install
 ```
 
+You can also install each component on its own with `make backend-install`, `make volto-install`, and `make aurora-install`.
+
 ### Start developing
 
-Start the backend.
+Start the demo backend (serves the `/volto` and `/aurora` sites on http://localhost:8080):
 
 ```shell
-make backend-docker-start
+make backend-start
 ```
 
-In a separate terminal session, start the frontend.
+Then start one or both frontends in separate terminal sessions:
 
 ```shell
-make start
+make volto-start    # http://localhost:3000
+make aurora-start   # http://localhost:3100
 ```
 
-### Lint code
+To run the whole stack in Docker behind Traefik (`volto.plone-code-block.localhost` and `aurora.plone-code-block.localhost`), use `make stack-build` and `make stack-start`.
 
-Run ESlint, Prettier, Stylelint and the type check in analyze mode.
+### Storybook
 
 ```shell
-make lint
+make storybook-start
 ```
 
-### Format code
+It starts the Storybooks of both apps, and opens the Aurora app's at http://localhost:6106, which shows the Volto app's too: the guides, the core, and both add-ons.
+`make storybook-build` builds them composed in `.storybook-build`, and `make storybook-test` tests every story of that build (render, play functions, and accessibility).
 
-Run ESlint, Prettier, and Stylelint in fix mode.
+### Code quality and unit tests
 
 ```shell
-make format
+make format    # Auto-fix formatting (backend, volto, aurora)
+make lint      # Lint and type check (backend, volto, aurora)
+make test      # Run unit tests (backend, volto, aurora)
+make i18n      # Sync / check translations (volto, aurora)
 ```
 
-### Type check
+### Acceptance tests
 
-Run `tsc` on the add-on.
-
-```shell
-make typecheck
-```
-
-### i18n
-
-Extract the i18n messages to locales.
-
-```shell
-make i18n
-```
-
-### Unit tests
-
-Run unit tests.
-
-```shell
-make test
-```
-
-### Run acceptance tests
-
-The acceptance tests in `acceptance/tests` use [Playwright](https://playwright.dev/).
-The first time, install the browser.
-
-```shell
-make install-acceptance
-```
-
-Run each of the next steps in separate terminal sessions.
-
-In the first session, start the frontend in development mode.
-
-```shell
-make acceptance-frontend-dev-start
-```
-
-In the second session, start the backend acceptance server.
+Both frontends run Playwright acceptance tests against the same acceptance backend on port 55001:
 
 ```shell
 make acceptance-backend-start
+make acceptance-volto-dev-start    # or make acceptance-aurora-dev-start
+make acceptance-volto-test         # or make acceptance-aurora-test
 ```
 
-In the third session, start the Playwright interactive test runner.
-
-```shell
-make acceptance-test
-```
-
-To run the tests headless instead, use `make ci-acceptance-test`.
-
-## Documenting blocks
-
-Each block has a `docs.block.md` next to its schema, which Volto serves through the `@blocks-schema` endpoint.
-When you change the fields of a block, update this file too: `src/components/Blocks/docs.test.ts` fails when the documentation and the schema disagree.
+Run `make help` to list all available commands.
 
 ## License
 
 The project is licensed under the MIT license.
 
-## Credits and acknowledgements 🙏
+## Credits and acknowledgements
 
-Generated using [Cookieplone](https://github.com/plone/cookieplone), and aligned with [cookieplone-templates (feb3bcf)](https://github.com/plone/cookieplone-templates/commit/feb3bcf). A special thanks to all contributors and supporters!
+Generated using [Cookieplone](https://github.com/plone/cookieplone). A special thanks to all contributors and supporters!
