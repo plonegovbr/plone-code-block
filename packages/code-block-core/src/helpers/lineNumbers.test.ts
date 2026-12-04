@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { highlight, languages } from 'prismjs/components/prism-core';
-import '../config/settings';
+import { highlight, languages } from '../prism/languages';
 import { addLineMarkers } from './lineNumbers';
 
 const countMarkers = (html: string) =>

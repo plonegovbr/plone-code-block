@@ -27,9 +27,7 @@
   "addons": [],
   "theme": "",
   "dependencies": {
-    "mermaid": "10.8.0",
-    "prismjs": "1.30.0",
-    "react-gist": "1.2.4"
+    "@plonegovbr/code-block-core": "workspace:^"
   },
   "peerDependencies": {
     "react": "^18.2.0",

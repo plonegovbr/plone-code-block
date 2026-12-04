@@ -1,0 +1,577 @@
+/*
+ * Styles of the code, Mermaid and Gist blocks, shared by the Volto and the
+ * Plone Aurora add-ons. The hosts lay the blocks out: alignment, size and
+ * spacing are theirs.
+ *
+ * The code is in a `.code-block-wrapper`, with its color style, `.dark` or
+ * `.light`: the Prism themes below are scoped to it.
+ */
+
+/*
+ * Prism themes
+ */
+
+/* PrismJS 1.29.0
+https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+clike+javascript+bash+docker+json+less+markdown+nginx+python+jsx+tsx+regex+rest+sass+sql+typescript+yaml&plugins=line-numbers+toolbar+copy-to-clipboard */
+.code-block-wrapper.dark code[class*='language-'],
+.code-block-wrapper.dark pre[class*='language-'] {
+  background: 0 0;
+  caret-color: #fff;
+  color: #fff;
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  text-align: left;
+  text-shadow: 0 -0.1em 0.2em #000;
+  white-space: pre;
+  word-break: normal;
+  word-spacing: normal;
+  word-wrap: normal;
+}
+.code-block-wrapper.dark :not(pre) > code[class*='language-'],
+.code-block-wrapper.dark pre[class*='language-'] {
+  background: #141414;
+}
+.code-block-wrapper.dark pre[class*='language-'] {
+  overflow: auto;
+  padding: 1em;
+  border: 0.3em solid #545454;
+  border-radius: 0.5em;
+  margin: 0.5em 0;
+  box-shadow: 1px 1px 0.5em #000 inset;
+}
+.code-block-wrapper.dark pre[class*='language-']::-moz-selection {
+  background: #27292a;
+}
+.code-block-wrapper.dark pre[class*='language-']::selection {
+  background: #27292a;
+}
+.code-block-wrapper.dark code[class*='language-'] ::-moz-selection,
+.code-block-wrapper.dark code[class*='language-']::-moz-selection,
+.code-block-wrapper.dark pre[class*='language-'] ::-moz-selection,
+.code-block-wrapper.dark pre[class*='language-']::-moz-selection {
+  background: hsla(0, 0%, 93%, 0.15);
+  text-shadow: none;
+}
+.code-block-wrapper.dark code[class*='language-'] ::selection,
+.code-block-wrapper.dark code[class*='language-']::selection,
+.code-block-wrapper.dark pre[class*='language-'] ::selection,
+.code-block-wrapper.dark pre[class*='language-']::selection {
+  background: hsla(0, 0%, 93%, 0.15);
+  text-shadow: none;
+}
+.code-block-wrapper.dark :not(pre) > code[class*='language-'] {
+  padding: 0.15em 0.2em 0.05em;
+  border: 0.13em solid #545454;
+  border-radius: 0.3em;
+  box-shadow: 1px 1px 0.3em -0.1em #000 inset;
+  white-space: normal;
+}
+.code-block-wrapper.dark .token.cdata,
+.code-block-wrapper.dark .token.comment,
+.code-block-wrapper.dark .token.doctype,
+.code-block-wrapper.dark .token.prolog {
+  color: #777;
+}
+.code-block-wrapper.dark .token.punctuation {
+  opacity: 0.7;
+}
+.code-block-wrapper.dark .token.namespace {
+  opacity: 0.7;
+}
+.code-block-wrapper.dark .token.boolean,
+.code-block-wrapper.dark .token.deleted,
+.code-block-wrapper.dark .token.number,
+.code-block-wrapper.dark .token.tag {
+  color: #ce6849;
+}
+.code-block-wrapper.dark .token.builtin,
+.code-block-wrapper.dark .token.constant,
+.code-block-wrapper.dark .token.keyword,
+.code-block-wrapper.dark .token.property,
+.code-block-wrapper.dark .token.selector,
+.code-block-wrapper.dark .token.symbol {
+  color: #f9ed99;
+}
+.code-block-wrapper.dark .language-css .token.string,
+.code-block-wrapper.dark .style .token.string,
+.code-block-wrapper.dark .token.attr-name,
+.code-block-wrapper.dark .token.attr-value,
+.code-block-wrapper.dark .token.char,
+.code-block-wrapper.dark .token.entity,
+.code-block-wrapper.dark .token.inserted,
+.code-block-wrapper.dark .token.operator,
+.code-block-wrapper.dark .token.string,
+.code-block-wrapper.dark .token.url,
+.code-block-wrapper.dark .token.variable {
+  color: #909e6a;
+}
+.code-block-wrapper.dark .token.atrule {
+  color: #7385a5;
+}
+.code-block-wrapper.dark .token.important,
+.code-block-wrapper.dark .token.regex {
+  color: #e8c062;
+}
+.code-block-wrapper.dark .token.bold,
+.code-block-wrapper.dark .token.important {
+  font-weight: 700;
+}
+.code-block-wrapper.dark .token.italic {
+  font-style: italic;
+}
+.code-block-wrapper.dark .token.entity {
+  cursor: help;
+}
+.code-block-wrapper.dark .language-markup .token.attr-name,
+.code-block-wrapper.dark .language-markup .token.punctuation,
+.code-block-wrapper.dark .language-markup .token.tag {
+  color: #ac885c;
+}
+.code-block-wrapper.dark .token {
+  position: relative;
+  z-index: 1;
+}
+.code-block-wrapper.dark .line-highlight.line-highlight {
+  z-index: 0;
+  border-top: 1px dashed #545454;
+  border-bottom: 1px dashed #545454;
+  margin-top: 0.75em;
+  background: hsla(0, 0%, 33%, 0.25);
+  background: linear-gradient(
+    to right,
+    hsla(0, 0%, 33%, 0.1) 70%,
+    hsla(0, 0%, 33%, 0)
+  );
+}
+.code-block-wrapper.dark .line-highlight.line-highlight:before,
+.code-block-wrapper.dark .line-highlight.line-highlight[data-end]:after {
+  background-color: #8693a6;
+  color: #f4f1ef;
+}
+.code-block-wrapper.dark pre[class*='language-'].line-numbers {
+  position: relative;
+  padding-left: 3.8em;
+  counter-reset: linenumber;
+}
+.code-block-wrapper.dark pre[class*='language-'].line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+.code-block-wrapper.dark .line-numbers .line-numbers-rows {
+  position: absolute;
+  top: 0;
+  left: -3.8em;
+  width: 3em;
+  border-right: 1px solid #999;
+  font-size: 100%;
+  letter-spacing: -1px;
+  pointer-events: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.code-block-wrapper.dark .line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+.code-block-wrapper.dark .line-numbers-rows > span:before {
+  display: block;
+  padding-right: 0.8em;
+  color: #999;
+  content: counter(linenumber);
+  text-align: right;
+}
+.code-block-wrapper.dark div.code-toolbar {
+  position: relative;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar {
+  position: absolute;
+  z-index: 10;
+  top: 0.3em;
+  right: 0.2em;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.code-block-wrapper.dark div.code-toolbar:hover > .toolbar {
+  opacity: 1;
+}
+.code-block-wrapper.dark div.code-toolbar:focus-within > .toolbar {
+  opacity: 1;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item {
+  display: inline-block;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a {
+  cursor: pointer;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > button {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: 0 0;
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a,
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > button,
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > span {
+  padding: 0 0.5em;
+  border-radius: 0.5em;
+  background: rgba(224, 224, 224, 0.2);
+  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2);
+  color: #bbb;
+  font-size: 0.8em;
+}
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a:focus,
+.code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a:hover,
+.code-block-wrapper.dark
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > button:focus,
+.code-block-wrapper.dark
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > button:hover,
+.code-block-wrapper.dark
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > span:focus,
+.code-block-wrapper.dark
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > span:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PrismJS 1.29.0
+https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+css+clike+javascript+bash+docker+json+less+markdown+nginx+python+jsx+tsx+regex+rest+sass+sql+typescript+yaml&plugins=line-numbers+toolbar+copy-to-clipboard */
+.code-block-wrapper.light code[class*='language-'],
+.code-block-wrapper.light pre[class*='language-'] {
+  color: #657b83;
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  text-align: left;
+  white-space: pre;
+  word-break: normal;
+  word-spacing: normal;
+  word-wrap: normal;
+}
+.code-block-wrapper.light code[class*='language-'] ::-moz-selection,
+.code-block-wrapper.light code[class*='language-']::-moz-selection,
+.code-block-wrapper.light pre[class*='language-'] ::-moz-selection,
+.code-block-wrapper.light pre[class*='language-']::-moz-selection {
+  background: #073642;
+}
+.code-block-wrapper.light code[class*='language-'] ::selection,
+.code-block-wrapper.light code[class*='language-']::selection,
+.code-block-wrapper.light pre[class*='language-'] ::selection,
+.code-block-wrapper.light pre[class*='language-']::selection {
+  background: #073642;
+}
+.code-block-wrapper.light pre[class*='language-'] {
+  overflow: auto;
+  padding: 1em;
+  border-radius: 0.3em;
+  margin: 0.5em 0;
+}
+.code-block-wrapper.light :not(pre) > code[class*='language-'],
+.code-block-wrapper.light pre[class*='language-'] {
+  background-color: #fdf6e3;
+}
+.code-block-wrapper.light :not(pre) > code[class*='language-'] {
+  padding: 0.1em;
+  border-radius: 0.3em;
+}
+.code-block-wrapper.light .token.cdata,
+.code-block-wrapper.light .token.comment,
+.code-block-wrapper.light .token.doctype,
+.code-block-wrapper.light .token.prolog {
+  color: #93a1a1;
+}
+.code-block-wrapper.light .token.punctuation {
+  color: #586e75;
+}
+.code-block-wrapper.light .token.namespace {
+  opacity: 0.7;
+}
+.code-block-wrapper.light .token.boolean,
+.code-block-wrapper.light .token.constant,
+.code-block-wrapper.light .token.deleted,
+.code-block-wrapper.light .token.number,
+.code-block-wrapper.light .token.property,
+.code-block-wrapper.light .token.symbol,
+.code-block-wrapper.light .token.tag {
+  color: #268bd2;
+}
+.code-block-wrapper.light .token.attr-name,
+.code-block-wrapper.light .token.builtin,
+.code-block-wrapper.light .token.char,
+.code-block-wrapper.light .token.inserted,
+.code-block-wrapper.light .token.selector,
+.code-block-wrapper.light .token.string,
+.code-block-wrapper.light .token.url {
+  color: #2aa198;
+}
+.code-block-wrapper.light .token.entity {
+  background: #eee8d5;
+  color: #657b83;
+}
+.code-block-wrapper.light .token.atrule,
+.code-block-wrapper.light .token.attr-value,
+.code-block-wrapper.light .token.keyword {
+  color: #859900;
+}
+.code-block-wrapper.light .token.class-name,
+.code-block-wrapper.light .token.function {
+  color: #b58900;
+}
+.code-block-wrapper.light .token.important,
+.code-block-wrapper.light .token.regex,
+.code-block-wrapper.light .token.variable {
+  color: #cb4b16;
+}
+.code-block-wrapper.light .token.bold,
+.code-block-wrapper.light .token.important {
+  font-weight: 700;
+}
+.code-block-wrapper.light .token.italic {
+  font-style: italic;
+}
+.code-block-wrapper.light .token.entity {
+  cursor: help;
+}
+.code-block-wrapper.light pre[class*='language-'].line-numbers {
+  position: relative;
+  padding-left: 3.8em;
+  counter-reset: linenumber;
+}
+.code-block-wrapper.light pre[class*='language-'].line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+.code-block-wrapper.light .line-numbers .line-numbers-rows {
+  position: absolute;
+  top: 0;
+  left: -3.8em;
+  width: 3em;
+  border-right: 1px solid #999;
+  font-size: 100%;
+  letter-spacing: -1px;
+  pointer-events: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.code-block-wrapper.light .line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+.code-block-wrapper.light .line-numbers-rows > span:before {
+  display: block;
+  padding-right: 0.8em;
+  color: #999;
+  content: counter(linenumber);
+  text-align: right;
+}
+.code-block-wrapper.light div.code-toolbar {
+  position: relative;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar {
+  position: absolute;
+  z-index: 10;
+  top: 0.3em;
+  right: 0.2em;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.code-block-wrapper.light div.code-toolbar:hover > .toolbar {
+  opacity: 1;
+}
+.code-block-wrapper.light div.code-toolbar:focus-within > .toolbar {
+  opacity: 1;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item {
+  display: inline-block;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a {
+  cursor: pointer;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > button {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: 0 0;
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a,
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > button,
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > span {
+  padding: 0 0.5em;
+  border-radius: 0.5em;
+  background: #f5f2f0;
+  background: rgba(224, 224, 224, 0.2);
+  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2);
+  color: #bbb;
+  font-size: 0.8em;
+}
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a:focus,
+.code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a:hover,
+.code-block-wrapper.light
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > button:focus,
+.code-block-wrapper.light
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > button:hover,
+.code-block-wrapper.light
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > span:focus,
+.code-block-wrapper.light
+  div.code-toolbar
+  > .toolbar
+  > .toolbar-item
+  > span:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * The rules below come after the themes: some have the same specificity.
+ */
+
+/* Long lines wrap instead of scrolling the block sideways. */
+.code-block-wrapper.wrapLongLines code[class*='language-'],
+.code-block-wrapper.wrapLongLines pre[class*='language-'] {
+  white-space: pre-wrap;
+}
+
+/* The button that copies the code is always shown. */
+.code-block-wrapper:is(.dark, .light) > div.code-toolbar > .toolbar {
+  left: initial;
+  display: initial;
+  padding: initial;
+  border-radius: initial;
+  background-color: initial;
+  box-shadow: initial;
+  opacity: 1;
+  transform: initial;
+}
+
+/*
+ * The editor: a transparent text area over the highlighted code.
+ */
+.code-block-wrapper.edit textarea {
+  outline: none;
+}
+
+.code-block-wrapper.edit.dark textarea {
+  caret-color: #fff;
+}
+
+.code-block-wrapper.edit.light textarea {
+  caret-color: #657b83;
+}
+
+/*
+ * The dark theme positions tokens, which would take the markers inside a
+ * multi-line token away from the gutter.
+ */
+.code-block-wrapper.edit .token {
+  position: static;
+}
+
+/* One marker per line, numbered like `.line-numbers-rows` in the view. */
+.code-block-wrapper.edit .line-number {
+  position: absolute;
+  left: 0;
+  width: 3em;
+  color: #999;
+  counter-increment: linenumber;
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: -1px;
+  text-align: right;
+  user-select: none;
+}
+
+.code-block-wrapper.edit .line-number::before {
+  content: counter(linenumber);
+}
+
+/*
+ * Mermaid diagrams fit their block.
+ */
+.mermaidDiagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+ * Gists scroll sideways rather than overflow their block.
+ */
+.gistWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/*
+ * The caption under a block. Its color is the text's.
+ */
+.codeBlockCaption {
+  margin: 0 5px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 18px;
+  text-align: left;
+  white-space: initial;
+}
+
+.codeBlockCaption .title {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.codeBlockCaption .description p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 16px;
+}

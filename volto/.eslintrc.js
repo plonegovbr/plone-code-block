@@ -29,6 +29,10 @@ module.exports = {
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
+            '@plonegovbr/code-block-core',
+            '../packages/code-block-core/src',
+          ],
+          [
             '@plonegovbr/volto-code-block',
             '../packages/volto-code-block/src',
           ],

@@ -35,3 +35,14 @@ towncrier.settings = "packages/volto-code-block/towncrier.toml"
 components = ["volto"]
 # Use trusted publishing for this package
 publish = false
+
+[[package]]
+type = "node"
+name = "@plonegovbr/code-block-core"
+path = "packages/code-block-core"
+code_path = "src"
+changelog = "packages/code-block-core/CHANGELOG.md"
+towncrier.settings = "packages/code-block-core/towncrier.toml"
+components = ["volto"]
+# Use trusted publishing for this package
+publish = false

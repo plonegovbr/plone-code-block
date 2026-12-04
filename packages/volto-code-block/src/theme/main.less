@@ -1,4 +1,9 @@
 /*
+  The layout of the blocks in Volto: alignment, size and spacing. The code,
+  the editor and the captions are styled by `@plonegovbr/code-block-core`.
+*/
+
+/*
   Code Block styles
 */
 .block.code {
@@ -56,100 +61,11 @@
       max-width: 100%;
     }
   }
-
-  > .code-content-wrapper > .code-block-wrapper {
-    &.edit {
-      // The editor wraps the textarea, which is transparent over the code.
-      &.dark textarea {
-        caret-color: #fff;
-      }
-
-      &.light textarea {
-        caret-color: #657b83;
-      }
-
-      > textarea {
-        overflow: hidden;
-        width: 100%;
-        padding: 10px;
-        border: 0px;
-        background-color: whitesmoke;
-        outline: none;
-        resize: none;
-      }
-
-      // The dark theme positions tokens, which would take the markers inside
-      // a multi-line token away from the gutter.
-      .token {
-        position: static;
-      }
-
-      // One marker per line, numbered like `.line-numbers-rows` in the view.
-      .line-number {
-        position: absolute;
-        left: 0;
-        width: 3em;
-        color: #999;
-        counter-increment: linenumber;
-        font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
-        font-style: normal;
-        font-weight: normal;
-        letter-spacing: -1px;
-        text-align: right;
-        user-select: none;
-
-        &::before {
-          content: counter(linenumber);
-        }
-      }
-    }
-
-    &.wrapLongLines {
-      code[class*='language-'],
-      pre[class*='language-'] {
-        white-space: pre-wrap;
-      }
-    }
-
-    > .code-toolbar {
-      .toolbar {
-        left: initial;
-        display: initial;
-        padding: initial;
-        border-radius: initial;
-        background-color: initial;
-        box-shadow: initial;
-        opacity: 1;
-        transform: initial;
-      }
-    }
-  }
 }
 
+// Volto shows the captions in black. The core leaves their color to the text.
 div.codeBlockCaption {
-  margin: 0 5px;
   color: #000;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 18px;
-  text-align: left;
-  white-space: initial;
-
-  .title {
-    margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 16px;
-  }
-
-  .description {
-    p {
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 300;
-      line-height: 16px;
-    }
-  }
 }
 
 /*
@@ -177,13 +93,6 @@ div.codeBlockCaption {
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  .mermaidWrapper {
-    svg {
-      max-width: 100%;
-      height: auto;
-    }
   }
 
   // When centered and large, use full width
@@ -239,11 +148,6 @@ div.codeBlockCaption {
     &.block-s {
       width: 100%;
       max-width: 400px;
-    }
-
-    .gistWrapper {
-      width: 100%;
-      overflow-x: auto;
     }
 
     .codeBlockCaption {

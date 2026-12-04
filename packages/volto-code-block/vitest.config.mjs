@@ -4,9 +4,14 @@ import path from 'path';
 
 const voltoDir = path.resolve(__dirname, '../../volto/core/packages/volto');
 
+const coreDir = path.resolve(__dirname, '../code-block-core');
+
+// The core is tested from its source, so the tests need no build of it.
 const aliases = {
   '@plone/volto': path.join(voltoDir, 'src'),
   '@plonegovbr/volto-code-block': path.resolve(__dirname, './src'),
+  '@plonegovbr/code-block-core/styles.css': path.join(coreDir, 'src/styles.css'),
+  '@plonegovbr/code-block-core': path.join(coreDir, 'src/index.ts'),
 };
 
 // Volto's webpack also looks up bare imports (`@loadable/component`,

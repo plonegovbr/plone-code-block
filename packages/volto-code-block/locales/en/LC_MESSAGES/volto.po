@@ -34,7 +34,7 @@ msgid "Code Block"
 msgstr ""
 
 #. Default: "Dark"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Dark"
 msgstr ""
 
@@ -71,7 +71,7 @@ msgid "Left"
 msgstr ""
 
 #. Default: "Light"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Light"
 msgstr ""
 

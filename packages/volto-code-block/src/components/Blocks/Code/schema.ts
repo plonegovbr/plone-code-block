@@ -2,7 +2,7 @@ import type { BlockSchemaProps, JSONSchema } from '@plone/types';
 import { defineMessages } from 'react-intl';
 import type { IntlShape } from 'react-intl';
 import { addStyling } from '@plone/volto/helpers/Extensions/withBlockSchemaEnhancer';
-import STYLES from '../../SyntaxHighlighter/Styles';
+import STYLES from './styles';
 import config from '@plone/volto/registry';
 import { getLanguages } from '../../../helpers/languages';
 import type { CodeBlockConfig } from './index';

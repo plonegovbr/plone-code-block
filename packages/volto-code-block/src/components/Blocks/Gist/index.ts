@@ -3,12 +3,9 @@ import type { BlockConfigBase, BlocksFormData } from '@plone/types';
 import codeSVG from '@plone/volto/icons/code.svg';
 import GistBlockView from './View';
 import { gistSchema } from './schema';
-import type { CaptionedBlock } from '../types';
+import type { GistBlockFields } from '@plonegovbr/code-block-core';
 
-export interface GistBlockFields extends CaptionedBlock {
-  gistId?: string;
-  file?: string;
-}
+export type { GistBlockFields };
 
 export interface GistBlockData extends BlocksFormData, GistBlockFields {}
 

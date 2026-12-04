@@ -1,10 +1,7 @@
 import React from 'react';
-import { highlight, languages } from 'prismjs/components/prism-core';
-import 'prismjs/components/prism-python';
+import { highlight, languages } from '../prism/languages';
 import Editor from './Editor';
-import '../../theme/main.less';
-import '../../theme/theme-dark.less';
-import '../../theme/theme-light.less';
+import '../styles.css';
 
 interface EditorStoryProps {
   value: string;

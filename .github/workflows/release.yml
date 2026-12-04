@@ -31,9 +31,9 @@ env:
 
 jobs:
   # The packages are packed in the workspace of the app that installs them:
-  # volto-code-block in the Volto app.
+  # code-block-core and volto-code-block in the Volto app.
   volto-build:
-    name: "Volto: pack volto-code-block"
+    name: "Volto: pack code-block-core and volto-code-block"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -65,11 +65,16 @@ jobs:
           pnpm dlx mrs-developer missdev --no-config --fetch-https
           pnpm install --frozen-lockfile
 
+      # The core is published built: its package.json points to dist/.
+      - name: Build the core
+        run: pnpm --filter @plonegovbr/code-block-core build
+
       - name: Pack
         id: pack
         run: |
           cp ../README.md ../packages/volto-code-block/
           mkdir -p dist
+          (cd ../packages/code-block-core && pnpm pack --pack-destination ../../volto/dist)
           (cd ../packages/volto-code-block && pnpm pack --pack-destination ../../volto/dist)
           echo "version=$(node -p 'require("../packages/volto-code-block/package.json").version')" >> "$GITHUB_OUTPUT"
 
@@ -127,7 +132,7 @@ jobs:
             echo "Publishing $NAME@$VERSION with dist-tag $DIST_TAG"
             npm publish "$TARBALL" --access public --tag "$DIST_TAG"
           }
-          for package in volto-code-block; do
+          for package in code-block-core volto-code-block; do
             publish "$(ls ./dist/plonegovbr-$package-*.tgz)"
           done
 
@@ -154,7 +159,7 @@ jobs:
             echo
             echo "| Package | Registry | Version | Publish |"
             echo "| --- | --- | --- | --- |"
-            for package in volto-code-block; do
+            for package in code-block-core volto-code-block; do
               NAME="@plonegovbr/$package"
               ROW=$(link "$NAME" "$RESULT" \
                 "https://www.npmjs.com/package/$NAME/v/$VERSION")

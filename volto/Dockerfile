@@ -7,6 +7,7 @@ FROM plone/frontend-builder:${VOLTO_VERSION} AS builder
 # pnpm installs nothing in projects outside `/app`. They go to
 # `/app/packages/<name>` instead, and the workspace and the lockfile are
 # rewritten to match.
+COPY --chown=node packages/code-block-core /app/packages/code-block-core
 COPY --chown=node packages/volto-code-block /app/packages/volto-code-block
 COPY --chown=node volto/volto.config.js /app/
 COPY --chown=node volto/package.json /app/package.json.temp

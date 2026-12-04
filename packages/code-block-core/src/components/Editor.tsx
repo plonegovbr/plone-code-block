@@ -17,6 +17,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   // Props for the textarea
   textareaId?: string;
   textareaClassName?: string;
+  textareaAriaLabel?: string;
   autoFocus?: boolean;
   disabled?: boolean;
   form?: string;
@@ -511,6 +512,7 @@ export default class Editor extends React.Component<Props, State> {
       highlight,
       textareaId,
       textareaClassName,
+      textareaAriaLabel,
       autoFocus,
       disabled,
       form,
@@ -566,6 +568,7 @@ export default class Editor extends React.Component<Props, State> {
             className + (textareaClassName ? ` ${textareaClassName}` : '')
           }
           id={textareaId}
+          aria-label={textareaAriaLabel}
           value={value}
           onChange={this._handleChange}
           onKeyDown={this._handleKeyDown}

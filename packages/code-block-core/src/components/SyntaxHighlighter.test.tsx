@@ -1,22 +1,8 @@
-import React from 'react';
-import {
-  afterEach,
-  beforeAll,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import config from '@plone/volto/registry';
-import installSettings from '../../config/settings';
-import Prism from '../../helpers/prism';
+import Prism from '../prism/prism';
+import { languages } from '../prism/languages';
 import SyntaxHighlighter from './SyntaxHighlighter';
-
-beforeAll(() => {
-  installSettings(config);
-});
 
 describe('Prism', () => {
   it('does not highlight the page on its own', () => {
@@ -40,6 +26,7 @@ describe('SyntaxHighlighter', () => {
         <SyntaxHighlighter
           code={code}
           language="python"
+          grammar={languages.python}
           showLineNumbers={showLineNumbers}
         />
       </div>,
@@ -60,6 +47,16 @@ describe('SyntaxHighlighter', () => {
     const { container } = setup(true);
     Prism.highlightAll();
     expect(container.querySelectorAll('.line-numbers-rows')).toHaveLength(1);
+  });
+
+  it('shows code without a grammar as plain text', () => {
+    const { container } = render(
+      <div>
+        <SyntaxHighlighter code={code} language="cobol" />
+      </div>,
+    );
+    expect(container.querySelector('code')?.textContent).toBe(code);
+    expect(container.querySelector('.token')).toBeNull();
   });
 
   it('adds no line numbers unless asked to', () => {

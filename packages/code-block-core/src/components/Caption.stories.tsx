@@ -1,5 +1,5 @@
 import Caption from './Caption';
-import '../../theme/main.less';
+import '../styles.css';
 
 const meta = {
   title: 'Components/Caption',

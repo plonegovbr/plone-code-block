@@ -1,6 +1,5 @@
 import React from 'react';
-import Gist from 'react-gist';
-import Caption from '../../Caption/Caption';
+import { GistBlockContent } from '@plonegovbr/code-block-core';
 import cx from 'classnames';
 import type { GistBlockFields } from './index';
 
@@ -24,12 +23,12 @@ const GistView: React.FC<GistViewProps> = (props) => {
   return (
     <div className={cx('block gist', className, `align-${align}`)}>
       <div className={`gist-content-wrapper block-${size}`}>
-        <div className="gistWrapper">
-          {gistId && <Gist id={gistId} file={file} />}
-        </div>
-        {caption_title && (
-          <Caption title={caption_title} description={caption_description} />
-        )}
+        <GistBlockContent
+          gistId={gistId}
+          file={file}
+          caption_title={caption_title}
+          caption_description={caption_description}
+        />
       </div>
     </div>
   );
