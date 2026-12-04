@@ -20,10 +20,20 @@ setting = $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '$(1)')
 component = $(call setting,.components[] | select(.name == "$(1)") | .$(2))
 
 PROJECT_NAME := $(call setting,.name)
+STACK_NAME=${PROJECT_NAME}
+# The frontends the local stack starts, as docker-compose.yml profiles
+STACK_PROFILES ?= volto
+COMPOSE := docker compose -f docker-compose.yml $(foreach profile,$(STACK_PROFILES),--profile $(profile))
+# The hostnames of the local stack, as docker-compose.yml reads them
+export STACK_BASE_HOSTNAME ?= $(PROJECT_NAME).localhost
+export STACK_VOLTO_HOSTNAME ?= volto.$(STACK_BASE_HOSTNAME)
+
 IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
+BACKEND_IMAGE_NAME := $(call component,backend,image_name)
 VOLTO_IMAGE_NAME := $(call component,volto,image_name)
 
 # Environment variables to be exported
+export PLONE_VERSION := $(call component,backend,base_package_version)
 export VOLTO_VERSION := $(call component,volto,volto_version)
 
 # We like colors
@@ -46,12 +56,14 @@ help: ## This help message
 debug-settings:  ## Debug settings
 	@echo "Debug settings"
 	@echo "PROJECT_NAME: $(PROJECT_NAME)"
+	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "VOLTO_VERSION: $(VOLTO_VERSION)"
 	@echo "IMAGE_NAME_PREFIX: $(IMAGE_NAME_PREFIX)"
+	@echo "BACKEND_IMAGE_NAME: $(BACKEND_IMAGE_NAME)"
 	@echo "VOLTO_IMAGE_NAME: $(VOLTO_IMAGE_NAME)"
 
 ###########################################
-# Volto frontend (port 3000)
+# Volto frontend (port 3000, site /volto)
 ###########################################
 .PHONY: volto-install
 volto-install:  ## Install the Volto frontend
@@ -71,16 +83,47 @@ volto-test:  ## Test the Volto add-on
 	$(MAKE) -C "./volto/" ci-test
 
 ###########################################
+# Backend
+###########################################
+.PHONY: backend-install
+backend-install:  ## Create virtualenv and install Plone, with the demo sites
+	$(MAKE) -C "./backend/" install
+	$(MAKE) backend-create-site
+
+.PHONY: backend-build
+backend-build:  ## Build Backend
+	$(MAKE) -C "./backend/" install
+
+.PHONY: backend-create-site
+backend-create-site: ## Create the volto and aurora Plone sites with their example content
+	$(MAKE) -C "./backend/" create-site
+
+.PHONY: backend-update-example-content
+backend-update-example-content: ## Export the example content of both sites inside the demo package
+	$(MAKE) -C "./backend/" update-example-content
+
+.PHONY: backend-start
+backend-start: ## Start Plone Backend
+	$(MAKE) -C "./backend/" start
+
+.PHONY: backend-test
+backend-test:  ## Test backend codebase
+	@echo "Test backend"
+	$(MAKE) -C "./backend/" test
+
+###########################################
 # Environment
 ###########################################
 .PHONY: install
-install:  ## Install the frontends
-	@echo "Install the frontends"
+install:  ## Install the backend and the frontends
+	@echo "Install Backend & Frontends"
+	$(MAKE) backend-install
 	$(MAKE) volto-install
 
 .PHONY: clean
 clean:  ## Clean installation
 	@echo "Clean installation"
+	$(MAKE) -C "./backend/" clean
 	$(MAKE) -C "./volto/" clean
 
 ###########################################
@@ -89,11 +132,13 @@ clean:  ## Clean installation
 .PHONY: format
 format:  ## Format codebase
 	@echo "Format the codebase"
+	$(MAKE) -C "./backend/" format
 	$(MAKE) -C "./volto/" format
 
 .PHONY: lint
 lint:  ## Lint codebase
 	@echo "Lint the codebase"
+	$(MAKE) -C "./backend/" lint
 	$(MAKE) -C "./volto/" lint
 
 .PHONY: check
@@ -111,7 +156,7 @@ i18n:  ## Update locales
 # Testing
 ###########################################
 .PHONY: test
-test:  volto-test ## Test codebase
+test:  backend-test volto-test ## Test codebase
 
 ###########################################
 # Container images
@@ -119,7 +164,45 @@ test:  volto-test ## Test codebase
 .PHONY: build-images
 build-images:  ## Build container images
 	@echo "Build"
+	$(MAKE) -C "./backend/" build-image
 	$(MAKE) -C "./volto/" build-image
+
+###########################################
+# Local Stack
+###########################################
+.PHONY: stack-create-site
+stack-create-site:  ## Local Stack: Create a new site
+	@echo "Create a new site in the local Docker stack"
+	@echo "(Stack must not be running already.)"
+	@$(COMPOSE) run backend ./docker-entrypoint.sh create-site
+
+.PHONY: stack-build
+stack-build:  ## Local Stack: Build the images from this checkout
+	@echo "Build the images of the local Docker stack"
+	@$(COMPOSE) build
+
+.PHONY: stack-start
+stack-start:  ## Local Stack: Start Services, with the released images (built if missing)
+	@echo "Start local Docker stack"
+	@$(COMPOSE) up -d
+	@echo "Now visit: http://$(STACK_VOLTO_HOSTNAME)"
+
+.PHONY: stack-status
+stack-status:  ## Local Stack: Check Status
+	@echo "Check the status of the local Docker stack"
+	@$(COMPOSE) ps
+
+.PHONY: stack-stop
+stack-stop:  ##  Local Stack: Stop Services
+	@echo "Stop local Docker stack"
+	@$(COMPOSE) stop
+
+.PHONY: stack-rm
+stack-rm:  ## Local Stack: Remove Services and Volumes
+	@echo "Remove local Docker stack"
+	@$(COMPOSE) down
+	@echo "Remove local volume data"
+	@docker volume rm $(PROJECT_NAME)_vol-site-data
 
 ###########################################
 # Acceptance

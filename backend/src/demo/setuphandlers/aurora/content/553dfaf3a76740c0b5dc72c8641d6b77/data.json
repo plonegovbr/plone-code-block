@@ -1,0 +1,178 @@
+{
+  "@id": "/mermaid-diagrams",
+  "@type": "Document",
+  "UID": "553dfaf3a76740c0b5dc72c8641d6b77",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Mermaid diagrams"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Sequence diagram"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "caption_description": "A sequence diagram with three messages.",
+          "caption_title": "Alice and John",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "sequenceDiagram\n    Alice->>John: Hello John, how are you?\n    John-->>Alice: Great!\n    Alice-)John: See you later!",
+          "styles": {
+            "align": "center"
+          },
+          "type": "ploneBlock"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Flowchart"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "flowchart LR\n  Editor[Editor writes the code] --> Block[Code Block]\n  Block --> Volto[Volto]\n  Block --> Aurora[Plone Aurora]\n  Volto --> Page[Published page]\n  Aurora --> Page",
+          "styles": {
+            "align": "center"
+          },
+          "type": "ploneBlock"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Class diagram"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "classDiagram\n    Animal <|-- Duck\n    Animal <|-- Fish\n    Animal : +int age\n    Animal: +isMammal()\n    class Duck{\n        +String beakColor\n        +swim()\n    }\n    class Fish{\n        -int sizeInFeet\n        -canEat()\n    }",
+          "styles": {
+            "align": "center"
+          },
+          "type": "ploneBlock"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Pie chart"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "pie title Pets adopted by volunteers\n    \"Dogs\" : 386\n    \"Cats\" : 85\n    \"Rats\" : 15",
+          "styles": {
+            "align": "left"
+          },
+          "type": "ploneBlock"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "The paragraphs after an aligned block show where the next blocks start. Volto floats the block, and the text flows next to it. Plone Aurora keeps the block on its side of the column, and the next blocks start below it."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "changeNote": "",
+  "contributors": [],
+  "created": "2026-12-04T11:54:56+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "Diagrams drawn from their text definition.",
+  "effective": "2026-12-04T11:54:00+00:00",
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "mermaid-diagrams",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "modified": "2026-12-04T11:54:56+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "rights": "",
+  "subjects": [],
+  "title": "Mermaid diagrams",
+  "type_title": "Page",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-12-04T11:54:56+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-12-04T11:54:56+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

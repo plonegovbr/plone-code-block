@@ -6,10 +6,18 @@ changelog = "CHANGELOG.md"
 version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/plonegovbr/plone-code-block"
+compose = ["docker-compose.yml"]
 
 [repository.towncrier]
 section = "Repository"
 settings = "towncrier.toml"
+
+# The demo backend: a Plone site per frontend, with example content. It has
+# no package of its own: the blocks need nothing from the backend.
+[[component]]
+name = "backend"
+type = "python-plone"
+path = "backend"
 
 [[component]]
 name = "volto"

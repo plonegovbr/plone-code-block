@@ -1,0 +1,117 @@
+{
+  "@id": "/gists",
+  "@type": "Document",
+  "UID": "4d866e77a7cd4fe49a6915ead3249dec",
+  "allow_discussion": null,
+  "blocks": {
+    "34a912e9-0772-4efc-8d11-2cb37eff207a": {
+      "@type": "gistBlock",
+      "gistId": "ericof/6f876b895a60d07925796190a37e8263",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      }
+    },
+    "4c7b5178-d76c-4155-9e2e-73716cc53e83": {
+      "@type": "title"
+    },
+    "6654bab3-f042-4629-b54b-a7c7cea539ff": {
+      "@type": "gistBlock",
+      "caption_description": "Only this file of the Gist.",
+      "caption_title": "docker-compose.yml",
+      "file": "docker-compose.yml",
+      "gistId": "ericof/6f876b895a60d07925796190a37e8263",
+      "styles": {
+        "align": "center",
+        "size": "m"
+      }
+    },
+    "863e5b23-4dce-4149-aa48-7bd7146fcece": {
+      "@type": "slate",
+      "plaintext": "A whole Gist",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "A whole Gist"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "fcf2d8a3-ca49-470e-8883-125f027f282a": {
+      "@type": "slate",
+      "plaintext": "One file of a Gist",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "One file of a Gist"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "4c7b5178-d76c-4155-9e2e-73716cc53e83",
+      "863e5b23-4dce-4149-aa48-7bd7146fcece",
+      "34a912e9-0772-4efc-8d11-2cb37eff207a",
+      "fcf2d8a3-ca49-470e-8883-125f027f282a",
+      "6654bab3-f042-4629-b54b-a7c7cea539ff"
+    ]
+  },
+  "changeNote": "",
+  "contributors": [],
+  "created": "2026-12-04T11:54:56+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "GitHub Gists, whole or one of their files.",
+  "effective": "2026-12-04T11:54:00+00:00",
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "gists",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "modified": "2026-12-04T11:54:56+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "rights": "",
+  "subjects": [],
+  "title": "Gists",
+  "type_title": "Page",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-12-04T11:54:56+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-12-04T11:54:56+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

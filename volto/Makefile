@@ -34,13 +34,13 @@ IMAGE_NAME=$(call setting,$(COMPONENT) | .image_name):$(IMAGE_TAG)
 
 # Environment variables to be exported
 export VOLTO_VERSION := $(call setting,$(COMPONENT) | .volto_version)
+export PLONE_VERSION := $(call setting,.components[] | select(.name == "backend") | .base_package_version)
 
-PLONE_VERSION ?= 6
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
 
-# The Plone site of the Volto app
-PLONE_API_PATH ?= http://localhost:8080/Plone
+# The Plone site of the Volto app, in the backend of `../backend`
+PLONE_API_PATH ?= http://localhost:8080/volto
 # The Plone site of the acceptance backend
 API_PATH ?= http://127.0.0.1:55001/plone
 
@@ -123,7 +123,7 @@ ci-test: ## Run unit tests in CI
 .PHONY: backend-docker-start
 backend-docker-start:	## Starts a Docker-based backend for development
 	@echo "$(GREEN)==> Start Docker-based Plone Backend$(RESET)"
-	docker run -it --rm --name=backend -p 8080:8080 -e SITE=Plone $(DOCKER_IMAGE)
+	docker run -it --rm --name=backend -p 8080:8080 -e SITE=volto $(DOCKER_IMAGE)
 
 ## Storybook
 STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build

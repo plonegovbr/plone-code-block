@@ -1,0 +1,138 @@
+{
+  "@id": "/volto",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "blocks": {
+    "05580862-3d7b-4438-917f-5e0da14f6051": {
+      "@type": "mermaidBlock",
+      "caption_title": "From the editor to the page",
+      "code": "flowchart LR\n  Editor[Editor writes the code] --> Block[Code Block]\n  Block --> Volto[Volto]\n  Block --> Aurora[Plone Aurora]\n  Volto --> Page[Published page]\n  Aurora --> Page",
+      "styles": {
+        "align": "center"
+      }
+    },
+    "1f10774d-fb48-4757-9f85-f3c91ff8a971": {
+      "@type": "slate",
+      "plaintext": "This site shows the blocks of the plone-code-block add-ons. Edit a page and add them from the block chooser.",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "This site shows the blocks of the plone-code-block add-ons. Edit a page and add them from the block chooser."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    },
+    "4e94c6ed-efd9-4922-9db9-27d0e769ef1f": {
+      "@type": "gistBlock",
+      "caption_title": "A Docker Compose file, from a GitHub Gist",
+      "file": "docker-compose.yml",
+      "gistId": "ericof/6f876b895a60d07925796190a37e8263",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      }
+    },
+    "79be3bfa-91c2-48dc-a37b-33f3b2ce88ac": {
+      "@type": "codeBlock",
+      "caption_description": "This script updates the admin password of a Plone site.",
+      "caption_title": "Plone Admin Password Update",
+      "code": "from Testing.makerequest import makerequest\nfrom zope.component.hooks import setSite\nimport transaction\n\n\napp = makerequest(app)\nsite = app.Plone\nsetSite(site)\n\n# Change admin password\nuser = \"admin\"\npassword = \"verynotsecure\"\napp.acl_users.users.updateUserPassword(user, password)\n\n\n# Persist changes\ntransaction.commit()\napp._p_jar.sync()",
+      "language": "python",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "dark",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "952bb67e-0b03-4391-9373-79bbd5bd2cc5": {
+      "@type": "title"
+    },
+    "99105772-60c8-41c8-b73e-2839b7baac08": {
+      "@type": "slate",
+      "plaintext": "Mermaid Diagram",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Mermaid Diagram"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "bcc1a43f-8789-4885-99c2-c609cdd37e2a": {
+      "@type": "slate",
+      "plaintext": "Code Block",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Code Block"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "d2300387-a014-49f8-aabe-1905bfaa9ea8": {
+      "@type": "slate",
+      "plaintext": "Gist Block",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Gist Block"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "952bb67e-0b03-4391-9373-79bbd5bd2cc5",
+      "1f10774d-fb48-4757-9f85-f3c91ff8a971",
+      "bcc1a43f-8789-4885-99c2-c609cdd37e2a",
+      "79be3bfa-91c2-48dc-a37b-33f3b2ce88ac",
+      "99105772-60c8-41c8-b73e-2839b7baac08",
+      "05580862-3d7b-4438-917f-5e0da14f6051",
+      "d2300387-a014-49f8-aabe-1905bfaa9ea8",
+      "4e94c6ed-efd9-4922-9db9-27d0e769ef1f"
+    ]
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "description": "Code, Mermaid diagram and GitHub Gist blocks for Volto and Plone Aurora.",
+  "effective": null,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "volto",
+  "is_folderish": true,
+  "items_total": 3,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "subjects": [],
+  "title": "Code Block for Plone",
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}
