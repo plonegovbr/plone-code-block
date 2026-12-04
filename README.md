@@ -3,8 +3,8 @@
 Add-on with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plone.org) projects with [Volto](https://github.com/plone/volto).
 
 [![npm](https://img.shields.io/npm/v/@plonegovbr/volto-code-block)](https://www.npmjs.com/package/@plonegovbr/volto-code-block)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/volto-code-block/)
-[![CI](https://github.com/plonegovbr/volto-code-block/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/volto-code-block/actions/workflows/main.yml)
+[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/)
+[![CI](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml)
 
 ## Features
 
@@ -18,11 +18,11 @@ All blocks are also available inside the grid and accordion blocks, and they are
 
 ### Code Block with Dark style
 
-<img alt="Screenshot" src="https://github.com/plonegovbr/volto-code-block/raw/main/docs/block-dark.png" width="500" />
+<img alt="Screenshot" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-dark.png" width="500" />
 
 ### Code Block with Light style
 
-<img alt="Screenshot" src="https://github.com/plonegovbr/volto-code-block/raw/main/docs/block-light.png" width="500" />
+<img alt="Screenshot" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-light.png" width="500" />
 
 ## Examples
 
@@ -30,7 +30,7 @@ All blocks are also available inside the grid and accordion blocks, and they are
 
 - [Plone Brasil](https://plone.org.br)
 
-You can also check its [Storybook](https://plonegovbr.github.io/volto-code-block/).
+You can also check its [Storybook](https://plonegovbr.github.io/plone-code-block/).
 
 ## Configuration
 
@@ -127,8 +127,8 @@ For this reason, it only works with pnpm.
 1.  Clone this repository, then change your working directory.
 
     ```shell
-    git clone git@github.com:plonegovbr/volto-code-block.git
-    cd volto-code-block
+    git clone git@github.com:plonegovbr/plone-code-block.git
+    cd plone-code-block
     ```
 
 2.  Install this code base.

@@ -11,10 +11,10 @@
     "react"
   ],
   "author": "PloneGov-BR",
-  "homepage": "https://github.com/plonegovbr/volto-code-block#readme",
+  "homepage": "https://github.com/plonegovbr/plone-code-block#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:plonegovbr/volto-code-block"
+    "url": "git@github.com:plonegovbr/plone-code-block"
   },
   "publishConfig": {
     "access": "public"
