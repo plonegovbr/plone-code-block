@@ -18,7 +18,7 @@
     "start": "react-router dev",
     "build": "react-router build",
     "start:prod": "PORT=${PORT:-3100} node server.js ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc && pnpm --filter @plonegovbr/aurora-code-block check:ts",
+    "typecheck": "react-router typegen && tsc && tsc -p .storybook && pnpm --filter @plonegovbr/aurora-code-block check:ts",
     "i18n": "node scripts/check-locales.mjs ../packages/aurora-code-block",
     "test": "pnpm --filter @plonegovbr/aurora-code-block exec vitest --passWithNoTests",
     "lint": "cd ../packages/aurora-code-block && eslint --max-warnings=0 '**/*.{js,jsx,ts,tsx}'",
@@ -27,6 +27,9 @@
     "prettier:fix": "prettier --write '../packages/aurora-code-block/**/*.{js,jsx,ts,tsx}' ",
     "stylelint": "stylelint --config .stylelintrc '../packages/aurora-code-block/styles/**/*.{css,scss,less}' --allow-empty-input",
     "stylelint:fix": "stylelint --config .stylelintrc '../packages/aurora-code-block/styles/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "storybook": "storybook dev -p 6106",
+    "storybook-build": "storybook build",
+    "storybook-test": "node scripts/test-storybooks.mjs",
     "test:acceptance": "playwright test",
     "test:acceptance:ui": "playwright test --ui"
   },

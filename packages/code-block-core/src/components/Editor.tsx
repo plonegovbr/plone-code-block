@@ -557,7 +557,9 @@ export default class Editor extends React.Component<Props, State> {
             : { children: highlighted })}
         />
         <textarea
-          ref={(c) => (this._input = c)}
+          ref={(c) => {
+            this._input = c;
+          }}
           style={{
             ...styles.editor,
             ...styles.textarea,

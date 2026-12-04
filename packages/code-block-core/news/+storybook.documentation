@@ -1,0 +1,1 @@
+Added guides and stories for the shared code editor, syntax highlighter, caption and Mermaid components, and fixed the editor's ref callback for React 19. @Humanaice

@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# plone-code-block frontend
+
+This Storybook is for developers who change or style the code, Mermaid diagram and GitHub Gist blocks of plone-code-block: in a site's theme, in an add-on of their own, or in plone-code-block itself.
+
+## Three packages, two Storybooks
+
+| Package | What it holds | In the sidebar |
+| --- | --- | --- |
+| `@plonegovbr/code-block-core` | The code editor, the syntax highlighting, the Mermaid and Gist views, and their styles, shared by both add-ons. | **Core** |
+| `@plonegovbr/volto-code-block` | The blocks for Volto. | **Volto add-on** |
+| `@plonegovbr/aurora-code-block` | The blocks for Plone Aurora. | **Aurora add-on** |
+
+This Storybook is the Aurora app's, in `aurora/`: it has the guides, the core's stories, and the Aurora add-on's.
+The Volto add-on's stories build in the Volto app's Storybook, in `volto/`, with Volto's tools, and this Storybook shows them in its sidebar.
+Both use the same code, diagrams and Gists, and the same story names, so you can compare a block in Volto and in Aurora.
+
+## The blocks
+
+| Block | Id | In Volto | In Plone Aurora |
+| --- | --- | --- | --- |
+| Code | `codeBlock` | **Code Block** | **Code Snippet**, as the editor has a code block of its own |
+| Mermaid diagram | `mermaidBlock` | **Mermaid Diagram** | **Mermaid Diagram** |
+| GitHub Gist | `gistBlock` | **Gist Block** | **Gist Block** |
+
+Both add-ons store the same data, so a page written in one frontend shows the same in the other.
+
+## Where to make a change
+
+| You want to | Change it in |
+| --- | --- |
+| Restyle the code, the editor or a caption, for one site | The site's theme: see [Styling](?path=/docs/guides-styling--docs). |
+| Offer other languages in the block settings | The site's configuration: see [Languages](?path=/docs/guides-languages--docs). |
+| Change plone-code-block itself | The core for what both frontends share, an add-on for the rest: see [Working on this Storybook](?path=/docs/guides-working-on-this-storybook--docs). |
+
+The core knows neither Volto nor Aurora: each add-on passes it what it needs as props, such as its languages and its labels.
+A change to the core changes both frontends; check the stories of both add-ons.

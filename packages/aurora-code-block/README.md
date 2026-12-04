@@ -84,6 +84,7 @@ A new Code Snippet is in Python, with the dark style.
 
 This add-on is developed in the [plone-code-block](https://github.com/plonegovbr/plone-code-block) repository, in the Plone Aurora app in its `aurora` folder, which installs the add-on from this folder.
 That app's README explains how to start it and run the tests.
+To see the add-on's stories, run `make storybook-start` in `aurora/`, or in the repository's root to see them next to the Volto add-on's.
 
 ## Documenting blocks
 

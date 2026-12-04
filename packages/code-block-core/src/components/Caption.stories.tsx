@@ -1,9 +1,11 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import Caption from './Caption';
 import '../styles.css';
 
 const meta = {
   title: 'Components/Caption',
   component: Caption,
+  tags: ['autodocs'],
   parameters: {
     controls: { expanded: true },
     docs: {
@@ -25,11 +27,12 @@ const meta = {
       control: 'text',
     },
   },
-};
+} satisfies Meta<typeof Caption>;
 
 export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Default = {
+export const Default: Story = {
   name: 'Title and description',
   args: {
     title: 'Get a user',
@@ -37,21 +40,21 @@ export const Default = {
   },
 };
 
-export const TitleOnly = {
+export const TitleOnly: Story = {
   name: 'Title only',
   args: {
     title: 'Get a user',
   },
 };
 
-export const DescriptionOnly = {
+export const DescriptionOnly: Story = {
   name: 'Description only',
   args: {
     description: 'Uses plone.api to get a user by its username.',
   },
 };
 
-export const MultipleLines = {
+export const MultipleLines: Story = {
   name: 'Description with several lines',
   args: {
     title: 'Get a user',
