@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import voltoVitestConfig from '@plone/volto/vitest.config.mjs';
 import path from 'path';
 
-const voltoDir = path.resolve(__dirname, '../../core/packages/volto');
+const voltoDir = path.resolve(__dirname, '../../volto/core/packages/volto');
 
 const aliases = {
   '@plone/volto': path.join(voltoDir, 'src'),
@@ -39,8 +39,19 @@ const resolveFromVolto = {
   },
 };
 
+// This package lives in `packages/`, outside the Volto app in `volto/`, so Vite
+// finds no workspace above it and serves only this package's files. Allow the
+// whole repository: the Volto app (Volto in `volto/core`, `node_modules`) and
+// the other packages.
+const server = {
+  fs: {
+    allow: [path.resolve(__dirname, '../..')],
+  },
+};
+
 export default defineConfig({
   ...voltoVitestConfig,
+  server,
   resolve: {
     alias: aliases,
   },
@@ -50,6 +61,7 @@ export default defineConfig({
     // to each one.
     projects: voltoVitestConfig.test.projects.map((project) => ({
       ...project,
+      server,
       plugins: [resolveFromVolto, ...project.plugins],
       resolve: {
         ...project.resolve,

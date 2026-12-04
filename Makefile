@@ -2,15 +2,29 @@
 #     https://tech.davis-hansson.com/p/make/
 SHELL:=bash
 .ONESHELL:
-.SHELLFLAGS:=-eu -o pipefail -c
+.SHELLFLAGS:=-eu -o pipefail -O inherit_errexit -c
 .SILENT:
 .DELETE_ON_ERROR:
 MAKEFLAGS+=--warn-undefined-variables
 MAKEFLAGS+=--no-builtin-rules
 
 CURRENT_DIR:=$(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
+GIT_FOLDER=$(CURRENT_DIR)/.git
 
-# Recipe snippets for reuse
+# Settings of the repository, from repository.toml
+REPOPLONE ?= uvx --prerelease=allow repoplone
+REPOSITORY_SETTINGS := $(shell $(REPOPLONE) settings dump)
+# $(call setting,<jq filter>): one value of the settings
+setting = $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '$(1)')
+# $(call component,<component name>,<key>): one value of a component
+component = $(call setting,.components[] | select(.name == "$(1)") | .$(2))
+
+PROJECT_NAME := $(call setting,.name)
+IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
+VOLTO_IMAGE_NAME := $(call component,volto,image_name)
+
+# Environment variables to be exported
+export VOLTO_VERSION := $(call component,volto,volto_version)
 
 # We like colors
 # From: https://coderwall.com/p/izxssa/colored-makefile-for-golang-projects
@@ -19,135 +33,123 @@ GREEN=`tput setaf 2`
 RESET=`tput sgr0`
 YELLOW=`tput setaf 3`
 
-GIT_FOLDER=$(CURRENT_DIR)/.git
+.PHONY: all
+all: install
 
-PLONE_VERSION=6
-DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
-DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
-API_PATH ?= http://127.0.0.1:55001/plone
-
-ADDON_NAME='@plonegovbr/volto-code-block'
-
+# Add the following 'help' target to your Makefile
+# And add help text after each target name starting with '\#\#'
 .PHONY: help
-help: ## Show this help
-	@echo -e "$$(grep -hE '^\S+:.*##' $(MAKEFILE_LIST) | sed -e 's/:.*##\s*/:/' -e 's/^\(.\+\):\(.*\)/\\x1b[36m\1\\x1b[m:\2/' | column -c2 -t -s :)"
+help: ## This help message
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
-# Dev Helpers
+.PHONY: debug-settings
+debug-settings:  ## Debug settings
+	@echo "Debug settings"
+	@echo "PROJECT_NAME: $(PROJECT_NAME)"
+	@echo "VOLTO_VERSION: $(VOLTO_VERSION)"
+	@echo "IMAGE_NAME_PREFIX: $(IMAGE_NAME_PREFIX)"
+	@echo "VOLTO_IMAGE_NAME: $(VOLTO_IMAGE_NAME)"
+
+###########################################
+# Volto frontend (port 3000)
+###########################################
+.PHONY: volto-install
+volto-install:  ## Install the Volto frontend
+	$(MAKE) -C "./volto/" install
+
+.PHONY: volto-build
+volto-build:  ## Build the Volto frontend
+	$(MAKE) -C "./volto/" build
+
+.PHONY: volto-start
+volto-start:  ## Start the Volto frontend on port 3000
+	$(MAKE) -C "./volto/" start
+
+.PHONY: volto-test
+volto-test:  ## Test the Volto add-on
+	@echo "Test Volto"
+	$(MAKE) -C "./volto/" ci-test
+
+###########################################
+# Environment
+###########################################
+.PHONY: install
+install:  ## Install the frontends
+	@echo "Install the frontends"
+	$(MAKE) volto-install
 
 .PHONY: clean
-clean: ## Clean environment
-	@echo "$(RED)==> Cleaning Volto core and node_modules$(RESET)"
-	rm -rf core node_modules
+clean:  ## Clean installation
+	@echo "Clean installation"
+	$(MAKE) -C "./volto/" clean
 
-.PHONY: install
-install: ## Installs the add-on in a development environment
-	@echo "$(GREEN)Install$(RESET)"
-	pnpm dlx mrs-developer missdev --no-config --fetch-https
-	pnpm i
-	make build-deps
-
-.PHONY: start
-start: ## Starts Volto, allowing reloading of the add-on during development
-	pnpm start
-
-.PHONY: build
-build: ## Build a production bundle for distribution of the project with the add-on
-	pnpm build
-
-core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
-	pnpm --filter @plone/registry build
-
-core/packages/components/dist: $(shell find core/packages/components/src -type f)
-	pnpm --filter @plone/components build
-
-.PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
-
-.PHONY: i18n
-i18n: ## Sync i18n
-	pnpm --filter $(ADDON_NAME) i18n
-
-.PHONY: ci-i18n
-ci-i18n: ## Check if i18n is not synced
-	pnpm --filter $(ADDON_NAME) i18n && git diff -G'^[^\"POT]' --exit-code
-
+###########################################
+# QA
+###########################################
 .PHONY: format
-format: ## Format codebase
-	pnpm prettier:fix
-	pnpm lint:fix
-	pnpm stylelint:fix
+format:  ## Format codebase
+	@echo "Format the codebase"
+	$(MAKE) -C "./volto/" format
 
 .PHONY: lint
-lint: ## Lint, or catch and remove problems, in code base
-	pnpm lint
-	pnpm prettier
-	pnpm stylelint --allow-empty-input
-	pnpm typecheck
+lint:  ## Lint codebase
+	@echo "Lint the codebase"
+	$(MAKE) -C "./volto/" lint
 
-.PHONY: typecheck
-typecheck: ## Type check the add-on with tsc
-	pnpm typecheck
+.PHONY: check
+check:  format lint ## Lint and Format codebase
 
-.PHONY: release
-release: ## Release the add-on on npmjs.org
-	pnpm release
+###########################################
+# i18n
+###########################################
+.PHONY: i18n
+i18n:  ## Update locales
+	@echo "Update locales"
+	$(MAKE) -C "./volto/" i18n
 
-.PHONY: release-dry-run
-release-dry-run: ## Dry-run the release of the add-on on npmjs.org
-	pnpm release
-
+###########################################
+# Testing
+###########################################
 .PHONY: test
-test: ## Run unit tests
-	pnpm test
+test:  volto-test ## Test codebase
 
-.PHONY: ci-test
-ci-test: ## Run unit tests in CI
-	# Unit Tests need the i18n to be built
-	VOLTOCONFIG=$(CURRENT_DIR)/volto.config.js pnpm --filter @plone/volto i18n
-	CI=1 pnpm run test
+###########################################
+# Container images
+###########################################
+.PHONY: build-images
+build-images:  ## Build container images
+	@echo "Build"
+	$(MAKE) -C "./volto/" build-image
 
-.PHONY: backend-docker-start
-backend-docker-start:	## Starts a Docker-based backend for development
-	@echo "$(GREEN)==> Start Docker-based Plone Backend$(RESET)"
-	docker run -it --rm --name=backend -p 8080:8080 -e SITE=Plone $(DOCKER_IMAGE)
+###########################################
+# Acceptance
+###########################################
+.PHONY: acceptance-backend-start
+acceptance-backend-start: ## Start the acceptance backend on port 55001
+	@echo "Start acceptance backend"
+	$(MAKE) -C "./volto/" acceptance-backend-start
 
-## Storybook
+.PHONY: acceptance-volto-dev-start
+acceptance-volto-dev-start: ## Start the Volto frontend for acceptance tests
+	@echo "Start acceptance Volto frontend"
+	$(MAKE) -C "./volto/" acceptance-frontend-dev-start
+
+.PHONY: acceptance-volto-test
+acceptance-volto-test: ## Start the Volto acceptance tests (Playwright) in interactive mode
+	@echo "Start Volto acceptance tests in interactive mode"
+	$(MAKE) -C "./volto/" acceptance-test
+
+############################################
+# Storybook
+############################################
+STORYBOOK_BUILD_DIR := $(CURRENT_DIR)/.storybook-build
+
 .PHONY: storybook-start
-storybook-start: ## Start Storybook server on port 6006
-	@echo "$(GREEN)==> Start Storybook$(RESET)"
-	pnpm run storybook
+storybook-start: ## Start the Storybook of the Volto app on port 6006
+	$(MAKE) -C "./volto/" storybook-start
 
 .PHONY: storybook-build
-storybook-build: ## Build Storybook
-	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
-
-## Acceptance
-.PHONY: acceptance-frontend-dev-start
-acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm start
-
-.PHONY: acceptance-frontend-prod-start
-acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	RAZZLE_API_PATH=$(API_PATH) pnpm build && pnpm start:prod
-
-.PHONY: acceptance-backend-start
-acceptance-backend-start: ## Start backend acceptance server
-	docker run -it --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
-
-.PHONY: ci-acceptance-backend-start
-ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
-
-.PHONY: install-acceptance
-install-acceptance: ## Install the Playwright browsers used by the acceptance tests
-	pnpm exec playwright install --with-deps chromium
-
-.PHONY: acceptance-test
-acceptance-test: ## Start the acceptance tests in interactive (UI) mode
-	API_PATH="$(API_PATH)" pnpm exec playwright test --ui
-
-.PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
-	API_PATH="$(API_PATH)" PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test --reporter=list,html
+storybook-build: ## Build the Storybook of the Volto app in .storybook-build
+	@echo "$(GREEN)==> Build the Storybook$(RESET)"
+	rm -rf $(STORYBOOK_BUILD_DIR)
+	$(MAKE) -C "./volto/" storybook-build STORYBOOK_BUILD_DIR=$(STORYBOOK_BUILD_DIR)

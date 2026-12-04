@@ -1,9 +1,10 @@
 {
   "name": "@plonegovbr/volto-code-block-dev",
   "version": "4.1.0",
-  "description": "Volto add-on providing a code block with syntax highlighting.",
+  "private": true,
+  "description": "The Volto app of plone-code-block, to develop the Volto add-on.",
   "author": "PloneGov-BR",
-  "homepage": "https://github.com/plonegovbr/volto-code-block",
+  "homepage": "https://github.com/plonegovbr/plone-code-block",
   "license": "MIT",
   "keywords": [
     "volto-addon",
@@ -20,16 +21,12 @@
     "i18n": "pnpm --filter @plonegovbr/volto-code-block i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @plonegovbr/volto-code-block exec vitest --passWithNoTests",
     "typecheck": "pnpm --filter @plonegovbr/volto-code-block typecheck",
-    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier": "prettier --check 'packages/**/src/**/*.{js,jsx,ts,tsx}'",
-    "prettier:fix": "prettier --write 'packages/**/src/**/*.{js,jsx,ts,tsx}' ",
-    "stylelint": "stylelint 'packages/**/src/**/*.{css,scss,less}' --allow-empty-input",
-    "stylelint:fix": "stylelint 'packages/**/src/**/*.{css,scss,less}' --fix --allow-empty-input",
-    "dry-release": "pnpm --filter @plonegovbr/volto-code-block dry-release",
-    "release": "pnpm --filter @plonegovbr/volto-code-block release",
-    "release-major-alpha": "pnpm --filter @plonegovbr/volto-code-block release-major-alpha",
-    "release-alpha": "pnpm --filter @plonegovbr/volto-code-block release-alpha",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/volto-code-block/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/volto-code-block/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/volto-code-block/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/volto-code-block/src/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint --config .stylelintrc '../packages/volto-code-block/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint --config .stylelintrc '../packages/volto-code-block/src/**/*.{css,scss,less}' --fix --allow-empty-input",
     "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
     "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
     "test:acceptance": "playwright test",
@@ -42,6 +39,7 @@
     "@plonegovbr/volto-code-block": "workspace:*"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "mrs-developer": "^2.2.0"
   },
   "pnpm": {

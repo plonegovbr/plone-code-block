@@ -1,0 +1,43 @@
+name: Storybook
+# The repository's Storybook, built from the repository's root, and, with
+# `deploy`, published on GitHub Pages from main.
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+      deploy:
+        type: boolean
+        default: false
+
+jobs:
+  storybook:
+    name: Storybook
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Main checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The repository's Makefile reads its settings with repoplone.
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+
+      - name: Setup the Volto app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: volto
+
+      - name: Build the Storybook
+        run: make storybook-build
+
+      - name: Deploy to GitHub pages
+        if: ${{ inputs.deploy }}
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: .storybook-build

@@ -1,0 +1,29 @@
+spec_version = "2"
+
+[repository]
+name = "plone-code-block"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+version_format = "semver"
+container_images_prefix = "ghcr.io/plonegovbr/plone-code-block"
+
+[repository.towncrier]
+section = "Repository"
+settings = "towncrier.toml"
+
+[[component]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plonegovbr/volto-code-block"
+
+[[package]]
+type = "node-volto"
+name = "@plonegovbr/volto-code-block"
+path = "packages/volto-code-block"
+code_path = "src"
+changelog = "packages/volto-code-block/CHANGELOG.md"
+towncrier.settings = "packages/volto-code-block/towncrier.toml"
+components = ["volto"]
+# Use trusted publishing for this package
+publish = false

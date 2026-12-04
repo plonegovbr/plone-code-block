@@ -1,14 +1,13 @@
-.*project
-.settings/
-.vscode
-*~
-playwright-report/
-test-results/
-acceptance/node_modules
-.storybook-build
-build
-/core
+!.vscode
 node_modules
-results
-yarn.lock
+/core
 /public
+*.mo
+.*_cache
+# The Python virtual environment of the demo backend
+/.venv/
+# The Storybooks of both apps, composed by `make storybook-build`
+/.storybook-build/
+
+# Local Claude context (not for sharing)
+.claude/

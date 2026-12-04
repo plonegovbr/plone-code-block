@@ -30,7 +30,7 @@ module.exports = {
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
             '@plonegovbr/volto-code-block',
-            './packages/volto-code-block/src',
+            '../packages/volto-code-block/src',
           ],
           ...addonAliases,
         ],
