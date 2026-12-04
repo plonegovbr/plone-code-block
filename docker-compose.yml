@@ -1,14 +1,15 @@
 ---
 # The local stack: one backend, with one Plone site per frontend, and the
-# Volto frontend, behind its profile:
-#   docker compose --profile volto up -d
+# Volto and Aurora frontends, each behind its profile:
+#   docker compose --profile volto --profile aurora up -d
 #
 # Each service runs the image of the released version, STACK_VERSION, and
 # builds it from this checkout only when that image can't be pulled.
 # `make stack-build` builds them all from this checkout.
 #
 # Hostnames: STACK_BASE_HOSTNAME (plone-code-block.localhost), and
-# STACK_VOLTO_HOSTNAME, which defaults to volto.<base>.
+# STACK_VOLTO_HOSTNAME and STACK_AURORA_HOSTNAME, which default to
+# volto.<base> and aurora.<base>.
 name: plone-code-block
 
 services:
@@ -61,6 +62,30 @@ services:
       - traefik.http.routers.rt-volto.entrypoints=http
       - traefik.http.routers.rt-volto.service=svc-volto
       - traefik.http.routers.rt-volto.middlewares=gzip
+
+  aurora:
+    profiles: ["aurora"]
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-aurora:${STACK_VERSION:-4.1.0}
+    build:
+      context: .
+      dockerfile: aurora/Dockerfile
+      args:
+        - AURORA_VERSION=${AURORA_VERSION}
+    environment:
+      PLONE_API_PATH: http://backend:8080/aurora
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.constraint-label=public
+      # Service
+      - traefik.http.services.svc-aurora.loadbalancer.server.port=3000
+      # Routers
+      ## /
+      - traefik.http.routers.rt-aurora.rule=Host(`${STACK_AURORA_HOSTNAME:-aurora.${STACK_BASE_HOSTNAME:-plone-code-block.localhost}}`)
+      - traefik.http.routers.rt-aurora.entrypoints=http
+      - traefik.http.routers.rt-aurora.service=svc-aurora
+      - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
     image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-backend:${STACK_VERSION:-4.1.0}

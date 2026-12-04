@@ -31,6 +31,23 @@ describe('MermaidBlockContent', () => {
     expect(mermaid.render).toHaveBeenCalledWith('mermaid-a', 'graph TD');
   });
 
+  it('gives a diagram without a block id an id of its own', async () => {
+    render(
+      <>
+        <MermaidBlockContent code="graph TD" />
+        <MermaidBlockContent code="graph LR" />
+      </>,
+    );
+    await waitFor(() => expect(mermaid.render).toHaveBeenCalledTimes(2));
+    const ids = vi
+      .mocked(mermaid.render)
+      .mock.calls.map((call: unknown[]) => call[0] as string);
+    expect(new Set(ids).size).toBe(2);
+    for (const id of ids) {
+      expect(id).toMatch(/^mermaid-[\w-]+$/);
+    }
+  });
+
   it('loads Mermaid once for all the diagrams', async () => {
     render(
       <>

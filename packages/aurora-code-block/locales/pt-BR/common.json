@@ -1,0 +1,9 @@
+{
+  "codeBlock": {
+    "code": "Código",
+    "placeholder": "Digite ou cole o código",
+    "mermaidDefinition": "Definição Mermaid",
+    "mermaidPlaceholder": "Digite a definição Mermaid do diagrama",
+    "gistEmpty": "Informe o id de um GitHub Gist nas configurações do bloco."
+  }
+}

@@ -1,9 +1,10 @@
 name: Release
 
-# Publishes the npm packages of this repository when a GitHub release is
-# published. `repoplone release` bumps the versions, builds the changelogs,
-# tags and creates that release; with `publish = false` in repository.toml it
-# uploads nothing itself.
+# Publishes @plonegovbr/code-block-core, @plonegovbr/volto-code-block and
+# @plonegovbr/aurora-code-block to npm when a GitHub release is published.
+# `repoplone release` bumps the versions, builds the changelogs, tags and
+# creates that release; with `publish = false` in repository.toml it uploads
+# nothing itself.
 #
 # npm uses trusted publishing (OIDC), so no token is stored here. Each package
 # needs a trusted publisher for this repository, this workflow file
@@ -30,8 +31,10 @@ env:
   RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.event.release.tag_name }}
 
 jobs:
-  # The packages are packed in the workspace of the app that installs them:
-  # code-block-core and volto-code-block in the Volto app.
+  # The packages are packed in the workspace of an app that installs them:
+  # code-block-core and volto-code-block in the Volto app, aurora-code-block
+  # in the Aurora app. Each workspace pins its own pnpm. The release gives all
+  # of them the same version.
   volto-build:
     name: "Volto: pack code-block-core and volto-code-block"
     runs-on: ubuntu-latest
@@ -73,8 +76,12 @@ jobs:
         id: pack
         run: |
           mkdir -p dist
-          (cd ../packages/code-block-core && pnpm pack --pack-destination ../../volto/dist)
-          (cd ../packages/volto-code-block && pnpm pack --pack-destination ../../volto/dist)
+          # Pack from the workspace with --filter: in the package's own
+          # directory, outside volto/, pnpm cannot resolve the catalog:
+          # versions.
+          for package in code-block-core volto-code-block; do
+            pnpm --filter "@plonegovbr/$package" pack --pack-destination "$PWD/dist"
+          done
           echo "version=$(node -p 'require("../packages/volto-code-block/package.json").version')" >> "$GITHUB_OUTPUT"
 
       - name: Upload tarballs
@@ -83,10 +90,53 @@ jobs:
           name: volto-dist
           path: volto/dist/
 
+  aurora-build:
+    name: "Aurora: pack aurora-code-block"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: aurora
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: aurora/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+
+      # The catalog: and workspace: versions resolve against Plone Aurora's
+      # catalog and the installed workspace.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Pack
+        run: |
+          mkdir -p dist
+          # Pack from the workspace with --filter: in the package's own
+          # directory, outside aurora/, pnpm cannot resolve the catalog:
+          # versions, which come from Plone Aurora's catalog.
+          pnpm --filter @plonegovbr/aurora-code-block pack --pack-destination "$PWD/dist"
+
+      - name: Upload tarballs
+        uses: actions/upload-artifact@v7
+        with:
+          name: aurora-dist
+          path: aurora/dist/
+
   publish:
     name: "Publish to npm"
     needs:
       - volto-build
+      - aurora-build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -97,6 +147,12 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: volto-dist
+          path: dist/
+
+      - name: Download the Aurora tarball
+        uses: actions/download-artifact@v8
+        with:
+          name: aurora-dist
           path: dist/
 
       - name: Set up Node
@@ -110,6 +166,7 @@ jobs:
 
       # Pre-releases go to the dist-tag named after the pre-release id
       # (5.0.0-alpha.1 -> alpha); final versions go to latest.
+      # The core goes first, as the add-ons depend on it.
       - name: Publish
         run: |
           publish() {
@@ -131,7 +188,7 @@ jobs:
             echo "Publishing $NAME@$VERSION with dist-tag $DIST_TAG"
             npm publish "$TARBALL" --access public --tag "$DIST_TAG"
           }
-          for package in code-block-core volto-code-block; do
+          for package in code-block-core volto-code-block aurora-code-block; do
             publish "$(ls ./dist/plonegovbr-$package-*.tgz)"
           done
 
@@ -140,6 +197,7 @@ jobs:
     if: ${{ always() }}
     needs:
       - volto-build
+      - aurora-build
       - publish
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -158,7 +216,7 @@ jobs:
             echo
             echo "| Package | Registry | Version | Publish |"
             echo "| --- | --- | --- | --- |"
-            for package in code-block-core volto-code-block; do
+            for package in code-block-core volto-code-block aurora-code-block; do
               NAME="@plonegovbr/$package"
               ROW=$(link "$NAME" "$RESULT" \
                 "https://www.npmjs.com/package/$NAME/v/$VERSION")

@@ -495,6 +495,16 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 /*
  * The editor: a transparent text area over the highlighted code.
  */
+/*
+ * The text area and the code behind it inherit the font of the editor, which
+ * has to be the font of the published code: a theme's font is not monospace.
+ */
+.code-block-wrapper.edit > div {
+  font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  tab-size: 4;
+}
+
 .code-block-wrapper.edit textarea {
   outline: none;
 }

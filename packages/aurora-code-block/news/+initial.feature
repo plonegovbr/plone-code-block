@@ -1,0 +1,1 @@
+Added `@plonegovbr/aurora-code-block`, with the Code Snippet, Mermaid Diagram and Gist blocks for Plone Aurora. They store the same data as the blocks of `@plonegovbr/volto-code-block`, so Plone Aurora shows the pages written in Volto as they are. @Humanaice

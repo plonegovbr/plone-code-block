@@ -95,12 +95,12 @@
     },
     "e38d4e90-a58a-49f2-a691-5a43b1b0e38a": {
       "@type": "slate",
-      "plaintext": "The paragraphs after an aligned block show where the next blocks start. Volto floats the block, and the text flows next to it. Plone Aurora keeps the block on its side of the column, and the next blocks start below it.",
+      "plaintext": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora.",
       "value": [
         {
           "children": [
             {
-              "text": "The paragraphs after an aligned block show where the next blocks start. Volto floats the block, and the text flows next to it. Plone Aurora keeps the block on its side of the column, and the next blocks start below it."
+              "text": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora."
             }
           ],
           "type": "p"

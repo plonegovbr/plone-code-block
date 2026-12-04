@@ -1,0 +1,79 @@
+@import '@plonegovbr/code-block-core/styles.css';
+
+/*
+ * The Code, Mermaid and Gist blocks in Plone Aurora. Loaded inside the
+ * `plone-content` layer, in the Public UI and in the editor. The selectors stay
+ * inside `:where()`, so a theme overrides them.
+ *
+ * The blocks are aligned and sized as the image block: the block adapter sets
+ * `--block-size`, `--block-float` and `--block-margin` from the block's `size`
+ * and `align`, and `data-style-align` on the block.
+ */
+
+/*
+ * The small and medium sizes of Volto: code needs more room than the image
+ * block's 25% and 50%. The block adapter sets `--block-size` from them, on the
+ * block itself.
+ */
+:where(.block-codeBlock, .block-gistBlock) {
+  --block-size-small: 400px;
+  --block-size-medium: 600px;
+}
+
+:where(
+  .block-codeBlock__frame,
+  .block-mermaidBlock__frame,
+  .block-gistBlock__frame
+) {
+  width: min(100%, var(--block-size, 100%));
+  margin: var(--block-margin, 0 auto);
+  float: var(--block-float, none);
+}
+
+/* The diagram keeps its own width, centered in the block. */
+:where(.block-mermaidBlock__frame) {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* The code scrolls sideways rather than overflow the block. */
+:where(.block-codeBlock__frame .code-block-wrapper) {
+  overflow-x: auto;
+}
+
+/*
+ * A floated block collapses its wrapper, so the next block would paint over
+ * it and take the clicks that select it in the editor. The floated block also
+ * leaves room for the content that wraps around it.
+ */
+:where([data-style-align='left'], [data-style-align='right'])
+  :where(
+    .block-codeBlock__frame,
+    .block-mermaidBlock__frame,
+    .block-gistBlock__frame
+  ) {
+  position: relative;
+  z-index: 2;
+  max-width: var(--block-float-max-size, 66%);
+}
+
+:where(
+  .block-codeBlock[data-style-align='left'],
+  .block-codeBlock[data-style-align='right'],
+  .block-mermaidBlock[data-style-align='left'],
+  .block-mermaidBlock[data-style-align='right'],
+  .block-gistBlock[data-style-align='left'],
+  .block-gistBlock[data-style-align='right']
+) {
+  --block-spacing-after: 0;
+}
+
+/* The caption, in the theme's type scale and muted color. */
+:where(.content-area .codeBlockCaption) {
+  margin: var(--space-xs, 0.5rem) 0 0;
+  color: var(--muted-foreground, inherit);
+}
+
+:where(.content-area .codeBlockCaption .title) {
+  color: var(--foreground, inherit);
+}

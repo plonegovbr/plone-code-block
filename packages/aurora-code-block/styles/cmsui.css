@@ -1,0 +1,27 @@
+/*
+ * The blocks in the editor only. Loaded inside the `plone-content` layer of the
+ * CMS UI.
+ */
+
+/* A layer over the Gist keeps its frame from taking the clicks. */
+:where(.block-gistBlock__frame--edit) {
+  position: relative;
+}
+
+:where(.block-gistBlock__overlay) {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+:where(.block-gistBlock__empty) {
+  padding: var(--space-md, 1.5rem);
+  border: 1px dashed var(--border, currentcolor);
+  color: var(--muted-foreground, inherit);
+  text-align: center;
+}
+
+/* The diagram is drawn below its definition. */
+:where(.block-mermaidBlock__frame .mermaidDiagram) {
+  margin-top: var(--space-xs, 0.5rem);
+}

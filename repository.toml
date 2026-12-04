@@ -25,6 +25,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-code-block"
 
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plonegovbr/aurora-code-block"
+
 [[package]]
 type = "node-volto"
 name = "@plonegovbr/volto-code-block"
@@ -37,12 +43,23 @@ components = ["volto"]
 publish = false
 
 [[package]]
+type = "node-aurora"
+name = "@plonegovbr/aurora-code-block"
+path = "packages/aurora-code-block"
+code_path = "."
+changelog = "packages/aurora-code-block/CHANGELOG.md"
+towncrier.settings = "packages/aurora-code-block/towncrier.toml"
+components = ["aurora"]
+# Use trusted publishing for this package
+publish = false
+
+[[package]]
 type = "node"
 name = "@plonegovbr/code-block-core"
 path = "packages/code-block-core"
 code_path = "src"
 changelog = "packages/code-block-core/CHANGELOG.md"
 towncrier.settings = "packages/code-block-core/towncrier.toml"
-components = ["volto"]
+components = ["volto", "aurora"]
 # Use trusted publishing for this package
 publish = false
