@@ -72,7 +72,6 @@ jobs:
       - name: Pack
         id: pack
         run: |
-          cp ../README.md ../packages/volto-code-block/
           mkdir -p dist
           (cd ../packages/code-block-core && pnpm pack --pack-destination ../../volto/dist)
           (cd ../packages/volto-code-block && pnpm pack --pack-destination ../../volto/dist)
