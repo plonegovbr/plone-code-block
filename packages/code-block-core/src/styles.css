@@ -234,7 +234,10 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   color: #e5e5e5;
   cursor: pointer;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   transition:
@@ -453,7 +456,10 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   color: #3d5157;
   cursor: pointer;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.75rem;
   font-weight: 500;
   transition:
