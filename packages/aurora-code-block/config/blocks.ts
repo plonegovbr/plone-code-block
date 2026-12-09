@@ -12,10 +12,15 @@ export default function install(config: ConfigType) {
 
   const plateBlocksConfig = (config.blocks.plateBlocksConfig ?? {}) as Record<
     string,
-    { category: string }
+    { category: string; blockWidth?: { defaultWidth?: string } }
   >;
-  plateBlocksConfig[CODE_BLOCK_TYPE] = { category: 'common' };
-  plateBlocksConfig[MERMAID_BLOCK_TYPE] = { category: 'common' };
+  // A native Plate block only takes the widths it declares: without a
+  // `blockWidth`, the editor turns any width back into the default one. With a
+  // default width and no list of its own, the block takes every width of the
+  // site, from `config.blocks.widths`.
+  const blockWidth = { defaultWidth: 'default' };
+  plateBlocksConfig[CODE_BLOCK_TYPE] = { category: 'common', blockWidth };
+  plateBlocksConfig[MERMAID_BLOCK_TYPE] = { category: 'common', blockWidth };
   config.blocks.plateBlocksConfig =
     plateBlocksConfig as typeof config.blocks.plateBlocksConfig;
 

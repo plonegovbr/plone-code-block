@@ -33,7 +33,10 @@ describe('install', () => {
         (cfg.blocks.plateBlocksConfig as Record<string, { category: string }>)[
           id
         ],
-      ).toEqual({ category: 'common' });
+      ).toEqual({
+        category: 'common',
+        blockWidth: { defaultWidth: 'default' },
+      });
     },
   );
 
