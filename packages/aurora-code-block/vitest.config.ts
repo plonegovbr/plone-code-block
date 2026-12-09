@@ -19,11 +19,13 @@ export default defineConfig({
         'src/styles.css',
       ),
       '@plonegovbr/code-block-core': path.join(coreDir, 'src/index.ts'),
-      // Mermaid, which the tests mock, resolved as the core resolves it.
+      // Mermaid and react-gist, which the tests mock, resolved as the core
+      // resolves them.
       'mermaid/dist/mermaid.esm.mjs': coreDependency(
         'mermaid',
         'dist/mermaid.esm.mjs',
       ),
+      'react-gist': coreDependency('react-gist', 'es/index.js'),
     },
   },
   test: {
@@ -31,5 +33,12 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './setupTesting.ts',
     exclude: ['**/node_modules/**'],
+    server: {
+      deps: {
+        // Inline `react-gist` so it uses this app's React 19 even when
+        // `code-block-core/node_modules` holds Volto's React 18.
+        inline: ['react-gist'],
+      },
+    },
   },
 });

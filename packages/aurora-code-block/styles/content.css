@@ -5,16 +5,11 @@
  * `plone-content` layer, in the Public UI and in the editor. The selectors stay
  * inside `:where()`, so a theme overrides them.
  *
- * The blocks are aligned and sized as the image block: the block adapter sets
- * `--block-size`, `--block-float` and `--block-margin` from the block's `size`
- * and `align`, and `data-style-align` on the block.
+ * The blocks are aligned and sized as the image block: `--block-size`,
+ * `--block-float`, `--block-margin` and `data-style-align` come from the
+ * block's `size` and `align` settings.
  */
 
-/*
- * The small and medium sizes of Volto: code needs more room than the image
- * block's 25% and 50%. The block adapter sets `--block-size` from them, on the
- * block itself.
- */
 :where(.block-codeBlock, .block-gistBlock) {
   --block-size-small: 400px;
   --block-size-medium: 600px;
@@ -30,21 +25,213 @@
   float: var(--block-float, none);
 }
 
-/* The diagram keeps its own width, centered in the block. */
+/* The published diagram keeps its own width, centered in the block. */
 :where(.block-mermaidBlock__frame) {
   width: fit-content;
   max-width: 100%;
 }
 
-/* The code scrolls sideways rather than overflow the block. */
+/* Native Plate code block frame (header bar + Prism pre/code) */
 :where(.block-codeBlock__frame .code-block-wrapper) {
+  overflow: visible;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.9375rem;
+}
+
+:where(.block-codeBlock__frame .code-block-wrapper.dark) {
+  border: 1px solid #333;
+  background: #141414;
+  color: #f5f5f5;
+}
+
+:where(.block-codeBlock__frame .code-block-wrapper.light) {
+  border: 1px solid #e4dcc6;
+  background: #fdf6e3;
+  color: #586e75;
+}
+
+/* Integrated header bar with language label/picker and copy button */
+:where(.block-codeBlock__header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md, 0.5rem) var(--radius-md, 0.5rem) 0 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  gap: 0.5rem;
+  line-height: 1.25;
+}
+
+:where(.code-block-wrapper.dark .block-codeBlock__header) {
+  border-bottom: 1px solid #2b2b2b;
+  background: #1d1d1d;
+  color: #d4d4d4;
+}
+
+:where(.code-block-wrapper.light .block-codeBlock__header) {
+  border-bottom: 1px solid #e7dfc9;
+  background: #f5eedb;
+  color: #4b5f66;
+}
+
+:where(.block-codeBlock__header-left) {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+:where(.block-codeBlock__header-actions) {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+:where(.block-codeBlock__lang-badge) {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Upgraded Copy Code button (used in both public view and editor) */
+:where(.block-codeBlock__copy-btn) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  gap: 0.375rem;
+  line-height: 1.25;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+:where(.code-block-wrapper.dark .block-codeBlock__copy-btn) {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e5e5;
+}
+
+:where(.code-block-wrapper.dark .block-codeBlock__copy-btn:hover) {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+:where(.code-block-wrapper.dark .block-codeBlock__copy-btn--copied) {
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+:where(.code-block-wrapper.light .block-codeBlock__copy-btn),
+:where(.block-mermaidBlock__header .block-codeBlock__copy-btn) {
+  border: 1px solid rgba(88, 110, 117, 0.28);
+  background: rgba(255, 255, 255, 0.75);
+  color: #3d5157;
+}
+
+:where(.code-block-wrapper.light .block-codeBlock__copy-btn:hover),
+:where(.block-mermaidBlock__header .block-codeBlock__copy-btn:hover) {
+  border-color: rgba(88, 110, 117, 0.48);
+  background: #fff;
+  color: #1f2e33;
+}
+
+:where(.code-block-wrapper.light .block-codeBlock__copy-btn--copied),
+:where(.block-mermaidBlock__header .block-codeBlock__copy-btn--copied) {
+  border-color: rgba(21, 128, 61, 0.45);
+  background: rgba(22, 163, 74, 0.12);
+  color: #166534;
+}
+
+:where(.block-codeBlock__copy-btn:focus-visible) {
+  outline: 2px solid var(--ring, #2563eb);
+  outline-offset: 2px;
+}
+
+:where(.block-codeBlock__btn-icon) {
+  flex-shrink: 0;
+}
+
+/* Native Plate <pre> and <code> body inside our wrapper */
+:where(.code-block-wrapper .block-codeBlock__pre) {
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: 0 0 var(--radius-md, 0.5rem) var(--radius-md, 0.5rem);
+  margin: 0;
+  box-shadow: none;
+  font-family:
+    Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', ui-monospace, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   overflow-x: auto;
+  tab-size: 2;
+}
+
+:where(.code-block-wrapper .block-codeBlock__pre > code) {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(.code-block-wrapper .block-codeBlock__line) {
+  position: relative;
+  min-height: 1.55em;
+}
+
+/* Pure CSS line numbers aligned per logical codeBlockLine */
+:where(.code-block-wrapper .block-codeBlock__pre--numbered) {
+  padding-left: 0;
+}
+
+:where(
+  .code-block-wrapper .block-codeBlock__pre--numbered .block-codeBlock__line
+) {
+  padding-left: 3.75em;
+}
+
+:where(
+  .code-block-wrapper .block-codeBlock__pre--numbered .block-codeBlock__line
+)::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.9em;
+  height: 100%;
+  padding-right: 0.7em;
+  border-right: 1px solid rgba(153, 153, 153, 0.35);
+  color: #8b949e;
+  content: counter(linenumber);
+  counter-increment: linenumber;
+  pointer-events: none;
+  text-align: right;
+  user-select: none;
+}
+
+:where(
+  .code-block-wrapper.light
+    .block-codeBlock__pre--numbered
+    .block-codeBlock__line
+)::before {
+  border-right-color: rgba(88, 110, 117, 0.25);
+  color: #6b7f86;
+}
+
+/* Published Mermaid hides its Slate source lines while keeping Slate's tree intact. */
+:where(.block-mermaidBlock__source) {
+  display: none;
 }
 
 /*
  * A floated block collapses its wrapper, so the next block would paint over
- * it and take the clicks that select it in the editor. The floated block also
- * leaves room for the content that wraps around it.
+ * it and take the clicks that select it in the editor.
  */
 :where([data-style-align='left'], [data-style-align='right'])
   :where(

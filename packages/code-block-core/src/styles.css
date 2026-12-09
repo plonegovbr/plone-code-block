@@ -38,7 +38,7 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
 .code-block-wrapper.dark pre[class*='language-'] {
   background: #141414;
 }
-.code-block-wrapper.dark pre[class*='language-'] {
+.code-block-wrapper.dark pre[class*='language-']:not(.block-codeBlock__pre) {
   overflow: auto;
   padding: 1em;
   border: 0.3em solid #545454;
@@ -195,10 +195,10 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
 .code-block-wrapper.dark div.code-toolbar > .toolbar {
   position: absolute;
   z-index: 10;
-  top: 0.3em;
-  right: 0.2em;
+  top: 0.65em;
+  right: 0.65em;
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.2s ease-in-out;
 }
 .code-block-wrapper.dark div.code-toolbar:hover > .toolbar {
   opacity: 1;
@@ -227,12 +227,20 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
 .code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a,
 .code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > button,
 .code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > span {
-  padding: 0 0.5em;
-  border-radius: 0.5em;
-  background: rgba(224, 224, 224, 0.2);
-  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2);
-  color: #bbb;
-  font-size: 0.8em;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  color: #e5e5e5;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 .code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a:focus,
 .code-block-wrapper.dark div.code-toolbar > .toolbar > .toolbar-item > a:hover,
@@ -256,7 +264,9 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
   > .toolbar
   > .toolbar-item
   > span:hover {
-  color: inherit;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
   text-decoration: none;
 }
 
@@ -292,7 +302,7 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light pre[class*='language-']::selection {
   background: #073642;
 }
-.code-block-wrapper.light pre[class*='language-'] {
+.code-block-wrapper.light pre[class*='language-']:not(.block-codeBlock__pre) {
   overflow: auto;
   padding: 1em;
   border-radius: 0.3em;
@@ -404,10 +414,10 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light div.code-toolbar > .toolbar {
   position: absolute;
   z-index: 10;
-  top: 0.3em;
-  right: 0.2em;
+  top: 0.65em;
+  right: 0.65em;
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.2s ease-in-out;
 }
 .code-block-wrapper.light div.code-toolbar:hover > .toolbar {
   opacity: 1;
@@ -436,13 +446,20 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a,
 .code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > button,
 .code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > span {
-  padding: 0 0.5em;
-  border-radius: 0.5em;
-  background: #f5f2f0;
-  background: rgba(224, 224, 224, 0.2);
-  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2);
-  color: #bbb;
-  font-size: 0.8em;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgba(88, 110, 117, 0.28);
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  color: #3d5157;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 .code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a:focus,
 .code-block-wrapper.light div.code-toolbar > .toolbar > .toolbar-item > a:hover,
@@ -466,7 +483,9 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
   > .toolbar
   > .toolbar-item
   > span:hover {
-  color: inherit;
+  border-color: rgba(88, 110, 117, 0.5);
+  background: #fff;
+  color: #1f2e33;
   text-decoration: none;
 }
 

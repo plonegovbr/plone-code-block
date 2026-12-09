@@ -14,6 +14,7 @@ declare module 'prismjs/components/prism-core' {
     highlight: (code: string, grammar: unknown) => string;
     highlightAll: () => void;
     highlightElement: (element: Element) => void;
+    tokenize: (code: string, grammar: unknown) => unknown;
   };
   export default Prism;
 }

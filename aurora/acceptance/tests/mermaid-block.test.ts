@@ -47,10 +47,9 @@ test.describe('Mermaid Diagram', () => {
     await editDocument(page, '/document');
     await insertBlock(page, 'mermaid', 'Mermaid Diagram');
 
-    const definition = page.getByRole('textbox', {
-      name: 'Mermaid definition',
-    });
-    await definition.click();
+    const block = page.locator('.block-mermaidBlock');
+    const firstLine = block.locator('.block-codeBlock__line').first();
+    await firstLine.click();
     await page.keyboard.type('graph TD');
     await page.keyboard.press('Enter');
     await page.keyboard.type('  Start --> Stop');

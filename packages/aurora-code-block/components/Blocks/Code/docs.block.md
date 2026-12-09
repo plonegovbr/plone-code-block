@@ -1,13 +1,14 @@
 ---
-block: codeBlock
-title: Code Snippet
+element: codeBlock
+title: Code Block
+document_model: plone.plate
 ---
 
-Shows code with syntax highlighting, in a dark or a light style, with an optional caption. The code is typed in the block.
+A native Plate block of code highlighted with Prism, in a dark or light style, with line numbers, long-line wrapping, an inline searchable language picker and copy button, full sidebar settings, and an optional caption. Each line is a `codeBlockLine` element whose child is a text node.
 
 ### Fields
 
-- `code`: the code.
+- `children`: list of `codeBlockLine` elements holding each line of code.
 - `language`: the language of the code, one of the ids in `config.settings.codeBlock.languages`, such as `python`, `javascript` or `bash`. Defaults to `python`.
 - `style`: `dark` or `light`. Defaults to `dark`.
 - `showLineNumbers`: numbers the lines. Defaults to `true`.
@@ -20,11 +21,16 @@ Shows code with syntax highlighting, in a dark or a light style, with an optiona
 
 ```json
 {
-  "@type": "codeBlock",
-  "code": "print('Hello, Plone')",
+  "type": "codeBlock",
   "language": "python",
   "style": "dark",
   "showLineNumbers": true,
-  "caption_title": "Hello"
+  "caption_title": "Hello",
+  "children": [
+    {
+      "type": "codeBlockLine",
+      "children": [{ "text": "print('Hello, Plone')" }]
+    }
+  ]
 }
 ```

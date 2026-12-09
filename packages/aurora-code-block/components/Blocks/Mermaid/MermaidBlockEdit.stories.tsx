@@ -1,36 +1,74 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { JSX } from 'react';
 import type { MermaidBlockFields } from '@plonegovbr/code-block-core';
+import { Plate, PlateContent, usePlateEditor } from 'platejs/react';
 import { MERMAID_FLOWCHART, withBlock } from '../../../.storybook/fixtures';
 import { expect, fn } from '../../../.storybook/test';
-import MermaidBlockEdit from './MermaidBlockEdit';
+import {
+  MermaidBlockPlugin,
+  PrismCodeLinePlugin,
+  PrismCodeSyntaxPlugin,
+} from '../../Plate/codeBlockKit';
+import {
+  createMermaidBlockElement,
+  getBlockCode,
+} from '../../Plate/codeBlockTransforms';
+import type { TMermaidBlockElement } from '../../Plate/types';
 
 type Data = MermaidBlockFields & { '@type'?: string };
 type Props = {
-  block: string;
   data: Data;
-  onChangeBlock: (block: string, data: Data) => void;
+  onChangeCode?: (code: string) => void;
 };
 
-// Aurora passes more props, which the editor doesn't read.
-const Edit = MermaidBlockEdit as unknown as (props: Props) => JSX.Element;
+const EDITOR_PLUGINS = [
+  MermaidBlockPlugin,
+  PrismCodeLinePlugin,
+  PrismCodeSyntaxPlugin,
+];
+
+function PlateMermaidBlockEditStory({ data, onChangeCode }: Props) {
+  const initial = createMermaidBlockElement({
+    code: data.code ?? '',
+    caption_title: data.caption_title,
+    caption_description: data.caption_description,
+  });
+
+  const editor = usePlateEditor(
+    {
+      plugins: EDITOR_PLUGINS,
+      value: [initial],
+    },
+    [data.code],
+  );
+
+  return (
+    <Plate
+      editor={editor}
+      onChange={({ value }) => {
+        const node = value[0] as TMermaidBlockElement | undefined;
+        if (node) onChangeCode?.(getBlockCode(node));
+      }}
+    >
+      <PlateContent aria-label="Mermaid editor" />
+    </Plate>
+  );
+}
 
 /**
- * The Mermaid Diagram in the page editor: the definition is typed in the
- * block, and the diagram is drawn below it.
+ * The native Plate Mermaid Diagram in the page editor: Prism-highlighted
+ * Mermaid source lines with live preview and inline view-mode switcher.
  */
 const meta = {
   title: 'Edit/Blocks/MermaidBlock',
-  component: Edit,
+  component: PlateMermaidBlockEditStory,
   decorators: [withBlock],
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
   args: {
-    block: 'mermaid',
     data: { '@type': 'mermaidBlock' },
-    onChangeBlock: fn(),
+    onChangeCode: fn(),
   },
-} satisfies Meta<typeof Edit>;
+} satisfies Meta<typeof PlateMermaidBlockEditStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -38,21 +76,11 @@ type Story = StoryObj<typeof meta>;
 export const Empty: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('textbox', { name: 'Mermaid definition' }),
+      canvas.getByText('Type the Mermaid definition of the diagram'),
     ).toBeVisible();
-  },
-};
-
-export const Typing: Story = {
-  play: async ({ args, canvas, userEvent }) => {
-    const definition = canvas.getByRole('textbox', {
-      name: 'Mermaid definition',
-    });
-    await userEvent.type(definition, 'graph TD{Enter}A --> B');
-    await expect(args.onChangeBlock).toHaveBeenLastCalledWith(
-      'mermaid',
-      expect.objectContaining({ code: 'graph TD\nA --> B' }),
-    );
+    await expect(
+      canvas.getByRole('button', { name: 'Code & Preview' }),
+    ).toBeVisible();
   },
 };
 

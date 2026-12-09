@@ -12,6 +12,12 @@ export default defineConfig({
     // Always use the React of this app.
     dedupe: ['react', 'react-dom'],
   },
+  ssr: {
+    // `code-block-core` imports `react-gist` from its own `node_modules`.
+    // When `../volto` was installed last, externalizing `react-gist` lets
+    // Node load it from Volto's store with React 18, bypassing `resolve.dedupe`.
+    noExternal: ['react-gist'],
+  },
   server: {
     port: 3100,
   },

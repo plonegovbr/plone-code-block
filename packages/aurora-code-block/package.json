@@ -45,14 +45,21 @@
     "@plonegovbr/code-block-core": "workspace:^"
   },
   "peerDependencies": {
-    "@plone/icons": ">=1.0.0-alpha.6",
-    "@plone/registry": ">=4.0.0-alpha.8",
+    "@plone/cmsui": ">=1.0.0-alpha.23 <2",
+    "@plone/helpers": ">=2.0.0-alpha.13 <3",
+    "@plone/icons": ">=1.0.0-alpha.6 <2",
+    "@plone/plate": ">=1.0.0-alpha.34 <2",
+    "@plone/registry": ">=4.0.0-alpha.8 <5",
+    "platejs": "^53.3.14",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-i18next": ">=15.4.1"
   },
   "devDependencies": {
+    "@plone/cmsui": "catalog:",
+    "@plone/helpers": "catalog:",
     "@plone/icons": "catalog:",
+    "@plone/plate": "catalog:",
     "@plone/registry": "catalog:",
     "@plone/types": ">=3.0.0-alpha.14",
     "@testing-library/jest-dom": "^6.9.1",
@@ -64,6 +71,7 @@
     "i18next": "^26.3.6",
     "jest-axe": "^8.0.0",
     "jsdom": "^28.1.0",
+    "platejs": "^53.3.14",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-i18next": "catalog:",

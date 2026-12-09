@@ -20,7 +20,7 @@ const GistBlockEdit: React.FC<GistBlockEditProps> = (props) => {
     <div className="block gist edit" id={`gistBlock-${block}`}>
       {data && (
         <>
-          <div className={'gist editLayer'}></div>
+          <div className={'gist editLayer'} aria-hidden="true"></div>
           <View
             gistId={gistId}
             file={file}

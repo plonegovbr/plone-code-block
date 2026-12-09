@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { render } from '@testing-library/react';
 import Prism from '../prism/prism';
 import { languages } from '../prism/languages';
@@ -35,6 +36,23 @@ describe('SyntaxHighlighter', () => {
   it('highlights the code', () => {
     const { container } = setup();
     expect(container.querySelector('.token.number')?.textContent).toBe('1');
+  });
+
+  it('highlights and numbers lines on SSR before effects run', () => {
+    const html = renderToStaticMarkup(
+      <SyntaxHighlighter
+        code={code}
+        language="python"
+        grammar={languages.python}
+        showLineNumbers
+        lineNbr={5}
+      />,
+    );
+    expect(html).toContain('class="token number">1<');
+    expect(html).toContain(
+      'class="line-numbers-rows"><span></span><span></span><span></span></span>',
+    );
+    expect(html).toContain('counter-reset:linenumber 4');
   });
 
   it('adds a line number for each line', () => {

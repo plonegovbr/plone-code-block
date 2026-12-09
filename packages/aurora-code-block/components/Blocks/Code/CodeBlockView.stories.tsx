@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { JSX } from 'react';
 import type { CodeBlockFields } from '@plonegovbr/code-block-core';
+import { PlateRenderer } from '@plone/plate/components/editor';
 import {
   CODE_JAVASCRIPT,
   CODE_LONG_LINES,
@@ -9,24 +9,43 @@ import {
   withBlock,
 } from '../../../.storybook/fixtures';
 import { expect } from '../../../.storybook/test';
-import CodeBlockView from './CodeBlockView';
+import { BaseCodeBlockKit } from '../../Plate/codeBlockBaseKit';
+import { createCodeBlockElement } from '../../Plate/codeBlockTransforms';
 
 type Data = CodeBlockFields & {
   '@type'?: string;
   styles?: { align?: string; size?: string };
 };
 
-// Aurora passes more props, which the view doesn't read.
-const View = CodeBlockView as unknown as (props: { data: Data }) => JSX.Element;
+function PlateCodeBlockViewStory({ data }: { data: Data }) {
+  const node = createCodeBlockElement({
+    code: data.code ?? '',
+    language: data.language,
+    style: data.style,
+    showLineNumbers: data.showLineNumbers,
+    wrapLongLines: data.wrapLongLines,
+    lineNbr: data.lineNbr,
+    caption_title: data.caption_title,
+    caption_description: data.caption_description,
+    align: data.styles?.align,
+    size: data.styles?.size,
+  });
+
+  return (
+    <PlateRenderer
+      editorConfig={{ plugins: BaseCodeBlockKit }}
+      value={[node]}
+    />
+  );
+}
 
 /**
- * The Code Snippet on a page: the code, highlighted, with a copy button, the
- * line numbers and the caption. The stories have the names and the data of
- * the Volto add-on's, which show the same block in Volto.
+ * The native Plate Code Block on a published page: Prism-highlighted code,
+ * language badge, upgraded copy button, pure CSS line numbers and caption.
  */
 const meta = {
   title: 'Public/Blocks/CodeBlock',
-  component: View,
+  component: PlateCodeBlockViewStory,
   decorators: [withBlock],
   parameters: { layout: 'fullscreen', ...PUBLISHED_CODE_PARAMETERS },
   tags: ['autodocs'],
@@ -40,7 +59,7 @@ const meta = {
       wrapLongLines: true,
     },
   },
-} satisfies Meta<typeof View>;
+} satisfies Meta<typeof PlateCodeBlockViewStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -49,7 +68,6 @@ const withData = (data: Data) => ({ data: { ...meta.args.data, ...data } });
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    // The code shows as text, then Prism highlights it.
     const [keyword] = await canvas.findAllByText('from');
     await expect(keyword).toHaveClass('token');
     await expect(

@@ -1,4 +1,5 @@
 import React from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import { withBlockExtensions } from '@plone/volto/helpers/Extensions';
 import SidebarPortal from '@plone/volto/components/manage/Sidebar/SidebarPortal';
 import config from '@plone/volto/registry';
@@ -8,6 +9,13 @@ import { getGrammar } from '../../../helpers/languages';
 import type { BlockDataProps } from '../../BlockData/BlockData';
 import type { CodeBlockConfig, CodeBlockData as Data } from './index';
 
+const messages = defineMessages({
+  code: {
+    id: 'Code',
+    defaultMessage: 'Code',
+  },
+});
+
 interface CodeBlockEditProps extends BlockDataProps {
   data: Data;
   selected: boolean;
@@ -15,6 +23,7 @@ interface CodeBlockEditProps extends BlockDataProps {
 
 const CodeBlockEdit: React.FC<CodeBlockEditProps> = (props) => {
   const { data, selected, block, onChangeBlock } = props;
+  const intl = useIntl();
   const [code, setCode] = React.useState(data.code || '');
   const styles = data.styles || {};
   const align = styles?.align || 'center';
@@ -47,6 +56,7 @@ const CodeBlockEdit: React.FC<CodeBlockEditProps> = (props) => {
           codeStyle={style}
           showLineNumbers={showLineNumbers}
           lineNbr={lineNbr}
+          aria-label={intl.formatMessage(messages.code)}
         />
         {caption_title && (
           <Caption title={caption_title} description={caption_description} />

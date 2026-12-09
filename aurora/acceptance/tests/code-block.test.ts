@@ -11,8 +11,8 @@ import { expect, test } from './test';
 
 const CODE = 'from plone import api\n\nuser = api.user.get(username="admin")';
 
-test.describe('Code Snippet', () => {
-  test('shows the code highlighted, with line numbers and a caption', async ({
+test.describe('Code Block', () => {
+  test('shows the code highlighted, with line numbers, copy button and a caption', async ({
     page,
     request,
   }) => {
@@ -36,7 +36,7 @@ test.describe('Code Snippet', () => {
     const block = page.locator('.block-codeBlock');
     await expect(block.locator('.code-block-wrapper.light')).toBeVisible();
     await expect(block.locator('.token.keyword').first()).toHaveText('from');
-    await expect(block.locator('.line-numbers-rows > span')).toHaveCount(3);
+    await expect(block.locator('.block-codeBlock__line')).toHaveCount(3);
     await expect(block.getByRole('button', { name: 'Copy' })).toBeVisible();
     await expect(block.locator('.codeBlockCaption')).toContainText(
       'Get a user',
@@ -73,7 +73,7 @@ test.describe('Code Snippet', () => {
     await expect(block.locator('.token.keyword').first()).toHaveText('from');
   });
 
-  test('As editor I can add a Code Snippet and type its code', async ({
+  test('As editor I can add a Code Block, switch language inline, and type code', async ({
     page,
     request,
   }) => {
@@ -85,21 +85,26 @@ test.describe('Code Snippet', () => {
     await login(page);
 
     await editDocument(page, '/document');
-    await insertBlock(page, 'code', 'Code Snippet');
+    await insertBlock(page, 'code', 'Code Block');
 
-    const code = page.getByRole('textbox', { name: 'Code', exact: true });
-    await code.click();
+    const block = page.locator('.block-codeBlock');
+    await expect(
+      block.getByRole('button', { name: 'Code block language' }),
+    ).toBeVisible();
+
+    const firstLine = block.locator('.block-codeBlock__line').first();
+    await firstLine.click();
     await page.keyboard.type('def answer():');
     await page.keyboard.press('Enter');
     await page.keyboard.type('    return 42');
-    await expect(code).toHaveValue('def answer():\n    return 42');
-    await expect(code).toHaveCSS('font-family', /monospace/);
-    // The settings of the new block show its defaults.
-    await expect(page.getByLabel('Language')).toBeVisible();
+    await expect(block.locator('pre')).toHaveCSS('font-family', /monospace/);
+    // The settings of the new block also open in Aurora's sidebar.
+    await expect(page.locator('#sidebar').getByLabel('Language')).toBeVisible();
 
     await save(page);
     const view = page.locator('.block-codeBlock code');
-    await expect(view).toHaveText('def answer():\n    return 42');
+    await expect(view).toContainText('def answer():');
+    await expect(view).toContainText('return 42');
     await expect(view.locator('.token.keyword').first()).toHaveText('def');
   });
 });

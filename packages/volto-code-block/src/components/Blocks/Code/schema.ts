@@ -110,6 +110,7 @@ export const codeSchema = (
       lineNbr: {
         title: props.intl.formatMessage(messages.lineNbr),
         type: 'integer',
+        minimum: 1,
         default: 1,
       },
       caption_title: {

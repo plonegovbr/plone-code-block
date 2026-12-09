@@ -4,6 +4,23 @@
     "placeholder": "Type or paste the code",
     "mermaidDefinition": "Mermaid definition",
     "mermaidPlaceholder": "Type the Mermaid definition of the diagram",
-    "gistEmpty": "Enter the id of a GitHub Gist in the block settings."
+    "gistEmpty": "Enter the id of a GitHub Gist in the block settings.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "selectLanguage": "Code block language",
+    "searchLanguage": "Search language...",
+    "noLanguageFound": "No language found.",
+    "format": "Format code",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "toggleLineNumbers": "Toggle line numbers",
+    "toggleWrapLines": "Toggle wrap long lines",
+    "slashCodeBlock": "Code Block",
+    "slashMermaidBlock": "Mermaid Diagram",
+    "mermaidBadge": "Mermaid",
+    "mermaidViewMode": "Mermaid display mode",
+    "mermaidModeBoth": "Code & Preview",
+    "mermaidModePreview": "Preview",
+    "mermaidModeCode": "Code"
   }
 }

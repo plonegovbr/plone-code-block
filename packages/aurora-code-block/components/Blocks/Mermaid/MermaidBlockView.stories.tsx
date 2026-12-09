@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { JSX } from 'react';
 import type { MermaidBlockFields } from '@plonegovbr/code-block-core';
+import { PlateRenderer } from '@plone/plate/components/editor';
 import {
   MERMAID_CLASS_DIAGRAM,
   MERMAID_FLOWCHART,
@@ -9,25 +9,37 @@ import {
   withBlock,
 } from '../../../.storybook/fixtures';
 import { expect } from '../../../.storybook/test';
-import MermaidBlockView from './MermaidBlockView';
+import { BaseCodeBlockKit } from '../../Plate/codeBlockBaseKit';
+import { createMermaidBlockElement } from '../../Plate/codeBlockTransforms';
 
 type Data = MermaidBlockFields & {
   '@type'?: string;
   styles?: { align?: string };
 };
 
-// Aurora passes more props, which the view doesn't read.
-const View = MermaidBlockView as unknown as (props: {
-  data: Data;
-}) => JSX.Element;
+function PlateMermaidBlockViewStory({ data }: { data: Data }) {
+  const node = createMermaidBlockElement({
+    code: data.code ?? '',
+    caption_title: data.caption_title,
+    caption_description: data.caption_description,
+    align: data.styles?.align,
+  });
+
+  return (
+    <PlateRenderer
+      editorConfig={{ plugins: BaseCodeBlockKit }}
+      value={[node]}
+    />
+  );
+}
 
 /**
- * The Mermaid Diagram on a page, drawn from its definition. The stories have
- * the names and the data of the Volto add-on's.
+ * The native Plate Mermaid Diagram on a published page, drawn from its source
+ * lines.
  */
 const meta = {
   title: 'Public/Blocks/MermaidBlock',
-  component: View,
+  component: PlateMermaidBlockViewStory,
   decorators: [withBlock],
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
@@ -38,7 +50,7 @@ const meta = {
       styles: { align: 'center' },
     },
   },
-} satisfies Meta<typeof View>;
+} satisfies Meta<typeof PlateMermaidBlockViewStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

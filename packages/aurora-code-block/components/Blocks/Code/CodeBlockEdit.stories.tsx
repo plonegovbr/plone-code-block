@@ -1,37 +1,87 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { JSX } from 'react';
 import type { CodeBlockFields } from '@plonegovbr/code-block-core';
+import { Plate, PlateContent, usePlateEditor } from 'platejs/react';
 import { CODE_PYTHON, withBlock } from '../../../.storybook/fixtures';
 import { expect, fn } from '../../../.storybook/test';
-import CodeBlockEdit from './CodeBlockEdit';
+import {
+  PrismCodeBlockPlugin,
+  PrismCodeLinePlugin,
+  PrismCodeSyntaxPlugin,
+} from '../../Plate/codeBlockKit';
+import {
+  createCodeBlockElement,
+  getBlockCode,
+} from '../../Plate/codeBlockTransforms';
+import type { TCodeBlockElement } from '../../Plate/types';
 
 type Data = CodeBlockFields & { '@type'?: string };
 type Props = {
-  block: string;
   data: Data;
-  onChangeBlock: (block: string, data: Data) => void;
+  onChangeCode?: (code: string) => void;
 };
 
-// Aurora passes more props, which the editor doesn't read.
-const Edit = CodeBlockEdit as unknown as (props: Props) => JSX.Element;
+const EDITOR_PLUGINS = [
+  PrismCodeBlockPlugin,
+  PrismCodeLinePlugin,
+  PrismCodeSyntaxPlugin,
+];
+
+function PlateCodeBlockEditStory({ data, onChangeCode }: Props) {
+  const initial = createCodeBlockElement({
+    code: data.code ?? '',
+    language: data.language,
+    style: data.style,
+    showLineNumbers: data.showLineNumbers,
+    wrapLongLines: data.wrapLongLines,
+    lineNbr: data.lineNbr,
+    caption_title: data.caption_title,
+    caption_description: data.caption_description,
+  });
+
+  const editor = usePlateEditor(
+    {
+      plugins: EDITOR_PLUGINS,
+      value: [initial],
+    },
+    [
+      data.code,
+      data.language,
+      data.style,
+      data.showLineNumbers,
+      data.wrapLongLines,
+      data.lineNbr,
+    ],
+  );
+
+  return (
+    <Plate
+      editor={editor}
+      onChange={({ value }) => {
+        const node = value[0] as TCodeBlockElement | undefined;
+        if (node) onChangeCode?.(getBlockCode(node));
+      }}
+    >
+      <PlateContent aria-label="Code editor" />
+    </Plate>
+  );
+}
 
 /**
- * The Code Snippet in the page editor: the code is typed in the block, and
- * highlighted as it is typed. The language, style and line numbers are in
- * the block's settings.
+ * The native Plate Code Block in the page editor: live Prism syntax
+ * highlighting on real Slate lines, inline searchable language combobox,
+ * theme/line-numbers/wrap toggles, JSON formatter, and copy button.
  */
 const meta = {
   title: 'Edit/Blocks/CodeBlock',
-  component: Edit,
+  component: PlateCodeBlockEditStory,
   decorators: [withBlock],
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
   args: {
-    block: 'code',
     data: { '@type': 'codeBlock', language: 'python', style: 'dark' },
-    onChangeBlock: fn(),
+    onChangeCode: fn(),
   },
-} satisfies Meta<typeof Edit>;
+} satisfies Meta<typeof PlateCodeBlockEditStory>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -41,25 +91,18 @@ export const Empty: Story = {
   args: { data: { '@type': 'codeBlock' } },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByPlaceholderText('Type or paste the code'),
+      canvas.getByRole('button', { name: 'Code block language' }),
     ).toBeVisible();
-  },
-};
-
-export const Typing: Story = {
-  play: async ({ args, canvas, userEvent }) => {
-    const code = canvas.getByRole('textbox', { name: 'Code' });
-    await userEvent.type(code, 'def answer():{Enter}return 42');
-    await expect(code).toHaveValue('def answer():\nreturn 42');
-    await expect(args.onChangeBlock).toHaveBeenLastCalledWith(
-      'code',
-      expect.objectContaining({ code: 'def answer():\nreturn 42' }),
-    );
   },
 };
 
 export const Dark: Story = {
   args: { data: { ...meta.args.data, code: CODE_PYTHON } },
+  play: async ({ canvas }) => {
+    const [keyword] = await canvas.findAllByText('from');
+    await expect(keyword).toHaveClass('token');
+    await expect(canvas.getByRole('button', { name: 'Copy' })).toBeVisible();
+  },
 };
 
 export const Light: Story = {

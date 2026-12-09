@@ -28,6 +28,11 @@ msgstr "Legenda"
 msgid "Center"
 msgstr "Centro"
 
+#. Default: "Code"
+#: components/Blocks/Code/Edit
+msgid "Code"
+msgstr "Código"
+
 #. Default: "Code Block"
 #: components/Blocks/Code/schema
 msgid "Code Block"
@@ -79,6 +84,11 @@ msgstr "Claro"
 #: components/Blocks/Mermaid/schema
 msgid "Mermaid Diagram"
 msgstr "Diagrama Mermaid"
+
+#. Default: "Mermaid definition"
+#: components/Blocks/Mermaid/Edit
+msgid "Mermaid definition"
+msgstr "Definição Mermaid"
 
 #. Default: "Right"
 #: components/Blocks/Mermaid/schema

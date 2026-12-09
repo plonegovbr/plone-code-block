@@ -1,13 +1,14 @@
 ---
-block: mermaidBlock
+element: mermaidBlock
 title: Mermaid Diagram
+document_model: plone.plate
 ---
 
-Draws a diagram, such as a flowchart, a sequence diagram or a pie chart, from its [Mermaid](https://mermaid.js.org/) definition, with an optional caption. The definition is typed in the block, and the diagram is drawn in the browser.
+A native Plate block that draws a diagram (flowchart, sequence diagram, class diagram, pie chart, etc.) from its [Mermaid](https://mermaid.js.org/) definition, with live preview in the editor and an optional caption. Each line of the Mermaid source is a `codeBlockLine` element.
 
 ### Fields
 
-- `code`: the Mermaid definition of the diagram.
+- `children`: list of `codeBlockLine` elements holding the Mermaid definition.
 - `caption_title` and `caption_description`: the caption below the diagram.
 - `blockWidth` and `align`: the width of the block in the page, and its alignment (`left`, `center` or `right`).
 
@@ -15,8 +16,11 @@ Draws a diagram, such as a flowchart, a sequence diagram or a pie chart, from it
 
 ```json
 {
-  "@type": "mermaidBlock",
-  "code": "flowchart LR\n  A --> B",
-  "caption_title": "From A to B"
+  "type": "mermaidBlock",
+  "caption_title": "From A to B",
+  "children": [
+    { "type": "codeBlockLine", "children": [{ "text": "flowchart LR" }] },
+    { "type": "codeBlockLine", "children": [{ "text": "  A --> B" }] }
+  ]
 }
 ```

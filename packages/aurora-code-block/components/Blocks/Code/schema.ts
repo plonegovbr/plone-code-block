@@ -1,6 +1,9 @@
 import type { BlockSchemaArgs, JSONSchema } from '@plone/types';
 import { CODE_BLOCK_DEFAULTS } from '@plonegovbr/code-block-core';
-import { getLanguages } from '../../../helpers/languages';
+import {
+  getDefaultCodeBlockOptions,
+  getLanguages,
+} from '../../../helpers/languages';
 import { captionFields, styleFields } from '../../../helpers/schema';
 
 const STYLES: [string, string][] = [
@@ -9,8 +12,10 @@ const STYLES: [string, string][] = [
 ];
 
 export function CodeBlockSchema(_args: BlockSchemaArgs = {}): JSONSchema {
+  const { defaultLanguage, defaultStyle } = getDefaultCodeBlockOptions();
+
   return {
-    title: 'Code Snippet',
+    title: 'Code Block',
     fieldsets: [
       {
         id: 'default',
@@ -39,13 +44,13 @@ export function CodeBlockSchema(_args: BlockSchemaArgs = {}): JSONSchema {
           id,
           label,
         ]),
-        default: CODE_BLOCK_DEFAULTS.language,
+        default: defaultLanguage,
         noValueOption: false,
       },
       style: {
         title: 'Style',
         choices: STYLES,
-        default: CODE_BLOCK_DEFAULTS.style,
+        default: defaultStyle,
         noValueOption: false,
       },
       showLineNumbers: {
@@ -61,6 +66,7 @@ export function CodeBlockSchema(_args: BlockSchemaArgs = {}): JSONSchema {
       lineNbr: {
         title: 'Starting Line Number',
         type: 'integer',
+        minimum: 1,
         default: CODE_BLOCK_DEFAULTS.lineNbr,
       },
       ...styleFields(),
