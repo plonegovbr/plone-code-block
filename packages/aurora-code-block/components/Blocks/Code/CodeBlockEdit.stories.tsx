@@ -99,8 +99,10 @@ export const Empty: Story = {
 export const Dark: Story = {
   args: { data: { ...meta.args.data, code: CODE_PYTHON } },
   play: async ({ canvas }) => {
+    // Slate renders the text in its own span, inside the leaf that carries
+    // Prism's classes.
     const [keyword] = await canvas.findAllByText('from');
-    await expect(keyword).toHaveClass('token');
+    await expect(keyword.closest('.token')).toHaveClass('keyword');
     await expect(canvas.getByRole('button', { name: 'Copy' })).toBeVisible();
   },
 };

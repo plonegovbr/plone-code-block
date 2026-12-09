@@ -67,8 +67,10 @@ const withData = (data: Data) => ({ data: { ...meta.args.data, ...data } });
 
 export const Default: Story = {
   play: async ({ canvas }) => {
+    // Slate renders the text in its own span, inside the leaf that carries
+    // Prism's classes.
     const [keyword] = await canvas.findAllByText('from');
-    await expect(keyword).toHaveClass('token');
+    await expect(keyword.closest('.token')).toHaveClass('keyword');
     await expect(
       await canvas.findByRole('button', { name: 'Copy' }),
     ).toBeVisible();
