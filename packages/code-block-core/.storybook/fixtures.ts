@@ -24,15 +24,3 @@ export const MERMAID_PIE_CHART =
 
 export const GIST_ID = 'ericof/6f876b895a60d07925796190a37e8263';
 export const GIST_FILE = 'docker-compose.yml';
-
-/**
- * The parameters of a story that shows published code. The Prism themes of
- * the code, Twilight and Solarized Light, don't reach the contrast that axe
- * asks for: some of their colours, and the copy button of the light style,
- * are below 4.5:1. Until the themes change, these stories don't check the
- * contrast; every other rule still applies, and the captions are checked in
- * the stories of the caption.
- */
-export const PUBLISHED_CODE_PARAMETERS = {
-  a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
-};

@@ -30,11 +30,6 @@ const meta = {
   decorators: [withWrapper],
   parameters: {
     controls: { expanded: true },
-    // The Prism themes of the published code, Twilight and Solarized Light,
-    // don't reach the contrast that axe asks for (below 4.5:1 for some tokens
-    // and the light copy button). Until the themes change, these stories don't
-    // check contrast, matching PUBLISHED_CODE_PARAMETERS in code-block-core.
-    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
     docs: {
       description: {
         component: `

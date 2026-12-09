@@ -3,7 +3,6 @@ import {
   CODE_JAVASCRIPT,
   CODE_LONG_LINES,
   CODE_PYTHON,
-  PUBLISHED_CODE_PARAMETERS,
 } from '../../.storybook/fixtures';
 import { expect } from '../../.storybook/test';
 import CodeBlockContent from './CodeBlockContent';
@@ -24,7 +23,6 @@ const meta = {
       </div>
     ),
   ],
-  parameters: { ...PUBLISHED_CODE_PARAMETERS },
   tags: ['autodocs'],
   args: {
     code: CODE_PYTHON,

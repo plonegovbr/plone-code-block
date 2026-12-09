@@ -5,7 +5,6 @@ import {
   CODE_JAVASCRIPT,
   CODE_LONG_LINES,
   CODE_PYTHON,
-  PUBLISHED_CODE_PARAMETERS,
   withBlock,
 } from '../../../.storybook/fixtures';
 import { expect } from '../../../.storybook/test';
@@ -47,7 +46,7 @@ const meta = {
   title: 'Public/Blocks/CodeBlock',
   component: PlateCodeBlockViewStory,
   decorators: [withBlock],
-  parameters: { layout: 'fullscreen', ...PUBLISHED_CODE_PARAMETERS },
+  parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
   args: {
     data: {

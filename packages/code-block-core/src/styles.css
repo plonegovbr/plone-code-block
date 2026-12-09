@@ -9,6 +9,11 @@
 
 /*
  * Prism themes
+ *
+ * Twilight for `.dark`, Solarized Light for `.light`, with the colours of
+ * their tokens adjusted to reach the 4.5:1 contrast of WCAG AA on the
+ * background of the code: Twilight's comments are lighter, and Solarized
+ * Light's text and accents are darker, with the same hues.
  */
 
 /* PrismJS 1.29.0
@@ -77,7 +82,7 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
 .code-block-wrapper.dark .token.comment,
 .code-block-wrapper.dark .token.doctype,
 .code-block-wrapper.dark .token.prolog {
-  color: #777;
+  color: #808080;
 }
 .code-block-wrapper.dark .token.punctuation {
   opacity: 0.7;
@@ -277,7 +282,7 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
 https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+css+clike+javascript+bash+docker+json+less+markdown+nginx+python+jsx+tsx+regex+rest+sass+sql+typescript+yaml&plugins=line-numbers+toolbar+copy-to-clipboard */
 .code-block-wrapper.light code[class*='language-'],
 .code-block-wrapper.light pre[class*='language-'] {
-  color: #657b83;
+  color: #5f737b;
   font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
   font-size: 1em;
   -webkit-hyphens: none;
@@ -323,7 +328,7 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light .token.comment,
 .code-block-wrapper.light .token.doctype,
 .code-block-wrapper.light .token.prolog {
-  color: #93a1a1;
+  color: #637171;
 }
 .code-block-wrapper.light .token.punctuation {
   color: #586e75;
@@ -338,7 +343,7 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light .token.property,
 .code-block-wrapper.light .token.symbol,
 .code-block-wrapper.light .token.tag {
-  color: #268bd2;
+  color: #2074af;
 }
 .code-block-wrapper.light .token.attr-name,
 .code-block-wrapper.light .token.builtin,
@@ -347,25 +352,25 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 .code-block-wrapper.light .token.selector,
 .code-block-wrapper.light .token.string,
 .code-block-wrapper.light .token.url {
-  color: #2aa198;
+  color: #207c75;
 }
 .code-block-wrapper.light .token.entity {
   background: #eee8d5;
-  color: #657b83;
+  color: #576a71;
 }
 .code-block-wrapper.light .token.atrule,
 .code-block-wrapper.light .token.attr-value,
 .code-block-wrapper.light .token.keyword {
-  color: #859900;
+  color: #677600;
 }
 .code-block-wrapper.light .token.class-name,
 .code-block-wrapper.light .token.function {
-  color: #b58900;
+  color: #8c6a00;
 }
 .code-block-wrapper.light .token.important,
 .code-block-wrapper.light .token.regex,
 .code-block-wrapper.light .token.variable {
-  color: #cb4b16;
+  color: #c24815;
 }
 .code-block-wrapper.light .token.bold,
 .code-block-wrapper.light .token.important {
