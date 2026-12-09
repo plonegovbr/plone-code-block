@@ -1,11 +1,75 @@
-import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type UserConfig } from 'vite';
 
 const core = (path: string) =>
   fileURLToPath(
     new URL(`../../packages/code-block-core/${path}`, import.meta.url),
   );
+
+const ADDON = '@plonegovbr/aurora-code-block';
+const addonDir = fileURLToPath(
+  new URL('../../packages/aurora-code-block/', import.meta.url),
+);
+
+/**
+ * The Plone packages that the add-on's stories load ship their source, which
+ * Vite compiles with the stories instead of pre-bundling it. Their own
+ * dependencies are then only pre-bundled when they're listed, as each package
+ * lists them in its `vite.extend.js` for the app. Otherwise Vite serves the
+ * CommonJS among them as it is, such as `use-sync-external-store` under the
+ * Plate editor, and the stories fail to load.
+ */
+const PLONE_PACKAGES_WITH_DEPS = ['@plone/plate', '@plone/cmsui'];
+
+/**
+ * The dependencies of Plone packages that aren't add-ons, which Plone
+ * Aurora's Vite plugin lists in the app, reached through `@plone/cmsui`.
+ */
+const PLONE_LIBRARY_DEPS = [
+  '@plone/components > clsx',
+  '@plone/components > react-aria',
+  '@plone/components > react-aria-components',
+  '@plone/icons > @react-aria/utils',
+  '@plone/icons > @react-spectrum/utils',
+  '@plone/icons > clsx',
+  '@plone/quanta > @internationalized/date',
+  '@plone/quanta > clsx',
+  '@plone/quanta > react-aria-components',
+  '@plone/quanta > react-aria-components/DropZone',
+  '@plone/quanta > react-aria-components/Form',
+  '@plone/quanta > react-aria-components/Group',
+  '@plone/quanta > react-aria-components/Modal',
+  '@plone/quanta > react-aria-components/Table',
+  '@plone/quanta > react-aria-components/Tooltip',
+  '@plone/quanta > react-aria-components/composeRenderProps',
+  '@plone/quanta > tailwind-merge',
+  '@plone/quanta > tailwind-variants',
+  '@plone/quanta > usehooks-ts',
+  '@plone/helpers > jotai',
+  '@plone/helpers > jotai/utils',
+  '@plone/helpers > jotai/vanilla',
+  '@plone/helpers > jotai-optics',
+].map((entry) => `@plone/cmsui > ${entry}`);
+
+/** The `optimizeDeps.include` of a Plone package's `vite.extend.js`. */
+const readPloneDeps = async (name: string): Promise<string[]> => {
+  const dir = fs.realpathSync(path.join(addonDir, 'node_modules', name));
+  const file = path.join(dir, 'vite.extend.js');
+  if (!fs.existsSync(file)) return [];
+  const extend: (config: UserConfig) => UserConfig = (
+    await import(pathToFileURL(file).href)
+  ).default;
+  return extend({}).optimizeDeps?.include ?? [];
+};
+
+const ploneDeps = [
+  ...(await Promise.all(PLONE_PACKAGES_WITH_DEPS.map(readPloneDeps))).flat(),
+  ...PLONE_LIBRARY_DEPS,
+  // The add-on reaches the Plone packages: the app doesn't depend on them.
+].map((entry) => `${ADDON} > ${entry}`);
 
 /**
  * The Vite configuration of the Storybook, instead of the app's
@@ -14,6 +78,9 @@ const core = (path: string) =>
  */
 export default defineConfig({
   plugins: [tailwindcss()],
+  optimizeDeps: {
+    include: ploneDeps,
+  },
   resolve: {
     alias: [
       // The core's stories import its source, so the Aurora add-on's stories
