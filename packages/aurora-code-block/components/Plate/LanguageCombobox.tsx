@@ -257,8 +257,10 @@ const LanguageCombobox = ({ value, onChange }: LanguageComboboxProps) => {
         aria-expanded={open}
         aria-controls={open ? listboxId : undefined}
         aria-haspopup="listbox"
-        aria-label={t('codeBlock.selectLanguage', {
-          defaultValue: 'Code block language',
+        // The name includes the visible language, as WCAG 2.5.3 asks.
+        aria-label={t('codeBlock.languageButton', {
+          defaultValue: 'Code block language: {{language}}',
+          language: currentLabel,
         })}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => {

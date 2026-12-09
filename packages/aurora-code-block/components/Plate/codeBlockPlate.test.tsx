@@ -120,6 +120,31 @@ describe('Published PlateRenderer (BaseCodeBlockKit)', () => {
     expect(copyBtn).toHaveTextContent('Copied');
   });
 
+  it('makes code that scrolls sideways a named region the keyboard reaches', () => {
+    const renderCode = (wrapLongLines: boolean) =>
+      render(
+        <PlateRenderer
+          editorConfig={{ plugins: BaseCodeBlockKit }}
+          value={[
+            createCodeBlockElement({
+              code: 'x = 1',
+              language: 'python',
+              wrapLongLines,
+            }),
+          ]}
+        />,
+      ).container.querySelector('pre');
+
+    const scrolling = renderCode(false);
+    expect(scrolling).toHaveAttribute('tabindex', '0');
+    expect(scrolling).toHaveAttribute('role', 'region');
+    expect(scrolling).toHaveAccessibleName('Python code');
+
+    const wrapping = renderCode(true);
+    expect(wrapping).not.toHaveAttribute('tabindex');
+    expect(wrapping).not.toHaveAttribute('role');
+  });
+
   it('renders a published Mermaid diagram and hides its Slate source lines', async () => {
     const node = createMermaidBlockElement({
       code: 'flowchart LR\n  A --> B',
@@ -166,7 +191,7 @@ describe('Editable Plate CodeBlock and MermaidBlock', () => {
 
     // Open searchable language combobox (portaled to document.body) and select JSON
     fireEvent.click(
-      screen.getByRole('button', { name: 'Code block language' }),
+      screen.getByRole('button', { name: /^Code block language/ }),
     );
     const search = screen.getByLabelText('Search language...');
     fireEvent.change(search, { target: { value: 'json' } });

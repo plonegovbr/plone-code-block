@@ -91,7 +91,7 @@ export const Empty: Story = {
   args: { data: { '@type': 'codeBlock' } },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('button', { name: 'Code block language' }),
+      canvas.getByRole('button', { name: 'Code block language: Python' }),
     ).toBeVisible();
   },
 };

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CODE_BLOCK_DEFAULTS, Caption } from '@plonegovbr/code-block-core';
 import { BlockInnerContainer } from '@plone/plate/components/ui/block-inner-container';
 import {
@@ -28,6 +29,7 @@ export function CodeBlockElementStatic(
   props: SlateElementProps<TCodeBlockElement>,
 ) {
   const { element, children } = props;
+  const { t } = useTranslation();
   const { defaultLanguage, defaultStyle } = getDefaultCodeBlockOptions();
 
   const language = element.language ?? defaultLanguage;
@@ -73,6 +75,16 @@ export function CodeBlockElementStatic(
               className={`language-${language} block-codeBlock__pre${showLineNumbers ? ' block-codeBlock__pre--numbered' : ''}`}
               data-start={lineNbr}
               style={preStyle}
+              // Long lines that don't wrap scroll sideways: the keyboard
+              // reaches the scrolling region, which says what it holds.
+              {...(!wrapLongLines && {
+                tabIndex: 0,
+                role: 'region',
+                'aria-label': t('codeBlock.codeRegion', {
+                  defaultValue: '{{language}} code',
+                  language: languageLabel,
+                }),
+              })}
             >
               <code className={`language-${language}`}>{children}</code>
             </pre>

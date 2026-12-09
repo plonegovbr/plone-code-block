@@ -1,6 +1,7 @@
 {
   "codeBlock": {
     "code": "Código",
+    "codeRegion": "Código {{language}}",
     "placeholder": "Digite ou cole o código",
     "mermaidDefinition": "Definição Mermaid",
     "mermaidPlaceholder": "Digite a definição Mermaid do diagrama",
@@ -8,6 +9,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "selectLanguage": "Linguagem do bloco de código",
+    "languageButton": "Linguagem do bloco de código: {{language}}",
     "searchLanguage": "Buscar linguagem...",
     "noLanguageFound": "Nenhuma linguagem encontrada.",
     "format": "Formatar código",
