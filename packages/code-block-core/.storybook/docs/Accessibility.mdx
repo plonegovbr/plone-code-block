@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+Every story passes the checks of the **Accessibility** panel, and the stories' tests fail on any violation: see [Working on this Storybook](?path=/docs/guides-working-on-this-storybook--docs).
+
+## The editor
+
+The code of a Code or Mermaid block is typed in a text area, labelled **Code** or **Mermaid definition**, over the highlighted code.
+It works as a code editor:
+
+| Keys | What they do |
+| --- | --- |
+| <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd> | Indent, and unindent, the selected lines. |
+| <kbd>Enter</kbd> | Starts a line with the indentation of the current one. |
+| <kbd>Backspace</kbd> | Removes a whole indent. |
+| A bracket or a quote | Wraps the selection. |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Undo, and redo: <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd> on a Mac, and also <kbd>Ctrl</kbd>+<kbd>Y</kbd> to redo on Windows. |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Stops capturing <kbd>Tab</kbd>, so the keyboard can leave the editor, and captures it again: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on a Mac. |
+| <kbd>Escape</kbd> | Leaves the editor. |
+
+In Plone Aurora, the clicks and the keys in the editor stay in the block: the page editor doesn't take them, so <kbd>Enter</kbd> starts a line of code instead of a new paragraph.
+
+## The published blocks
+
+- The code is text, which a screen reader reads, with a **Copy** button.
+- The caption follows the block, as a title and a description.
+- The frame of a Gist is named after the block's caption, or the Gist's file.
+- A Mermaid diagram is an `svg` drawn from its definition. Its caption is the way to describe it in words.
+
+## Known issue: the contrast of the code
+
+The two styles of the code are the Prism themes Twilight and Solarized Light, and some of their colours are below the contrast of 4.5:1 that WCAG asks for normal text:
+
+| Style | What | Contrast |
+| --- | --- | --- |
+| Dark | Comments, `#777` | 4.3:1 |
+| Light | The code, `#657b83` | 4.1:1 |
+| Light | Keywords, strings and functions, such as `#859900` | 2.9:1 |
+| Light | The copy button | 1.7:1 |
+
+The stories of the published code don't check the contrast until the themes change: `PUBLISHED_CODE_PARAMETERS`, in the core's `.storybook/fixtures.ts`, turns that one rule off for them.
+A theme can darken these colours with the classes of [Styling](?path=/docs/guides-styling--docs).

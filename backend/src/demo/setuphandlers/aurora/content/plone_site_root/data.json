@@ -1,0 +1,141 @@
+{
+  "@id": "/aurora",
+  "@type": "Plone Site",
+  "UID": "plone_site_root",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Code Block for Plone"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "This site shows the blocks of the plone-code-block add-ons. Edit a page and add them from the block chooser."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Code Block"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "codeBlock",
+          "blockWidth": "default",
+          "caption_description": "This script updates the admin password of a Plone site.",
+          "caption_title": "Plone Admin Password Update",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "from Testing.makerequest import makerequest\nfrom zope.component.hooks import setSite\nimport transaction\n\n\napp = makerequest(app)\nsite = app.Plone\nsetSite(site)\n\n# Change admin password\nuser = \"admin\"\npassword = \"verynotsecure\"\napp.acl_users.users.updateUserPassword(user, password)\n\n\n# Persist changes\ntransaction.commit()\napp._p_jar.sync()",
+          "language": "python",
+          "lineNbr": 1,
+          "showLineNumbers": true,
+          "style": "dark",
+          "styles": {
+            "align": "center",
+            "size": "l"
+          },
+          "type": "ploneBlock",
+          "wrapLongLines": true
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Mermaid Diagram"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "caption_title": "From the editor to the page",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "code": "flowchart LR\n  Editor[Editor writes the code] --> Block[Code Block]\n  Block --> Volto[Volto]\n  Block --> Aurora[Plone Aurora]\n  Volto --> Page[Published page]\n  Aurora --> Page",
+          "styles": {
+            "align": "center"
+          },
+          "type": "ploneBlock"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Gist Block"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "gistBlock",
+          "blockWidth": "default",
+          "caption_title": "A Docker Compose file, from a GitHub Gist",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "file": "docker-compose.yml",
+          "gistId": "ericof/6f876b895a60d07925796190a37e8263",
+          "styles": {
+            "align": "center",
+            "size": "l"
+          },
+          "type": "ploneBlock"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "contributors": [],
+  "creators": [
+    "admin"
+  ],
+  "description": "Code, Mermaid diagram and GitHub Gist blocks for Volto and Plone Aurora.",
+  "effective": null,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "aurora",
+  "is_folderish": true,
+  "items_total": 3,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "review_state": null,
+  "rights": "",
+  "subjects": [],
+  "title": "Code Block for Plone",
+  "type_title": "Plone Site",
+  "workflow_history": {},
+  "working_copy": null,
+  "working_copy_of": null
+}

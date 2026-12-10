@@ -1,0 +1,1 @@
+Added a demo backend in `backend`, with a Volto site and a Plone Aurora site that have the same example content: pages with Code, Mermaid Diagram and Gist blocks. `make install` creates them, and the Docker Compose stack runs them with the frontends. @Humanaice

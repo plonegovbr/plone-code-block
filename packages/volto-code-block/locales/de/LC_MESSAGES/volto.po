@@ -28,13 +28,18 @@ msgstr "Beschriftung"
 msgid "Center"
 msgstr "Mitte"
 
+#. Default: "Code"
+#: components/Blocks/Code/Edit
+msgid "Code"
+msgstr "Code"
+
 #. Default: "Code Block"
 #: components/Blocks/Code/schema
 msgid "Code Block"
 msgstr ""
 
 #. Default: "Dark"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Dark"
 msgstr "Dunkel"
 
@@ -71,7 +76,7 @@ msgid "Left"
 msgstr "Links"
 
 #. Default: "Light"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Light"
 msgstr "Hell"
 
@@ -79,6 +84,11 @@ msgstr "Hell"
 #: components/Blocks/Mermaid/schema
 msgid "Mermaid Diagram"
 msgstr "Mermaid-Diagramm"
+
+#. Default: "Mermaid definition"
+#: components/Blocks/Mermaid/Edit
+msgid "Mermaid definition"
+msgstr "Mermaid-Definition"
 
 #. Default: "Right"
 #: components/Blocks/Mermaid/schema

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-11-01T19:44:07.280Z\n"
+"POT-Creation-Date: 2026-12-04T16:17:36.930Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -30,13 +30,18 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
+#. Default: "Code"
+#: components/Blocks/Code/Edit
+msgid "Code"
+msgstr ""
+
 #. Default: "Code Block"
 #: components/Blocks/Code/schema
 msgid "Code Block"
 msgstr ""
 
 #. Default: "Dark"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Dark"
 msgstr ""
 
@@ -73,13 +78,18 @@ msgid "Left"
 msgstr ""
 
 #. Default: "Light"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Light"
 msgstr ""
 
 #. Default: "Mermaid Diagram"
 #: components/Blocks/Mermaid/schema
 msgid "Mermaid Diagram"
+msgstr ""
+
+#. Default: "Mermaid definition"
+#: components/Blocks/Mermaid/Edit
+msgid "Mermaid definition"
 msgstr ""
 
 #. Default: "Right"

@@ -1,0 +1,104 @@
+{
+  "__version__": "1.0.0",
+  "_blob_files_": [],
+  "_data_files_": [
+    "plone_site_root/data.json",
+    "ab0dbf90e20a4330be6f65c45254cb3d/data.json",
+    "4d866e77a7cd4fe49a6915ead3249dec/data.json",
+    "973e5744b60048298fc54414355ec0c4/data.json"
+  ],
+  "default_page": {},
+  "local_permissions": {
+    "4d866e77a7cd4fe49a6915ead3249dec": {},
+    "973e5744b60048298fc54414355ec0c4": {},
+    "ab0dbf90e20a4330be6f65c45254cb3d": {},
+    "plone_site_root": {
+      "Add portal member": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator",
+          "Owner"
+        ]
+      },
+      "Content rules: Manage rules": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Set own password": {
+        "acquire": false,
+        "roles": [
+          "Authenticated",
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Set own properties": {
+        "acquire": false,
+        "roles": [
+          "Authenticated",
+          "Manager",
+          "Site Administrator"
+        ]
+      },
+      "Show Toolbar": {
+        "acquire": false,
+        "roles": [
+          "Authenticated"
+        ]
+      },
+      "plone.resource: Export ZIP file": {
+        "acquire": false,
+        "roles": [
+          "Manager"
+        ]
+      },
+      "plone.resourceeditor: Manage Sources": {
+        "acquire": false,
+        "roles": [
+          "Manager",
+          "Site Administrator"
+        ]
+      }
+    }
+  },
+  "local_roles": {
+    "4d866e77a7cd4fe49a6915ead3249dec": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "973e5744b60048298fc54414355ec0c4": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "ab0dbf90e20a4330be6f65c45254cb3d": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    },
+    "plone_site_root": {
+      "local_roles": {
+        "admin": [
+          "Owner"
+        ]
+      }
+    }
+  },
+  "ordering": {
+    "4d866e77a7cd4fe49a6915ead3249dec": 43,
+    "973e5744b60048298fc54414355ec0c4": 42,
+    "ab0dbf90e20a4330be6f65c45254cb3d": 41
+  },
+  "relations": []
+}

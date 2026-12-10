@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Styling" />
+
+# Styling
+
+The styles come in two parts: the core's, which paint the code, the editor and the captions in both frontends, and each add-on's, which place the block on the page.
+
+## The core's styles
+
+`@plonegovbr/code-block-core/styles.css` holds:
+
+- the two styles of the code, under `.code-block-wrapper.dark` and `.code-block-wrapper.light`: the Prism themes Twilight and Solarized Light, with the line numbers and the copy button;
+- the editor, under `.code-block-wrapper.edit`: a transparent text area over the highlighted code, in the monospace font of the published code;
+- the Mermaid diagram, `.mermaidDiagram`, the Gist, `.gistWrapper`, and the caption, `.codeBlockCaption`, with its `.title` and `.description`.
+
+The Volto add-on loads it with its own styles, and the Aurora add-on imports it in its content styles.
+
+| Class | What it is |
+| --- | --- |
+| `.code-block-wrapper` | The code of a block, with its style class, `dark` or `light`, and `edit` in the editor. |
+| `.code-toolbar > .toolbar` | The copy button, at the top right of the code. |
+| `.line-numbers-rows` | The line numbers of the published code. |
+| `.line-number` | A line number in the editor. |
+| `.mermaidDiagram` | The diagram, drawn as an `svg`. |
+| `.gistWrapper` | The frame of the Gist. |
+| `.codeBlockCaption` | The caption, below every block. |
+
+To restyle the code for a site, override these rules in the site's theme, after the add-on's styles.
+
+## In Plone Aurora
+
+The Aurora add-on's `styles/content.css` is loaded in the `plone-content` layer, in the Public UI and in the editor.
+Its selectors are inside `:where()`, so a theme overrides them without fighting their specificity.
+
+Each block is placed as Aurora's image block: the block adapter sets `--block-size`, `--block-float` and `--block-margin` on the block from its size and alignment.
+
+| Custom property | Default | What it sets |
+| --- | --- | --- |
+| `--block-size-small` | `400px` | The width of a small Code Snippet or Gist. |
+| `--block-size-medium` | `600px` | The width of a medium Code Snippet or Gist. |
+| `--block-float-max-size` | `66%` | The widest a block aligned to a side gets, so the text next to it has room. |
+
+The caption takes the theme's `--muted-foreground` and `--foreground` colours, and its `--space-xs` spacing.
+
+## In Volto
+
+The Volto add-on's `theme/main.less` places the blocks: their sizes, alignment and floats.
+A Volto theme overrides it as any add-on's styles, in its own `.less` or `.css`.

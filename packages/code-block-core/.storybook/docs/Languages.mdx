@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Languages" />
+
+# Languages
+
+The languages that the settings of a code block offer are in `config.settings.codeBlock.languages`, in both frontends.
+Each item has:
+
+- `label`: the name of the language in the settings, such as `Python`;
+- `language`: the Prism grammar of the language, from `languages`.
+
+A language with no grammar, such as `plain` or `markdown`, shows as plain text.
+The Mermaid block needs the `mermaid` language for the highlighting of its definition.
+A new code block is in Python, with the dark style.
+
+## Add a language
+
+Load the Prism component of the language, then add it to the languages, in the configuration of the site or of an add-on.
+Both add-ons export `languages`, and the type of the settings.
+This adds the highlighting of Markdown, which is not loaded by default:
+
+```ts
+import type { ConfigType } from '@plone/registry';
+// In Volto, from '@plonegovbr/volto-code-block', and the type from
+// '@plonegovbr/volto-code-block/helpers/languages'.
+import { languages } from '@plonegovbr/aurora-code-block';
+import type { CodeBlockSettings } from '@plonegovbr/aurora-code-block';
+
+import 'prismjs/components/prism-markdown';
+
+export default function install(config: ConfigType) {
+  const settings = config.settings.codeBlock as CodeBlockSettings;
+
+  config.settings.codeBlock = {
+    languages: {
+      ...settings.languages,
+      markdown: { label: 'Markdown', language: languages.markdown },
+    },
+  };
+
+  return config;
+}
+```
+
+The core bundles its Prism, and loads every language it offers before any of them highlights.
+A Prism component that a site loads registers with that same Prism, so `languages.markdown` has its grammar once the import ran.
+
+## Remove a language
+
+Copy the languages without it:
+
+```ts
+const { bash, ...others } = settings.languages;
+config.settings.codeBlock = { languages: others };
+```
+
+A block saved with a language that is no longer offered shows its code as plain text.

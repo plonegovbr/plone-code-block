@@ -1,0 +1,278 @@
+{
+  "@id": "/code-blocks",
+  "@type": "Document",
+  "UID": "ab0dbf90e20a4330be6f65c45254cb3d",
+  "allow_discussion": null,
+  "blocks": {
+    "04f9f5e5-e9b4-45da-8be6-f50b0c31bb8f": {
+      "@type": "codeBlock",
+      "caption_title": "Numbered from line 10",
+      "code": "services:\n  backend:\n    image: plone/server-dev:6.2.3\n    environment:\n      SITE: Plone\n    ports:\n      - \"8080:8080\"",
+      "language": "yaml",
+      "lineNbr": 10,
+      "showLineNumbers": true,
+      "style": "light",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "46c52bb1-32a6-4fcf-a8ef-e8753c06b08c": {
+      "@type": "codeBlock",
+      "caption_description": "The block scrolls sideways.",
+      "caption_title": "Long lines not wrapped",
+      "code": "# Code to show how wrap long lines would work\n\ntext = \"This is a really, really, really, really long line including a lot of words and letters and a text that should not make any sense, but should be long, very long\"\n\nprint(text)",
+      "language": "python",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "dark",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": false
+    },
+    "49b1262e-437a-4fb6-9b16-e0120deebfdc": {
+      "@type": "codeBlock",
+      "caption_title": "Python, dark style",
+      "code": "from Testing.makerequest import makerequest\nfrom zope.component.hooks import setSite\nimport transaction\n\n\napp = makerequest(app)\nsite = app.Plone\nsetSite(site)\n\n# Change admin password\nuser = \"admin\"\npassword = \"verynotsecure\"\napp.acl_users.users.updateUserPassword(user, password)\n\n\n# Persist changes\ntransaction.commit()\napp._p_jar.sync()",
+      "language": "python",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "dark",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "4c44c4eb-5924-445a-831c-6828f2ba7adf": {
+      "@type": "codeBlock",
+      "caption_title": "Left aligned, small",
+      "code": "import React from \"react\";\nimport { useSelector } from \"react-redux\";\n\nconst MyComponent = () => {\n  const user = useSelector((state) => state.user);\n\n  return (\n    <div className=\"container\">\n      <h1>Hello, {user.name}!</h1>\n    </div>\n  );\n};\n\nexport default MyComponent;",
+      "language": "javascript",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "dark",
+      "styles": {
+        "align": "left",
+        "size": "s"
+      },
+      "wrapLongLines": true
+    },
+    "690de2fe-f855-4ee0-a6fb-15277db4b5f9": {
+      "@type": "slate",
+      "plaintext": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora.",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    },
+    "7018c172-7f54-4546-a13c-8bbfbf807ded": {
+      "@type": "slate",
+      "plaintext": "Languages and styles",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Languages and styles"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "7b129c0d-ae3b-4f92-82cf-3148bfea52a2": {
+      "@type": "slate",
+      "plaintext": "Alignment and size",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Alignment and size"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "8a8f543c-d0aa-449d-a8e0-60ca4acb67b5": {
+      "@type": "codeBlock",
+      "caption_title": "Right aligned, medium",
+      "code": "from Testing.makerequest import makerequest\nfrom zope.component.hooks import setSite\nimport transaction\n\n\napp = makerequest(app)\nsite = app.Plone\nsetSite(site)\n\n# Change admin password\nuser = \"admin\"\npassword = \"verynotsecure\"\napp.acl_users.users.updateUserPassword(user, password)\n\n\n# Persist changes\ntransaction.commit()\napp._p_jar.sync()",
+      "language": "python",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "light",
+      "styles": {
+        "align": "right",
+        "size": "m"
+      },
+      "wrapLongLines": true
+    },
+    "9d82d21d-ffee-42d9-a717-20e58d9133a0": {
+      "@type": "codeBlock",
+      "caption_title": "Without line numbers",
+      "code": "git clone git@github.com:plonegovbr/plone-code-block.git\ncd plone-code-block\nmake install\nmake backend-start",
+      "language": "bash",
+      "lineNbr": 1,
+      "showLineNumbers": false,
+      "style": "dark",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "aa4f98e9-60c9-42c4-83ed-5787c421e6a5": {
+      "@type": "slate",
+      "plaintext": "Line numbers",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Line numbers"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "baa7f78f-83a3-402c-a3a0-75c654ce8c73": {
+      "@type": "codeBlock",
+      "caption_title": "Long lines wrapped",
+      "code": "# Code to show how wrap long lines would work\n\ntext = \"This is a really, really, really, really long line including a lot of words and letters and a text that should not make any sense, but should be long, very long\"\n\nprint(text)",
+      "language": "python",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "dark",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "ca749461-c0b2-45a6-b301-1e0f8601d48b": {
+      "@type": "slate",
+      "plaintext": "Long lines",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "Long lines"
+            }
+          ],
+          "type": "h2"
+        }
+      ]
+    },
+    "d45f85c5-6c5f-491f-bca6-4c730dbe05f0": {
+      "@type": "codeBlock",
+      "caption_description": "Example of a modern React component using hooks and Redux.",
+      "caption_title": "React Functional Component",
+      "code": "import React from \"react\";\nimport { useSelector } from \"react-redux\";\n\nconst MyComponent = () => {\n  const user = useSelector((state) => state.user);\n\n  return (\n    <div className=\"container\">\n      <h1>Hello, {user.name}!</h1>\n    </div>\n  );\n};\n\nexport default MyComponent;",
+      "language": "jsx",
+      "lineNbr": 1,
+      "showLineNumbers": true,
+      "style": "light",
+      "styles": {
+        "align": "center",
+        "size": "l"
+      },
+      "wrapLongLines": true
+    },
+    "e3da4f30-f09e-4a31-9c65-af157ab16783": {
+      "@type": "title"
+    },
+    "f65f52e3-a781-4708-b478-5f43bf450f73": {
+      "@type": "slate",
+      "plaintext": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora.",
+      "value": [
+        {
+          "children": [
+            {
+              "text": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora."
+            }
+          ],
+          "type": "p"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": [
+      "e3da4f30-f09e-4a31-9c65-af157ab16783",
+      "7018c172-7f54-4546-a13c-8bbfbf807ded",
+      "49b1262e-437a-4fb6-9b16-e0120deebfdc",
+      "d45f85c5-6c5f-491f-bca6-4c730dbe05f0",
+      "aa4f98e9-60c9-42c4-83ed-5787c421e6a5",
+      "9d82d21d-ffee-42d9-a717-20e58d9133a0",
+      "04f9f5e5-e9b4-45da-8be6-f50b0c31bb8f",
+      "ca749461-c0b2-45a6-b301-1e0f8601d48b",
+      "baa7f78f-83a3-402c-a3a0-75c654ce8c73",
+      "46c52bb1-32a6-4fcf-a8ef-e8753c06b08c",
+      "7b129c0d-ae3b-4f92-82cf-3148bfea52a2",
+      "4c44c4eb-5924-445a-831c-6828f2ba7adf",
+      "690de2fe-f855-4ee0-a6fb-15277db4b5f9",
+      "8a8f543c-d0aa-449d-a8e0-60ca4acb67b5",
+      "f65f52e3-a781-4708-b478-5f43bf450f73"
+    ]
+  },
+  "changeNote": "",
+  "contributors": [],
+  "created": "2026-12-04T11:54:56+00:00",
+  "creators": [
+    "admin"
+  ],
+  "description": "Syntax highlighting, line numbers, captions, sizes and alignment.",
+  "effective": "2026-12-04T11:54:00+00:00",
+  "exclude_from_nav": false,
+  "expires": null,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "code-blocks",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "document_view",
+  "lock": {
+    "locked": false,
+    "stealable": true
+  },
+  "modified": "2026-12-04T11:54:56+00:00",
+  "nav_title": null,
+  "preview_caption_link": null,
+  "review_state": "published",
+  "rights": "",
+  "subjects": [],
+  "title": "Code blocks",
+  "type_title": "Page",
+  "version": "current",
+  "versioning_enabled": true,
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": "admin",
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-12-04T11:54:56+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": "admin",
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-12-04T11:54:56+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

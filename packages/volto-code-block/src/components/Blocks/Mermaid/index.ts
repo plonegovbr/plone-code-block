@@ -3,12 +3,9 @@ import type { BlockConfigBase, BlocksFormData } from '@plone/types';
 import showcaseSVG from '@plone/volto/icons/showcase.svg';
 import MermaidBlockView from './View';
 import { mermaidSchema } from './schema';
-import type { CaptionedBlock } from '../types';
+import type { MermaidBlockFields } from '@plonegovbr/code-block-core';
 
-export interface MermaidBlockFields extends CaptionedBlock {
-  code?: string;
-  style?: string;
-}
+export type { MermaidBlockFields };
 
 export interface MermaidBlockData extends BlocksFormData, MermaidBlockFields {}
 

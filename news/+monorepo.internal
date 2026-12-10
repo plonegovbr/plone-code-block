@@ -1,0 +1,1 @@
+Reorganized the repository with repoplone 2: the Volto add-on lives in `packages/`, next to a Volto app in `volto` that develops it. The Makefiles and the CI read their settings from `repository.toml`, and the repository moved to `plonegovbr/plone-code-block`. @Humanaice

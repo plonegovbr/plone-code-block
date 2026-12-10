@@ -1,0 +1,1 @@
+Moved the code editor, the syntax highlighting, the Mermaid and Gist views and the Prism themes to `@plonegovbr/code-block-core`, which the add-on now depends on. The layout of the blocks stays in the add-on. @Humanaice

@@ -3,16 +3,9 @@ import type { BlockConfigBase, BlocksFormData } from '@plone/types';
 import codeSVG from '@plone/volto/icons/code.svg';
 import CodeBlockView from './View';
 import { codeSchema } from './schema';
-import type { CaptionedBlock } from '../types';
+import type { CodeBlockFields } from '@plonegovbr/code-block-core';
 
-export interface CodeBlockFields extends CaptionedBlock {
-  code?: string;
-  language?: string;
-  style?: string;
-  showLineNumbers?: boolean;
-  wrapLongLines?: boolean;
-  lineNbr?: number;
-}
+export type { CodeBlockFields };
 
 export interface CodeBlockData extends BlocksFormData, CodeBlockFields {}
 

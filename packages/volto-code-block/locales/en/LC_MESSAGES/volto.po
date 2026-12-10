@@ -28,13 +28,18 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
+#. Default: "Code"
+#: components/Blocks/Code/Edit
+msgid "Code"
+msgstr ""
+
 #. Default: "Code Block"
 #: components/Blocks/Code/schema
 msgid "Code Block"
 msgstr ""
 
 #. Default: "Dark"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Dark"
 msgstr ""
 
@@ -71,13 +76,18 @@ msgid "Left"
 msgstr ""
 
 #. Default: "Light"
-#: components/SyntaxHighlighter/Styles
+#: components/Blocks/Code/styles
 msgid "Light"
 msgstr ""
 
 #. Default: "Mermaid Diagram"
 #: components/Blocks/Mermaid/schema
 msgid "Mermaid Diagram"
+msgstr ""
+
+#. Default: "Mermaid definition"
+#: components/Blocks/Mermaid/Edit
+msgid "Mermaid definition"
 msgstr ""
 
 #. Default: "Right"

@@ -14,25 +14,20 @@
   "homepage": "https://github.com/plonegovbr/plone-code-block#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:plonegovbr/plone-code-block"
+    "url": "git+https://github.com/plonegovbr/plone-code-block.git",
+    "directory": "packages/volto-code-block"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
-    "dry-release": "release-it --dry-run",
-    "release": "release-it",
-    "release-major-alpha": "release-it major --preRelease=alpha",
-    "release-alpha": "release-it --preRelease=alpha",
     "typecheck": "tsc --noEmit -p tsconfig.dev.json"
   },
   "addons": [],
   "theme": "",
   "dependencies": {
-    "mermaid": "10.8.0",
-    "prismjs": "1.30.0",
-    "react-gist": "1.2.4"
+    "@plonegovbr/code-block-core": "workspace:^"
   },
   "peerDependencies": {
     "react": "^18.2.0",
@@ -41,22 +36,19 @@
     "react-redux": "^8.1.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
     "@plone/registry": "workspace:*",
     "@plone/scripts": "workspace:*",
     "@plone/types": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "@testing-library/react": "^16.2.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.3",
-    "@testing-library/react": "^16.2.0",
-    "release-it": "^19.0.5",
     "vitest": "^3.1.2"
   },
   "files": [
     "CHANGELOG.md",
-    "babel.config.js",
     "locales",
-    "src",
-    "tsconfig.json"
+    "src"
   ]
 }

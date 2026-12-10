@@ -1,0 +1,1 @@
+Moved the add-on to the `plonegovbr/plone-code-block` repository, which releases it with repoplone, and set its `repository` in `package.json`. @Humanaice

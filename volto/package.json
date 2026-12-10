@@ -1,0 +1,66 @@
+{
+  "name": "@plonegovbr/volto-code-block-dev",
+  "version": "4.1.0",
+  "private": true,
+  "description": "The Volto app of plone-code-block, to develop the Volto add-on.",
+  "author": "PloneGov-BR",
+  "homepage": "https://github.com/plonegovbr/plone-code-block",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "start": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto start",
+    "start:prod": "pnpm --filter @plone/volto start:prod",
+    "build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build",
+    "build:deps": "pnpm --filter @plone/registry --filter @plone/components --filter @plonegovbr/code-block-core build",
+    "dev:core": "pnpm --filter @plonegovbr/code-block-core dev",
+    "i18n": "pnpm --filter @plonegovbr/volto-code-block i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
+    "test": "pnpm --filter @plonegovbr/code-block-core test -- --run && pnpm --filter @plonegovbr/volto-code-block exec vitest --passWithNoTests",
+    "typecheck": "pnpm --filter @plonegovbr/code-block-core typecheck && pnpm --filter @plonegovbr/volto-code-block typecheck",
+    "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/{code-block-core,volto-code-block}/src/**/*.{js,jsx,ts,tsx}'",
+    "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/{code-block-core,volto-code-block}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier": "prettier --check '../packages/{code-block-core,volto-code-block}/src/**/*.{js,jsx,ts,tsx}'",
+    "prettier:fix": "prettier --write '../packages/{code-block-core,volto-code-block}/src/**/*.{js,jsx,ts,tsx}'",
+    "stylelint": "stylelint --config .stylelintrc '../packages/{code-block-core,volto-code-block}/src/**/*.{css,scss,less}' --allow-empty-input",
+    "stylelint:fix": "stylelint --config .stylelintrc '../packages/{code-block-core,volto-code-block}/src/**/*.{css,scss,less}' --fix --allow-empty-input",
+    "storybook": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto storybook dev -p 6006 -c $(pwd)/.storybook",
+    "storybook-build": "VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto build-storybook -c $(pwd)/.storybook",
+    "test:acceptance": "playwright test",
+    "test:acceptance:ui": "playwright test --ui"
+  },
+  "dependencies": {
+    "@plone/volto": "workspace:*",
+    "@plone/registry": "workspace:*",
+    "@eeacms/volto-accordion-block": "^13.1.1",
+    "@plonegovbr/volto-code-block": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "mrs-developer": "^2.2.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
+      "react-refresh": "^0.14.2",
+      "webpack": "catalog:"
+    },
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher",
+      "cypress"
+    ],
+    "onlyBuiltDependencies": [
+      "core-js",
+      "core-js-pure",
+      "es5-ext",
+      "esbuild",
+      "lightningcss-cli",
+      "unrs-resolver"
+    ]
+  },
+  "packageManager": "pnpm@10.20.0"
+}
