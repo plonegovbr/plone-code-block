@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){return typeof e==`object`&&`length`in e?e:Array.from(e)}function n(){return(n=e((()=>{})))()}export{n,t};
