@@ -22,6 +22,9 @@ RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     rm package.json.temp
     pnpm dlx mrs-developer missdev --no-config --fetch-https
     pnpm install && pnpm build:deps
+    # The builder's `build:deps` does not build the shared core package, and
+    # the add-on imports its `dist`, so build it here, as the Aurora image does.
+    pnpm --filter @plonegovbr/code-block-core build
     pnpm build
     # This is necessary because the build is trying to recreate the node_modules folder
     # by telling it to CI=1 it will just recreate them
