@@ -3,8 +3,8 @@ name: Release
 # Publishes @plonegovbr/code-block-core, @plonegovbr/volto-code-block and
 # @plonegovbr/aurora-code-block to npm when a GitHub release is published.
 # `repoplone release` bumps the versions, builds the changelogs, tags and
-# creates that release; with `publish = false` in repository.toml it uploads
-# nothing itself.
+# creates that release; with `mode = "trusted"` in each package's publishing
+# table in repository.toml it uploads nothing itself.
 #
 # npm uses trusted publishing (OIDC), so no token is stored here. Each package
 # needs a trusted publisher for this repository, this workflow file

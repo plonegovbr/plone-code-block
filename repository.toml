@@ -45,7 +45,7 @@ apps = ["volto"]
 
 [package.publishing]
 # Use trusted publishing for this package
-mode = "none"
+mode = "trusted"
 
 [[package.media]]
 url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/block-dark.png"
@@ -66,7 +66,7 @@ apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
-mode = "none"
+mode = "trusted"
 
 [[package]]
 type = "node"
@@ -79,4 +79,4 @@ apps = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
-mode = "none"
+mode = "trusted"

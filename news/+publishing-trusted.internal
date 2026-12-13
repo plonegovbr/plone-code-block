@@ -1,0 +1,1 @@
+Set the publishing mode of the three npm packages to `trusted` in `repository.toml`, as they are published by the release workflow through trusted publishing. @ericof
