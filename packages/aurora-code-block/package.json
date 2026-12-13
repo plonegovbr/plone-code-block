@@ -11,7 +11,8 @@
     "code",
     "mermaid",
     "gist",
-    "react"
+    "react",
+    "aurora-addon"
   ],
   "author": "PloneGov-BR",
   "homepage": "https://github.com/plonegovbr/plone-code-block#readme",
