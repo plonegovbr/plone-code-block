@@ -7,6 +7,9 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/plonegovbr/plone-code-block"
 compose = ["docker-compose.yml"]
+description = "Code, Mermaid diagram and GitHub Gist blocks for Volto and Plone Aurora sites."
+documentation_url = "https://plonegovbr.github.io/plone-code-block/"
+keywords = ["plone", "volto", "aurora", "aurora-addon", "code", "mermaid", "gist"]
 
 [repository.towncrier]
 section = "Repository"
@@ -14,18 +17,18 @@ settings = "towncrier.toml"
 
 # The demo backend: a Plone site per frontend, with example content. It has
 # no package of its own: the blocks need nothing from the backend.
-[[component]]
+[[app]]
 name = "backend"
 type = "python-plone"
 path = "backend"
 
-[[component]]
+[[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@plonegovbr/volto-code-block"
 
-[[component]]
+[[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
@@ -38,9 +41,19 @@ path = "packages/volto-code-block"
 code_path = "src"
 changelog = "packages/volto-code-block/CHANGELOG.md"
 towncrier.settings = "packages/volto-code-block/towncrier.toml"
-components = ["volto"]
+apps = ["volto"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "none"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/block-dark.png"
+caption = "Code block with the dark style"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/block-light.png"
+caption = "Code block with the light style"
 
 [[package]]
 type = "node-aurora"
@@ -49,9 +62,11 @@ path = "packages/aurora-code-block"
 code_path = "."
 changelog = "packages/aurora-code-block/CHANGELOG.md"
 towncrier.settings = "packages/aurora-code-block/towncrier.toml"
-components = ["aurora"]
+apps = ["aurora"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "none"
 
 [[package]]
 type = "node"
@@ -60,6 +75,8 @@ path = "packages/code-block-core"
 code_path = "src"
 changelog = "packages/code-block-core/CHANGELOG.md"
 towncrier.settings = "packages/code-block-core/towncrier.toml"
-components = ["volto", "aurora"]
+apps = ["volto", "aurora"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "none"

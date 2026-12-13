@@ -1,0 +1,1 @@
+Updated `repository.toml` to the format of repoplone 2.0.0a4: `[[component]]` tables became `[[app]]`, and the add-ons now give their listing metadata (description, documentation, keywords and screenshots) in the file. @ericof
