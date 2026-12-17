@@ -18,7 +18,7 @@ Both add-ons store the same block data, so a page written in one frontend shows 
 
 ## Features
 
-- **Code Block / Code Snippet** (`codeBlock`): source code with syntax highlighting, line numbers, a copy button and a caption.
+- **Code Block** (`codeBlock`): source code with syntax highlighting, line numbers, a copy button and a caption.
 - **Mermaid Diagram** (`mermaidBlock`): diagrams rendered from their text definition, with a live preview while editing.
 - **Gist Block** (`gistBlock`): embedded GitHub Gists, whole or one of their files.
 

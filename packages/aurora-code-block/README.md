@@ -8,7 +8,7 @@ Add-on with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plo
 
 ## Features
 
-- **Code Snippet** (`codeBlock`): source code with syntax highlighting, line numbers, a copy button and a caption. The code is typed in the block itself.
+- **Code Block** (`codeBlock`): source code with syntax highlighting, line numbers, a copy button and a caption. The code is typed in the block itself.
 - **Mermaid Diagram** (`mermaidBlock`): diagrams drawn from their text definition, with a preview below the definition while you type it.
 - **Gist Block** (`gistBlock`): embedded GitHub Gists, whole or one of their files.
 
@@ -17,12 +17,13 @@ A page written in Volto shows the same in Plone Aurora, and the other way around
 
 Each block has the width, alignment and, for the code and the Gist, size settings of Plone Aurora: a block aligned to the left or right floats, and the text flows next to it.
 
-### The Code Snippet and the Plate code block
+### The Code Block and the Plate code block
 
-The editor of Plone Aurora has a code block of its own, **Code Block** in the slash menu, so this add-on calls its block **Code Snippet**.
+The editor of Plone Aurora has a code block of its own.
+This add-on replaces it with its **Code Block**, which takes its place in the slash menu.
 
 Plone Aurora converts the `codeBlock` blocks of pages written in Volto to its own code block, and drops their style, line numbers and other settings.
-With this add-on installed, it keeps them as Code Snippets instead, with all their settings.
+With this add-on installed, it keeps them as Code Blocks instead, with all their settings.
 
 ## Installation
 
@@ -44,7 +45,7 @@ export { addons };
 
 ## Test installation
 
-Start Plone Aurora, log in, edit a page, type `/` in an empty paragraph, and choose **Code Snippet**, **Mermaid Diagram** or **Gist Block**.
+Start Plone Aurora, log in, edit a page, type `/` in an empty paragraph, and choose **Code Block**, **Mermaid Diagram** or **Gist Block**.
 
 ## Configuration
 
@@ -78,7 +79,7 @@ export default function install(config: ConfigType) {
 }
 ```
 
-A new Code Snippet is in Python, with the dark style.
+A new Code Block is in Python, with the dark style.
 
 ## Development
 
