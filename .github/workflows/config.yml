@@ -28,9 +28,12 @@ on:
       storybook:
         description: "Flag reporting if we should build the Storybooks"
         value: ${{ jobs.config.outputs.storybook }}
-      storybook-deploy:
-        description: "Whether to deploy the Storybooks or not"
-        value: ${{ jobs.config.outputs.storybook-deploy }}
+      docs:
+        description: "Flag reporting if we should build and check the documentation"
+        value: ${{ jobs.config.outputs.docs }}
+      deploy-docs:
+        description: "Flag reporting if we should deploy the documentation and the Storybooks to GitHub Pages"
+        value: ${{ jobs.config.outputs.deploy-docs }}
       base-tag:
         description: "Base tag to be used when creating container images"
         value: ${{ jobs.config.outputs.base-tag }}
@@ -60,8 +63,12 @@ jobs:
       backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
       volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
       aurora: ${{ steps.filter.outputs.aurora == 'true' || steps.filter.outputs.ci == 'true' }}
-      storybook: ${{ steps.filter.outputs.storybook == 'true' || steps.filter.outputs.ci == 'true' }}
-      storybook-deploy: ${{ steps.vars.outputs.storybook-deploy }}
+      # GitHub Pages publishes the documentation and the Storybooks as one
+      # site, so when either changes on main both are built: the site never
+      # ships half of a change.
+      storybook: ${{ steps.filter.outputs.storybook == 'true' || steps.filter.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
+      docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
+      deploy-docs: ${{ steps.deploy-docs.outputs.deploy-docs }}
       base-tag: ${{ steps.vars.outputs.base-tag }}
       image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
       plone-version: ${{ steps.repoplone.outputs.backend-version }}
@@ -89,7 +96,6 @@ jobs:
         shell: bash
         run: |
           echo "base-tag=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
-          echo "storybook-deploy=${{ github.event.repository.private == false && github.ref == 'refs/heads/main' }}" >> "$GITHUB_OUTPUT"
 
       # One filter per component, from repoplone (its folder and the folders
       # of its packages), plus the folders no component owns.
@@ -106,6 +112,21 @@ jobs:
               - 'aurora/**'
               - 'packages/**'
               - '.github/workflows/storybook.yml'
+            # The docs build with the backend app's environment, read the
+            # version of the repository, and document the packages.
+            docs:
+              - 'docs/**'
+              - 'backend/**'
+              - 'packages/**'
+              - 'version.txt'
+
+      # Publish on GitHub Pages from main, when the documentation, the
+      # Storybooks or the CI changed.
+      - name: Compute whether to deploy the documentation and Storybook
+        id: deploy-docs
+        shell: bash
+        run: |
+          echo "deploy-docs=${{ github.event.repository.private == false && github.ref == 'refs/heads/main' && (steps.filter.outputs.storybook == 'true' || steps.filter.outputs.docs == 'true' || steps.filter.outputs.ci == 'true') }}" >> "$GITHUB_OUTPUT"
 
       - name: Test vars
         run: |
@@ -120,4 +141,5 @@ jobs:
           echo 'Paths - aurora: ${{ steps.filter.outputs.aurora }}'
           echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
           echo 'Paths - storybook: ${{ steps.filter.outputs.storybook }}'
-          echo 'storybook-deploy: ${{ steps.vars.outputs.storybook-deploy }}'
+          echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
+          echo 'deploy-docs: ${{ steps.deploy-docs.outputs.deploy-docs }}'

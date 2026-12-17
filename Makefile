@@ -182,6 +182,21 @@ i18n:  ## Update locales
 	$(MAKE) -C "./aurora/" i18n
 
 ###########################################
+# Documentation
+###########################################
+.PHONY: docs-install
+docs-install:  ## Install the documentation's requirements, in the backend's virtual environment
+	$(MAKE) -C "./docs/" install
+
+.PHONY: docs-html
+docs-html:  ## Build the documentation in docs/_build/html
+	$(MAKE) -C "./docs/" html
+
+.PHONY: docs-livehtml
+docs-livehtml:  ## Build the documentation, and rebuild it on changes, at http://localhost:8050
+	$(MAKE) -C "./docs/" livehtml
+
+###########################################
 # Testing
 ###########################################
 .PHONY: test

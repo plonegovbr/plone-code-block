@@ -70,9 +70,38 @@ jobs:
     if: ${{ needs.config.outputs.storybook == 'true' }}
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      deploy: ${{ needs.config.outputs.storybook-deploy == 'true' }}
+      artifacts-store: ${{ needs.config.outputs.deploy-docs == 'true' }}
     permissions:
-      contents: write
+      contents: read
+
+  docs:
+    name: "Documentation"
+    uses: ./.github/workflows/docs.yml
+    needs:
+      - config
+    with:
+      python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.docs == 'true' }}
+
+  deploy-docs:
+    name: "Deploy documentation and Storybook"
+    uses: ./.github/workflows/docs-publish.yml
+    needs:
+      - config
+      - storybook
+      - docs
+    if: ${{ needs.config.outputs.deploy-docs == 'true' }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    with:
+      artifacts-docs-name: ${{ needs.docs.outputs.artifacts-name }}
+      artifacts-storybook-name: ${{ needs.storybook.outputs.artifacts-name }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
 
   report:
     name: "Final report"
@@ -84,6 +113,8 @@ jobs:
       - volto
       - aurora
       - storybook
+      - docs
+      - deploy-docs
     steps:
       - name: Write report
         run: |
@@ -95,3 +126,5 @@ jobs:
           echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

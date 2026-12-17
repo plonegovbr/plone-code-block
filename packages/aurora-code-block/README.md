@@ -3,7 +3,7 @@
 Add-on with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plone.org) projects with [Plone Aurora](https://github.com/plone/aurora).
 
 [![npm](https://img.shields.io/npm/v/@plonegovbr/aurora-code-block)](https://www.npmjs.com/package/@plonegovbr/aurora-code-block)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/)
+[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/storybook/)
 [![CI](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml)
 
 ## Features

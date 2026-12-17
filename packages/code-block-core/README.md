@@ -2,7 +2,7 @@
 
 Host-neutral code editor, syntax highlighter, Mermaid diagram and GitHub Gist components, shared by [`@plonegovbr/volto-code-block`](https://www.npmjs.com/package/@plonegovbr/volto-code-block) and [`@plonegovbr/aurora-code-block`](https://www.npmjs.com/package/@plonegovbr/aurora-code-block).
 
-It depends on React, Prism (bundled), Mermaid and `react-gist`, and on nothing of Volto or Plone Aurora. The add-ons register the blocks, their settings and their layout; this package draws what is inside them.
+It depends on React, Prism (bundled), Pele and `react-gist`, and on nothing of Volto or Plone Aurora. The add-ons register the blocks, their settings and their layout; this package draws what is inside them.
 
 ```ts
 import {
