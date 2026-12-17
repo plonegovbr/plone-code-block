@@ -48,11 +48,11 @@ apps = ["volto"]
 mode = "trusted"
 
 [[package.media]]
-url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/block-dark.png"
+url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/docs/_static/screenshots/block-dark.png"
 caption = "Code block with the dark style"
 
 [[package.media]]
-url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/block-light.png"
+url = "https://raw.githubusercontent.com/plonegovbr/plone-code-block/main/docs/docs/_static/screenshots/block-light.png"
 caption = "Code block with the light style"
 
 [[package]]

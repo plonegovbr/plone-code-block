@@ -3,7 +3,8 @@
 Add-ons with code, Mermaid diagram and GitHub Gist blocks for [Plone](https://plone.org) projects, for both [Volto](https://github.com/plone/volto) and [Plone Aurora](https://github.com/plone/aurora).
 
 [![CI](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml/badge.svg)](https://github.com/plonegovbr/plone-code-block/actions/workflows/main.yml)
-[![Storybook](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/)
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://plonegovbr.github.io/plone-code-block/)
+[![Storybook](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://plonegovbr.github.io/plone-code-block/storybook/)
 
 **plone-code-block** is a monorepo that ships three npm packages, released together in the same version.
 A site installs the add-on of its frontend, Volto or Plone Aurora, which brings the shared core with it.
@@ -27,13 +28,23 @@ No backend add-on is required.
 
 #### Code Block with Dark style
 
-<img alt="Code Block with Dark style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-dark.png" width="500" />
+<img alt="Code Block with Dark style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/docs/_static/screenshots/block-dark.png" width="500" />
 
 #### Code Block with Light style
 
-<img alt="Code Block with Light style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/block-light.png" width="500" />
+<img alt="Code Block with Light style" src="https://github.com/plonegovbr/plone-code-block/raw/main/docs/docs/_static/screenshots/block-light.png" width="500" />
 
-You can also explore the components and guides in the [Storybook](https://plonegovbr.github.io/plone-code-block/).
+You can also explore the components and guides in the [Storybook](https://plonegovbr.github.io/plone-code-block/storybook/).
+
+## Documentation
+
+Full documentation is available at **[plonegovbr.github.io/plone-code-block](https://plonegovbr.github.io/plone-code-block/)**.
+
+- [Install the add-on in a Volto project](https://plonegovbr.github.io/plone-code-block/how-to-guides/install-volto.html)
+- [Install the add-on in a Plone Aurora project](https://plonegovbr.github.io/plone-code-block/how-to-guides/install-aurora.html)
+- [Add your first Code Block](https://plonegovbr.github.io/plone-code-block/tutorials/first-code-block.html)
+- [Add a language to the Code Block](https://plonegovbr.github.io/plone-code-block/how-to-guides/add-a-language.html)
+- [Full reference](https://plonegovbr.github.io/plone-code-block/reference/)
 
 ## Installation
 
@@ -58,7 +69,7 @@ plone-code-block/
 ### Prerequisites
 
 - [uv](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
-- [Node.js 24 and pnpm](https://6.docs.plone.org/install/create-project.html#node-js) (via Corepack)
+- [Node.js 24 and pnpm](https://6.docs.plone.org/install/create-project-cookieplone.html#node-js) (via Corepack)
 - [Make](https://6.docs.plone.org/install/create-project-cookieplone.html#make)
 - [Git](https://6.docs.plone.org/install/create-project-cookieplone.html#git)
 - [Docker](https://docs.docker.com/get-started/get-docker/) (optional, for acceptance tests and the local stack)
