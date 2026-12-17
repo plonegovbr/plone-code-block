@@ -49,6 +49,15 @@ describe('CodeView with data that skipped the sidebar form', () => {
     expect(pre?.getAttribute('data-start')).toBe('5');
   });
 
+  it('highlights the lines it is asked to, by their numbers', () => {
+    const { container } = render(
+      <CodeView code={'a\nb\nc'} lineNbr={41} highlightLines="42, 43" />,
+    );
+    const pre = container.querySelector('pre');
+    expect(pre?.getAttribute('data-line')).toBe('42,43');
+    expect(pre?.getAttribute('data-line-offset')).toBe('40');
+  });
+
   it.each(['cobol', 'markdown'])('does not break on %s', (language) => {
     const { container } = render(<CodeView code="a" language={language} />);
     expect(container.querySelector('code')?.textContent).toContain('a');

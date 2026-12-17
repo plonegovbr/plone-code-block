@@ -239,6 +239,90 @@
             }
           ],
           "type": "p"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "Highlighted lines"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
+              "text": "The code below is taken from the code of this add-on. Its first line is the line where the snippet sits in its file, so the highlighted numbers are the numbers of the file."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "type": "ploneBlock",
+          "@type": "codeBlock",
+          "blockWidth": "default",
+          "caption_title": "The import that loads the Line Highlight plugin, from the languages module",
+          "code": "// The Line Highlight plugin comes after the languages: it draws the lines that\n// a `pre` asks for with `data-line`.\nimport 'prismjs/plugins/line-highlight/prism-line-highlight';",
+          "highlightLines": "25",
+          "language": "typescript",
+          "lineNbr": 23,
+          "showLineNumbers": true,
+          "style": "dark",
+          "styles": {
+            "align": "center",
+            "size": "l"
+          },
+          "wrapLongLines": true,
+          "children": [
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "ploneBlock",
+          "@type": "codeBlock",
+          "blockWidth": "default",
+          "caption_title": "The attributes the highlighter sets, from line 60 of the component",
+          "code": "  // The line-highlight plugin of Prism reads the lines and the number of the\n  // first line from the `pre`: `data-line-offset` is the number before it.\n  const dataLine = toDataLine(parseHighlightLines(highlightLines));\n  const dataLineOffset = dataLine ? (lineNbr ?? 1) - 1 : undefined;\n\n  const style: CSSProperties | undefined =\n    showLineNumbers && lineNbr !== undefined\n      ? { counterReset: `linenumber ${lineNbr - 1}` }\n      : undefined;",
+          "highlightLines": "62-63, 66",
+          "language": "tsx",
+          "lineNbr": 60,
+          "showLineNumbers": true,
+          "style": "dark",
+          "styles": {
+            "align": "center",
+            "size": "l"
+          },
+          "wrapLongLines": true,
+          "children": [
+            {
+              "text": ""
+            }
+          ]
+        },
+        {
+          "type": "ploneBlock",
+          "@type": "codeBlock",
+          "blockWidth": "default",
+          "caption_title": "The parser of the setting, with the ranges 1-2 and 5 highlighted",
+          "code": "/** A run of line numbers, both ends included. */\nexport type LineRange = [number, number];\n\n/**\n * Reads the \"Highlight lines\" setting, in Prism's `data-line` syntax: `5`,\n * `1-5`, `1,4` or `1-2, 5, 9-20`. Whitespace is ignored. The numbers are the\n * line numbers the reader sees. Anything that is not a number or a range is\n * left out, and so is a range that ends before it starts.",
+          "highlightLines": "1-2, 5",
+          "language": "typescript",
+          "lineNbr": 1,
+          "showLineNumbers": true,
+          "style": "light",
+          "styles": {
+            "align": "center",
+            "size": "l"
+          },
+          "wrapLongLines": true,
+          "children": [
+            {
+              "text": ""
+            }
+          ]
         }
       ]
     }

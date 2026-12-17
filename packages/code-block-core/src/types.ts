@@ -29,6 +29,8 @@ export interface CodeBlockFields extends CaptionedBlock {
   showLineNumbers?: boolean;
   wrapLongLines?: boolean;
   lineNbr?: number;
+  /** Lines to highlight, in Prism's `data-line` syntax, such as `1-2, 5`. */
+  highlightLines?: string;
 }
 
 /** The data of the Mermaid block (`mermaidBlock`). */

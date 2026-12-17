@@ -4,7 +4,7 @@ block: mermaidBlock
 
 Renders a Mermaid diagram from its text definition, with an optional caption.
 
-The diagram is drawn in the browser, and the block renders nothing while `code` is empty.
+The diagram is drawn in the browser by [Pele](https://pele.run/), which follows the Mermaid 12.1 syntax, and the block renders nothing while `code` is empty. The diagram gets no links and no images from its definition.
 
 ### Fields
 

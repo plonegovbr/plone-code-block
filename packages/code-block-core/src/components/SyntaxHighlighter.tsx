@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useMemo, useRef } from 'react';
-import Prism from '../prism/prism';
+import Prism, { highlightElement } from '../prism/prism';
 import { highlight } from '../prism/languages';
+import { parseHighlightLines, toDataLine } from '../helpers/highlightLines';
 
 import 'prismjs/plugins/toolbar/prism-toolbar';
 import 'prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard';
@@ -17,6 +18,8 @@ export interface SyntaxHighlighterProps {
   showLineNumbers?: boolean;
   /** Number of the first line. */
   lineNbr?: number;
+  /** Lines to highlight, in Prism's `data-line` syntax: `1-2, 5`. */
+  highlightLines?: string;
 }
 
 // One object, so that a missing grammar does not highlight on every render.
@@ -32,7 +35,14 @@ const NEW_LINE_EXP = /\n(?!$)/g;
  * carries tokens and line numbers without waiting for hydration.
  */
 const SyntaxHighlighter = (props: SyntaxHighlighterProps) => {
-  const { code, language, grammar = PLAIN, showLineNumbers, lineNbr } = props;
+  const {
+    code,
+    language,
+    grammar = PLAIN,
+    showLineNumbers,
+    lineNbr,
+    highlightLines,
+  } = props;
   const className = `language-${language}${showLineNumbers ? ' line-numbers' : ''}`;
   const preRef = useRef<HTMLPreElement>(null);
   const codeRef = useRef<HTMLElement>(null);
@@ -47,6 +57,11 @@ const SyntaxHighlighter = (props: SyntaxHighlighterProps) => {
     return `${highlighted}<span aria-hidden="true" class="line-numbers-rows">${rows}</span>`;
   }, [code, grammar, showLineNumbers]);
 
+  // The line-highlight plugin of Prism reads the lines and the number of the
+  // first line from the `pre`: `data-line-offset` is the number before it.
+  const dataLine = toDataLine(parseHighlightLines(highlightLines));
+  const dataLineOffset = dataLine ? (lineNbr ?? 1) - 1 : undefined;
+
   const style: CSSProperties | undefined =
     showLineNumbers && lineNbr !== undefined
       ? { counterReset: `linenumber ${lineNbr - 1}` }
@@ -56,11 +71,16 @@ const SyntaxHighlighter = (props: SyntaxHighlighterProps) => {
     // Prism looks the grammar up by the `language-*` class of the code.
     Prism.languages[language] = grammar;
     if (codeRef.current) {
+      // Drops the highlight of the previous lines, which Prism only removes
+      // while the `pre` still asks for one.
+      preRef.current
+        ?.querySelectorAll('.line-highlight')
+        .forEach((line) => line.remove());
       // Attaches the copy-to-clipboard toolbar and measures wrapped lines for
-      // the line-numbers gutter.
-      Prism.highlightElement(codeRef.current);
+      // the line-numbers gutter. Also draws the lines to highlight.
+      highlightElement(codeRef.current);
     }
-  }, [code, language, grammar, showLineNumbers, lineNbr]);
+  }, [code, language, grammar, showLineNumbers, lineNbr, dataLine]);
   // Prism measures the lines when it highlights, and a `pre` that is not
   // displayed yet, as in a closed accordion panel, measures 0.
   useEffect(() => {
@@ -77,7 +97,14 @@ const SyntaxHighlighter = (props: SyntaxHighlighterProps) => {
     return () => observer.disconnect();
   }, [showLineNumbers]);
   return (
-    <pre ref={preRef} className={className} data-start={lineNbr} style={style}>
+    <pre
+      ref={preRef}
+      className={className}
+      data-start={lineNbr}
+      data-line={dataLine}
+      data-line-offset={dataLineOffset}
+      style={style}
+    >
       <code
         ref={codeRef}
         className={`language-${language}`}

@@ -61,4 +61,27 @@ test.describe('Mermaid Diagram', () => {
       page.locator('.block-mermaidBlock .mermaidDiagram svg'),
     ).toContainText('Stop');
   });
+
+  test('draws a kanban board, as Mermaid 11 defines it', async ({
+    page,
+    request,
+  }) => {
+    await createContent(request, {
+      contentType: 'Document',
+      contentId: 'board',
+      contentTitle: 'Board',
+      transition: 'publish',
+      bodyModifier: withBlocks([
+        ploneBlock('mermaidBlock', {
+          code: 'kanban\n  todo[To do]\n    release[Release]\n  done[Done]\n    pele[Pele]',
+        }),
+      ]),
+    });
+
+    await page.goto('/board');
+    const diagram = page.locator('.block-mermaidBlock .mermaidDiagram svg.pele');
+    await expect(diagram).toBeVisible();
+    await expect(diagram).toContainText('Release');
+    await expect(diagram).toContainText('Pele');
+  });
 });

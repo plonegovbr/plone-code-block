@@ -1,5 +1,3 @@
-declare module 'mermaid/dist/mermaid.esm.mjs';
-
 declare module 'prismjs/components/prism-*';
 
 declare module 'prismjs/components/prism-core' {

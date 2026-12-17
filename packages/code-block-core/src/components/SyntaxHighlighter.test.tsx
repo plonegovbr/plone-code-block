@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { render } from '@testing-library/react';
@@ -75,6 +76,96 @@ describe('SyntaxHighlighter', () => {
     );
     expect(container.querySelector('code')?.textContent).toBe(code);
     expect(container.querySelector('.token')).toBeNull();
+  });
+
+  it('highlights the lines it is asked to, by their numbers', () => {
+    const html = renderToStaticMarkup(
+      <SyntaxHighlighter
+        code={code}
+        language="python"
+        grammar={languages.python}
+        showLineNumbers
+        lineNbr={41}
+        highlightLines="42, 43-44"
+      />,
+    );
+    expect(html).toContain('data-line="42,43-44"');
+    expect(html).toContain('data-line-offset="40"');
+  });
+
+  it('starts the offset at 0 without a first line', () => {
+    const html = renderToStaticMarkup(
+      <SyntaxHighlighter
+        code={code}
+        language="python"
+        grammar={languages.python}
+        highlightLines="2"
+      />,
+    );
+    expect(html).toContain('data-line="2"');
+    expect(html).toContain('data-line-offset="0"');
+  });
+
+  it('has no line to highlight unless asked to', () => {
+    const { container } = setup();
+    const pre = container.querySelector('pre');
+    expect(pre?.hasAttribute('data-line')).toBe(false);
+    expect(pre?.hasAttribute('data-line-offset')).toBe(false);
+    expect(container.querySelector('.line-highlight')).toBeNull();
+  });
+
+  it('draws the highlighted lines when another Prism is the global one', () => {
+    // As when Volto's HTML block loads its own `prism-core`, which takes over
+    // the global `Prism` with hooks and plugins of its own.
+    const global = window as unknown as { Prism: unknown };
+    // A module loaded again, out of Node's cache, is a new instance.
+    const require = createRequire(import.meta.url);
+    const path = require.resolve('prismjs/components/prism-core.js');
+    delete require.cache[path];
+    const other = require(path) as typeof Prism;
+    expect(other).not.toBe(Prism);
+    global.Prism = other;
+    try {
+      const { container } = render(
+        <div>
+          <SyntaxHighlighter
+            code={code}
+            language="python"
+            grammar={languages.python}
+            showLineNumbers
+            highlightLines="2"
+          />
+        </div>,
+      );
+      expect(container.querySelectorAll('pre .line-highlight')).toHaveLength(1);
+      // The other Prism is the global one again, with the plugins it lacked.
+      expect(global.Prism).toBe(other);
+      expect(other.plugins.lineHighlight).toBe(Prism.plugins.lineHighlight);
+      // No hook of ours was added to the other Prism.
+      const { hooks } = other as unknown as {
+        hooks: { all: Record<string, unknown[]> };
+      };
+      expect(hooks.all['line-numbers'] ?? []).toHaveLength(0);
+    } finally {
+      global.Prism = Prism;
+    }
+  });
+
+  it('draws the highlighted lines with the line-highlight plugin', () => {
+    const { container } = render(
+      <div>
+        <SyntaxHighlighter
+          code={code}
+          language="python"
+          grammar={languages.python}
+          lineNbr={10}
+          highlightLines="11"
+        />
+      </div>,
+    );
+    const lines = container.querySelectorAll('pre .line-highlight');
+    expect(lines).toHaveLength(1);
+    expect(lines[0].getAttribute('data-start')).toBe('11');
   });
 
   it('adds no line numbers unless asked to', () => {

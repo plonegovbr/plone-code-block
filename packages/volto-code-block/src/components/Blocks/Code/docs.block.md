@@ -14,6 +14,7 @@ The block renders nothing while `code` is empty.
 - `showLineNumbers`: `false` to hide the line numbers. By default they are shown.
 - `wrapLongLines`: `false` to scroll long lines instead of wrapping them. By default they wrap.
 - `lineNbr`: number of the first line, by default `1`. It is used when line numbers are shown.
+- `highlightLines`: the lines to highlight, in the syntax of Prism's line highlight: `5`, `1-5`, `1,4` or `1-2, 5, 9-20`. Spaces are ignored. The numbers are the line numbers the reader sees: with `lineNbr` set to `41`, `42` is the second line of the code. Without a value no line is highlighted.
 - `caption_title`: title of the caption. The caption is only shown when it is set.
 - `caption_description`: text of the caption, below the title. Use `\n` to break lines.
 - `styles`: an object with `align` (`left`, `center` or `right`, by default `center`) and `size` (`s`, `m` or `l`, by default `l`).
@@ -33,6 +34,7 @@ The block renders nothing while `code` is empty.
   "showLineNumbers": true,
   "wrapLongLines": true,
   "lineNbr": 1,
+  "highlightLines": "2, 5-7",
   "caption_title": "Get a user",
   "caption_description": "Uses plone.api.",
   "styles": { "align": "center", "size": "l" }

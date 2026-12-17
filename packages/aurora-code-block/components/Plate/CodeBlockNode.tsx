@@ -12,6 +12,7 @@ import {
 } from 'platejs/react';
 import { getDefaultCodeBlockOptions } from '../../helpers/languages';
 import CopyCodeButton from './CopyCodeButton';
+import { HighlightedLines, useIsHighlightedLine } from './codeBlockLines';
 import LanguageCombobox from './LanguageCombobox';
 import { canFormatLanguage, formatCode } from './formatCode';
 import { getBlockCode, setBlockCode } from './codeBlockTransforms';
@@ -41,7 +42,7 @@ export function CodeBlockElement(props: PlateElementProps<TCodeBlockElement>) {
   const wrapLongLines =
     element.wrapLongLines ?? CODE_BLOCK_DEFAULTS.wrapLongLines;
   const lineNbr = element.lineNbr ?? CODE_BLOCK_DEFAULTS.lineNbr;
-  const { caption_title, caption_description } = element;
+  const { caption_title, caption_description, highlightLines } = element;
 
   const updateNode = (patch: Partial<TCodeBlockElement>) => {
     const path = editor.api.findPath(element);
@@ -266,7 +267,15 @@ export function CodeBlockElement(props: PlateElementProps<TCodeBlockElement>) {
               style={preStyle}
               spellCheck={false}
             >
-              <code className={`language-${language}`}>{children}</code>
+              <code className={`language-${language}`}>
+                <HighlightedLines
+                  highlightLines={highlightLines}
+                  lineNbr={lineNbr}
+                  lines={element.children}
+                >
+                  {children}
+                </HighlightedLines>
+              </code>
             </pre>
           </div>
 
@@ -285,10 +294,15 @@ export function CodeBlockElement(props: PlateElementProps<TCodeBlockElement>) {
 }
 
 export function CodeLineElement(props: PlateElementProps<TCodeLineElement>) {
+  const highlighted = useIsHighlightedLine(props.element);
   return (
     <PlateElement
       {...props}
-      className={[props.className, 'block-codeBlock__line']
+      className={[
+        props.className,
+        'block-codeBlock__line',
+        highlighted && 'block-codeBlock__line--highlighted',
+      ]
         .filter(Boolean)
         .join(' ')}
     />

@@ -83,6 +83,7 @@ export interface CodeBlockInit {
   showLineNumbers?: boolean;
   wrapLongLines?: boolean;
   lineNbr?: number;
+  highlightLines?: string;
   caption_title?: string;
   caption_description?: string;
   blockWidth?: string;

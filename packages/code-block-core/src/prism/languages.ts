@@ -20,6 +20,9 @@ import 'prismjs/components/prism-yaml';
 // They have to be the last ones (at least after markup)
 import 'prismjs/components/prism-jsx';
 import 'prismjs/components/prism-tsx';
+// The Line Highlight plugin comes after the languages: it draws the lines that
+// a `pre` asks for with `data-line`.
+import 'prismjs/plugins/line-highlight/prism-line-highlight';
 
 import type { CodeBlockLanguage, CodeBlockLanguages } from '../types';
 

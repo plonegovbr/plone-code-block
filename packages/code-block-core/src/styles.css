@@ -147,7 +147,8 @@ https://prismjs.com/download.html#themes=prism-twilight&languages=markup+css+cli
   z-index: 0;
   border-top: 1px dashed #545454;
   border-bottom: 1px dashed #545454;
-  margin-top: 0.75em;
+  /* The top padding of the `pre`, which the plugin leaves out. */
+  margin-top: 1em;
   background: hsla(0, 0%, 33%, 0.25);
   background: linear-gradient(
     to right,
@@ -501,6 +502,73 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 }
 
 /*
+ * Highlighted lines. The view has them from Prism's Line Highlight plugin, and
+ * the editor draws bands of the same look. The bands are behind the code: the
+ * `pre` isolates them, so that they are drawn over its background and under
+ * its text. In the light theme the band is lighter than the background, so the
+ * text keeps its contrast. The dark theme's rules are above.
+ */
+.code-block-wrapper pre[data-line],
+.code-block-wrapper.edit pre {
+  position: relative;
+  isolation: isolate;
+}
+
+.code-block-wrapper .line-highlight {
+  position: absolute;
+  right: 0;
+  left: 0;
+  line-height: inherit;
+  pointer-events: none;
+  white-space: pre;
+}
+
+.code-block-wrapper.dark .line-highlight.line-highlight,
+.code-block-wrapper.light .line-highlight.line-highlight {
+  z-index: -1;
+}
+
+.code-block-wrapper.dark .line-highlight.line-highlight {
+  box-shadow: inset 3px 0 0 #8b949e;
+}
+
+.code-block-wrapper.light .line-highlight.line-highlight {
+  border-top: 1px dashed rgba(88, 110, 117, 0.5);
+  border-bottom: 1px dashed rgba(88, 110, 117, 0.5);
+  /* The top padding of the `pre`, which the plugin leaves out. */
+  margin-top: 1em;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.85) 70%,
+    rgba(255, 255, 255, 0)
+  );
+  box-shadow: inset 3px 0 0 #b58900;
+}
+
+.code-block-wrapper.edit .line-highlight.line-highlight {
+  border: 0;
+  margin-top: 0;
+}
+
+.code-block-wrapper.edit.dark .line-highlight.line-highlight {
+  background: hsla(0, 0%, 100%, 0.12);
+  box-shadow: inset 3px 0 0 #8b949e;
+}
+
+.code-block-wrapper.edit.light .line-highlight.line-highlight {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* The editor measures its lines from these markers: they take no room. */
+.code-block-wrapper.edit .line-start,
+.code-block-wrapper.edit .line-end {
+  display: inline-block;
+  width: 0;
+  height: 1lh;
+  vertical-align: top;
+}
+
+/*
  * The rules below come after the themes: some have the same specificity.
  */
 
@@ -575,8 +643,23 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 }
 
 /*
- * Mermaid diagrams fit their block.
+ * Mermaid diagrams fit their block. Pele draws them with the colours and the
+ * font of these variables, here those of Mermaid's default theme, which the
+ * diagrams had before Pele.
  */
+.mermaidDiagram {
+  --pele-bg: #ffffff;
+  --pele-fg: #333333;
+  --pele-fg-on-light: #333333;
+  --pele-muted: #666666;
+  --pele-line: #333333;
+  --pele-surface: #ececff;
+  --pele-surface-alt: #ffffde;
+  --pele-border: #9370db;
+  --pele-accent: #9370db;
+  --pele-font: 'trebuchet ms', verdana, arial, sans-serif;
+}
+
 .mermaidDiagram svg {
   max-width: 100%;
   height: auto;

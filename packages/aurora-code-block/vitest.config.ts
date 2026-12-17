@@ -19,12 +19,9 @@ export default defineConfig({
         'src/styles.css',
       ),
       '@plonegovbr/code-block-core': path.join(coreDir, 'src/index.ts'),
-      // Mermaid and react-gist, which the tests mock, resolved as the core
+      // Pele and react-gist, which the tests mock, resolved as the core
       // resolves them.
-      'mermaid/dist/mermaid.esm.mjs': coreDependency(
-        'mermaid',
-        'dist/mermaid.esm.mjs',
-      ),
+      'pele/lazy': coreDependency('pele', 'dist/esm/lazy.js'),
       'react-gist': coreDependency('react-gist', 'es/index.js'),
     },
   },

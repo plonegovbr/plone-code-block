@@ -114,6 +114,31 @@
           "blockWidth": "narrow",
           "children": [
             {
+              "text": "Kanban board"
+            }
+          ],
+          "type": "h2"
+        },
+        {
+          "@type": "mermaidBlock",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "styles": {
+            "align": "left"
+          },
+          "type": "ploneBlock",
+          "caption_title": "The work on this demo, as a kanban board",
+          "caption_description": "Kanban boards came with Mermaid 11. Pele draws them.",
+          "code": "kanban\n  todo[To do]\n    release[Release the add-ons]\n  review[In review]\n    pr[Pull request for issues 47 and 52]\n  done[Done]\n    highlight[Highlight lines]\n    pele[Render diagrams with Pele]"
+        },
+        {
+          "blockWidth": "narrow",
+          "children": [
+            {
               "text": "The paragraphs after an aligned block show where the next blocks start. The block floats on its side of the column, and the text flows next to it, in Volto and in Plone Aurora."
             }
           ],

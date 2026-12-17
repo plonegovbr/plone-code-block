@@ -1,19 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
-import mermaid from 'mermaid/dist/mermaid.esm.mjs';
+import { renderAsync } from 'pele/lazy';
 import MermaidBlockContent from './MermaidBlockContent';
-import { resetMermaid } from './MermaidDiagram';
+import { resetPele } from './MermaidDiagram';
 
-vi.mock('mermaid/dist/mermaid.esm.mjs', () => ({
-  default: {
-    initialize: vi.fn(),
-    render: vi.fn(async () => ({ svg: '<svg class="diagram"></svg>' })),
-  },
+vi.mock('pele/lazy', () => ({
+  renderAsync: vi.fn(async () => ({ svg: '<svg class="diagram"></svg>' })),
 }));
 
 beforeEach(() => {
   vi.clearAllMocks();
-  resetMermaid();
+  resetPele();
 });
 
 describe('MermaidBlockContent', () => {
@@ -22,13 +19,14 @@ describe('MermaidBlockContent', () => {
     expect(container.innerHTML).toBe('');
   });
 
-  it('leaves rendering the diagram to the block', async () => {
+  it('leaves rendering the diagram to Pele, without links or images', async () => {
     render(<MermaidBlockContent block="a" code="graph TD" />);
-    await waitFor(() => expect(mermaid.render).toHaveBeenCalled());
-    expect(mermaid.initialize).toHaveBeenCalledWith(
-      expect.objectContaining({ startOnLoad: false }),
-    );
-    expect(mermaid.render).toHaveBeenCalledWith('mermaid-a', 'graph TD');
+    await waitFor(() => expect(renderAsync).toHaveBeenCalled());
+    expect(renderAsync).toHaveBeenCalledWith('graph TD', {
+      idPrefix: 'mermaid-a',
+      links: false,
+      images: false,
+    });
   });
 
   it('gives a diagram without a block id an id of its own', async () => {
@@ -38,25 +36,14 @@ describe('MermaidBlockContent', () => {
         <MermaidBlockContent code="graph LR" />
       </>,
     );
-    await waitFor(() => expect(mermaid.render).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(renderAsync).toHaveBeenCalledTimes(2));
     const ids = vi
-      .mocked(mermaid.render)
-      .mock.calls.map((call: unknown[]) => call[0] as string);
+      .mocked(renderAsync)
+      .mock.calls.map((call) => call[1]?.idPrefix as string);
     expect(new Set(ids).size).toBe(2);
     for (const id of ids) {
       expect(id).toMatch(/^mermaid-[\w-]+$/);
     }
-  });
-
-  it('loads Mermaid once for all the diagrams', async () => {
-    render(
-      <>
-        <MermaidBlockContent block="a" code="graph TD" />
-        <MermaidBlockContent block="b" code="graph LR" />
-      </>,
-    );
-    await waitFor(() => expect(mermaid.render).toHaveBeenCalledTimes(2));
-    expect(mermaid.initialize).toHaveBeenCalledTimes(1);
   });
 
   it('shows the diagram and its caption', async () => {
@@ -70,11 +57,11 @@ describe('MermaidBlockContent', () => {
   });
 
   it('draws nothing for an invalid definition', async () => {
-    vi.mocked(mermaid.render).mockRejectedValueOnce(new Error('Parse error'));
+    vi.mocked(renderAsync).mockRejectedValueOnce(new Error('Parse error'));
     const { container } = render(
       <MermaidBlockContent block="a" code="not a diagram" />,
     );
-    await waitFor(() => expect(mermaid.render).toHaveBeenCalled());
+    await waitFor(() => expect(renderAsync).toHaveBeenCalled());
     expect(container.querySelector('.mermaidDiagram')).toBeNull();
   });
 });

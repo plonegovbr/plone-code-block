@@ -22,6 +22,7 @@ const CodeBlockContent = (props: CodeBlockContentProps) => {
     showLineNumbers = CODE_BLOCK_DEFAULTS.showLineNumbers,
     wrapLongLines = CODE_BLOCK_DEFAULTS.wrapLongLines,
     lineNbr = CODE_BLOCK_DEFAULTS.lineNbr,
+    highlightLines,
     caption_title,
     caption_description,
     languages = DEFAULT_LANGUAGES,
@@ -40,6 +41,7 @@ const CodeBlockContent = (props: CodeBlockContentProps) => {
           grammar={getGrammar(languages, language)}
           showLineNumbers={showLineNumbers}
           lineNbr={lineNbr}
+          highlightLines={highlightLines}
         />
       </div>
       {caption_title && (

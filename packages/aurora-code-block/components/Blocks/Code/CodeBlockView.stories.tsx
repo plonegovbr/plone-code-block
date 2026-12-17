@@ -24,6 +24,7 @@ function PlateCodeBlockViewStory({ data }: { data: Data }) {
     showLineNumbers: data.showLineNumbers,
     wrapLongLines: data.wrapLongLines,
     lineNbr: data.lineNbr,
+    highlightLines: data.highlightLines,
     caption_title: data.caption_title,
     caption_description: data.caption_description,
     align: data.styles?.align,
@@ -93,6 +94,24 @@ export const WithLineNumbers: Story = {
 
 export const WithoutLineNumbers: Story = {
   args: withData({ showLineNumbers: false }),
+};
+
+export const HighlightedLines: Story = {
+  args: withData({ highlightLines: '2, 5-7' }),
+};
+
+export const HighlightedLinesLight: Story = {
+  args: withData({ style: 'light', highlightLines: '2, 5-7' }),
+};
+
+/** The code starts at line 41, so 42 is its second line. */
+export const HighlightedLinesFromLine41: Story = {
+  args: withData({
+    code: CODE_JAVASCRIPT,
+    language: 'javascript',
+    lineNbr: 41,
+    highlightLines: '42, 45-47',
+  }),
 };
 
 export const LongLines: Story = {

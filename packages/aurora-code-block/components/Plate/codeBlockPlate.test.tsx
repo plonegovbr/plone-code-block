@@ -31,13 +31,10 @@ import {
   type TMermaidBlockElement,
 } from './types';
 
-vi.mock('mermaid/dist/mermaid.esm.mjs', () => ({
-  default: {
-    initialize: vi.fn(),
-    render: vi.fn(async () => ({
-      svg: '<svg role="img" aria-label="Diagram"><text>Flow</text></svg>',
-    })),
-  },
+vi.mock('pele/lazy', () => ({
+  renderAsync: vi.fn(async () => ({
+    svg: '<svg role="img" aria-label="Diagram"><text>Flow</text></svg>',
+  })),
 }));
 
 const MINIMAL_EDITOR_PLUGINS = [
@@ -120,6 +117,47 @@ describe('Published PlateRenderer (BaseCodeBlockKit)', () => {
     expect(copyBtn).toHaveTextContent('Copied');
   });
 
+  it('highlights the lines it is asked to, by the numbers the reader sees', () => {
+    const node = createCodeBlockElement({
+      code: 'a = 1\nb = 2\nc = 3',
+      language: 'python',
+      lineNbr: 5,
+      highlightLines: '5, 7',
+    });
+
+    const { container } = render(
+      <PlateRenderer
+        editorConfig={{ plugins: BaseCodeBlockKit }}
+        value={[node]}
+      />,
+    );
+
+    const lines = [...container.querySelectorAll('.block-codeBlock__line')];
+    expect(lines.map((line) => line.textContent)).toEqual([
+      'a = 1',
+      'b = 2',
+      'c = 3',
+    ]);
+    expect(
+      lines.map((line) =>
+        line.classList.contains('block-codeBlock__line--highlighted'),
+      ),
+    ).toEqual([true, false, true]);
+  });
+
+  it('highlights no line of a block without highlighted lines', () => {
+    const node = createCodeBlockElement({ code: 'a = 1\nb = 2' });
+    const { container } = render(
+      <PlateRenderer
+        editorConfig={{ plugins: BaseCodeBlockKit }}
+        value={[node]}
+      />,
+    );
+    expect(
+      container.querySelector('.block-codeBlock__line--highlighted'),
+    ).toBeNull();
+  });
+
   it('makes code that scrolls sideways a named region the keyboard reaches', () => {
     const renderCode = (wrapLongLines: boolean) =>
       render(
@@ -170,6 +208,23 @@ describe('Published PlateRenderer (BaseCodeBlockKit)', () => {
 });
 
 describe('Editable Plate CodeBlock and MermaidBlock', () => {
+  it('highlights the lines of the block as it is edited', () => {
+    const node = createCodeBlockElement({
+      code: 'a = 1\nb = 2\nc = 3',
+      language: 'python',
+      lineNbr: 5,
+      highlightLines: '6',
+    });
+
+    const { container } = render(<TestPlateEditor initialValue={[node]} />);
+
+    const highlighted = container.querySelectorAll(
+      '.block-codeBlock__line--highlighted',
+    );
+    expect(highlighted).toHaveLength(1);
+    expect(highlighted[0]).toHaveTextContent('b = 2');
+  });
+
   it('supports inline language search, theme/line-numbers/wrap toggles, and JSON formatting', async () => {
     const onValueChange = vi.fn();
     const node = createCodeBlockElement({

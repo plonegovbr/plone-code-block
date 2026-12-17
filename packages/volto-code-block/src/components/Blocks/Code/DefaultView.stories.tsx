@@ -236,6 +236,60 @@ export const WithoutLineNumbers = {
   },
 };
 
+export const HighlightedLines = {
+  name: '🖍️ Highlighted Lines',
+  args: {
+    language: 'python',
+    style: 'dark',
+    code: codePython,
+    highlightLines: '2, 5-7',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Lines 2 and 5 to 7 are highlighted. The numbers are the ones the reader sees.',
+      },
+    },
+  },
+};
+
+export const HighlightedLinesLight = {
+  name: '🖍️ Highlighted Lines, Light',
+  args: {
+    language: 'python',
+    style: 'light',
+    code: codePython,
+    highlightLines: '2, 5-7',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'The same highlight in the light theme.',
+      },
+    },
+  },
+};
+
+export const HighlightedLinesFromLine41 = {
+  name: '🖍️ Highlighted Lines From Line 41',
+  args: {
+    language: 'javascript',
+    style: 'dark',
+    code: codeJavaScript,
+    lineNbr: 41,
+    highlightLines: '42, 45-47',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The code starts at line 41, so 42 is its second line, and the highlight follows the numbers.',
+      },
+    },
+  },
+};
+
 export const LongLines = {
   name: '📏 Long Lines Wrapped',
   args: {
