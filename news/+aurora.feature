@@ -1,1 +1,0 @@
-Added a Plone Aurora app in `aurora`, which develops `@plonegovbr/aurora-code-block`, with its acceptance tests, its container image in the Docker Compose stack, its CI jobs, and the release of the add-on to npm. @Humanaice

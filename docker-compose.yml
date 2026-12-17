@@ -41,7 +41,7 @@ services:
 
   volto:
     profiles: ["volto"]
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-volto:${STACK_VERSION:-4.1.0}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-volto:${STACK_VERSION:-5.0.0}
     build:
       context: .
       dockerfile: volto/Dockerfile
@@ -65,7 +65,7 @@ services:
 
   aurora:
     profiles: ["aurora"]
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-aurora:${STACK_VERSION:-4.1.0}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-aurora:${STACK_VERSION:-5.0.0}
     build:
       context: .
       dockerfile: aurora/Dockerfile
@@ -88,7 +88,7 @@ services:
       - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-backend:${STACK_VERSION:-4.1.0}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/plonegovbr/plone-code-block}-backend:${STACK_VERSION:-5.0.0}
     build:
       context: .
       dockerfile: backend/Dockerfile

@@ -7,6 +7,96 @@
 -->
 
 <!-- towncrier release notes start -->
+## 5.0.0 (2026-12-17)
+
+### @plonegovbr/volto-code-block
+
+
+#### Feature
+
+- Added a "Highlight lines" setting to the Code block, which highlights lines such as `2, 5-7` in the view and while editing. The numbers are the ones shown, from the starting line number. @ericof [#47](https://github.com/plonegovbr/plone-code-block/issues/47)
+- The Mermaid Diagram block draws its diagrams with Pele instead of mermaid.js: diagram types of Mermaid 11 and 12, such as kanban boards, now work, and the diagrams have Pele's layout. @ericof [#52](https://github.com/plonegovbr/plone-code-block/issues/52)
+
+
+#### Bugfix
+
+- Darkened the colours of the light style and lightened the comments of the dark style, so the highlighted code reaches the 4.5:1 contrast of WCAG AA. @Humanaice 
+- Kept the style of a Code block that has no language when it is edited, instead of switching it to the default style. @Humanaice 
+- Named the frame of an embedded Gist after its caption, or its file, so screen readers tell what it holds. @Humanaice 
+
+
+#### Internal
+
+- Updated the references to the repository, renamed from `volto-code-block` to `plone-code-block`. @ericof [#45](https://github.com/plonegovbr/plone-code-block/issues/45)
+- Moved the add-on to the `plonegovbr/plone-code-block` repository, which releases it with repoplone, and set its `repository` in `package.json`. @Humanaice 
+- Moved the code editor, the syntax highlighting, the Mermaid and Gist views and the Prism themes to `@plonegovbr/code-block-core`, which the add-on now depends on. The layout of the blocks stays in the add-on. @Humanaice 
+- Showed the Volto add-on's stories in the repository's Storybook and configured the Code Block stories' accessibility contrast rule for the Prism themes. @Humanaice 
+
+
+#### Documentation
+
+- Gave the add-on a README of its own, so its npm page describes the add-on instead of the repository. @Humanaice 
+- Linked the README to the documentation, and the Storybook to its new address. @ericof
+
+### @plonegovbr/aurora-code-block
+
+
+#### Feature
+
+- Added a "Highlight lines" setting to the Code block, which highlights lines such as `2, 5-7` in the view and while editing. The numbers are the ones shown, from the starting line number. @ericof [#47](https://github.com/plonegovbr/plone-code-block/issues/47)
+- The Mermaid Diagram block draws its diagrams with Pele instead of mermaid.js: diagram types of Mermaid 11 and 12, such as kanban boards, now work, and the diagrams have Pele's layout. @ericof [#52](https://github.com/plonegovbr/plone-code-block/issues/52)
+- Added `@plonegovbr/aurora-code-block`, with the Code Block, Mermaid Diagram and Gist blocks for Plone Aurora. They store the same data as the blocks of `@plonegovbr/volto-code-block`, so Plone Aurora shows the pages written in Volto as they are. @Humanaice 
+
+
+#### Internal
+
+- Added Storybook stories with play functions and accessibility checks for the Code Block, Mermaid Diagram and Gist blocks. @Humanaice 
+- Added `aurora-addon` to the keywords of `@plonegovbr/aurora-code-block`, so the add-on listings find it. @ericof 
+
+
+#### Documentation
+
+- Linked the Storybook in the README to its new address. @ericof
+
+### @plonegovbr/code-block-core
+
+
+#### Feature
+
+- Added the highlighting of lines: `SyntaxHighlighter` and `CodeEditor` take `highlightLines`, in Prism's `data-line` syntax (`1-2, 5`), numbered as the reader sees the lines, with the Line Highlight plugin in the view and bands behind the code in the editor, in the dark and the light style. @ericof [#47](https://github.com/plonegovbr/plone-code-block/issues/47)
+- Replaced mermaid.js with Pele, a small renderer of Mermaid diagrams without dependencies, which loads each type of diagram as it is drawn. Pele follows the Mermaid 12.1 syntax, with its own layout, coloured with the CSS variables of `.mermaidDiagram`. Diagrams get no links and no images from their definition. @ericof [#52](https://github.com/plonegovbr/plone-code-block/issues/52)
+- Added `@plonegovbr/code-block-core`, the code editor, syntax highlighter, Mermaid diagram, Gist embed and Prism themes shared by the Volto and Plone Aurora add-ons. @Humanaice 
+
+
+#### Documentation
+
+- Added guides and stories for the shared code editor, syntax highlighter, caption and Mermaid components, and fixed the editor's ref callback for React 19. @Humanaice 
+- Fixed the README, which named Mermaid instead of Pele among the dependencies. @ericof 
+- Named the code block of Plone Aurora "Code Block" in the Storybook guides, as the slash menu does, instead of "Code Snippet". @ericof
+
+### Repository
+
+
+#### Feature
+
+- Added a Plone Aurora app in `aurora`, which develops `@plonegovbr/aurora-code-block`, with its acceptance tests, its container image in the Docker Compose stack, its CI jobs, and the release of the add-on to npm. @Humanaice 
+
+
+#### Internal
+
+- Added Code blocks with highlighted lines to the example content of the demo sites, showing snippets of the code that highlights them. @ericof [#47](https://github.com/plonegovbr/plone-code-block/issues/47)
+- Added a kanban board, a type of diagram that mermaid.js 10.8 could not draw, to the Mermaid page of the demo sites. @ericof [#52](https://github.com/plonegovbr/plone-code-block/issues/52)
+- Added a demo backend in `backend`, with a Volto site and a Plone Aurora site that have the same example content: pages with Code, Mermaid Diagram and Gist blocks. `make install` creates them, and the Docker Compose stack runs them with the frontends. @Humanaice 
+- Made the Aurora app's Storybook the repository's Storybook, showing the Volto app's Storybook as a reference, and built and tested both in CI. @Humanaice 
+- Reorganized the repository with repoplone 2: the Volto add-on lives in `packages/`, next to a Volto app in `volto` that develops it. The Makefiles and the CI read their settings from `repository.toml`, and the repository moved to `plonegovbr/plone-code-block`. @Humanaice 
+- Set the publishing mode of the three npm packages to `trusted` in `repository.toml`, as they are published by the release workflow through trusted publishing. @ericof 
+- Updated `repository.toml` to the format of repoplone 2.0.0a4: `[[component]]` tables became `[[app]]`, and the add-ons now give their listing metadata (description, documentation, keywords and screenshots) in the file. @ericof 
+
+
+#### Documentation
+
+- Added the Sphinx documentation of the project, published on GitHub Pages with the Storybook, which moves to `/storybook/`. The screenshots moved to `docs/docs/_static/screenshots/`. @ericof 
+- Named the code block of Plone Aurora "Code Block" everywhere, as the slash menu does, instead of "Code Snippet". @ericof
 
 ## 4.1.0 (2026-11-02)
 

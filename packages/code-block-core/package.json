@@ -1,6 +1,6 @@
 {
   "name": "@plonegovbr/code-block-core",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Host-neutral code editor, syntax highlighter, Mermaid diagram and GitHub Gist components shared by the Volto and Plone Aurora code block add-ons.",
   "license": "MIT",
   "type": "module",

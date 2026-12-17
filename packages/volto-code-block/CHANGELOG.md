@@ -8,6 +8,35 @@
 
 <!-- towncrier release notes start -->
 
+## 5.0.0 (2026-12-17)
+
+
+### Feature
+
+- Added a "Highlight lines" setting to the Code block, which highlights lines such as `2, 5-7` in the view and while editing. The numbers are the ones shown, from the starting line number. @ericof [#47](https://github.com/plonegovbr/plone-code-block/issues/47)
+- The Mermaid Diagram block draws its diagrams with Pele instead of mermaid.js: diagram types of Mermaid 11 and 12, such as kanban boards, now work, and the diagrams have Pele's layout. @ericof [#52](https://github.com/plonegovbr/plone-code-block/issues/52)
+
+
+### Bugfix
+
+- Darkened the colours of the light style and lightened the comments of the dark style, so the highlighted code reaches the 4.5:1 contrast of WCAG AA. @Humanaice 
+- Kept the style of a Code block that has no language when it is edited, instead of switching it to the default style. @Humanaice 
+- Named the frame of an embedded Gist after its caption, or its file, so screen readers tell what it holds. @Humanaice 
+
+
+### Internal
+
+- Updated the references to the repository, renamed from `volto-code-block` to `plone-code-block`. @ericof [#45](https://github.com/plonegovbr/plone-code-block/issues/45)
+- Moved the add-on to the `plonegovbr/plone-code-block` repository, which releases it with repoplone, and set its `repository` in `package.json`. @Humanaice 
+- Moved the code editor, the syntax highlighting, the Mermaid and Gist views and the Prism themes to `@plonegovbr/code-block-core`, which the add-on now depends on. The layout of the blocks stays in the add-on. @Humanaice 
+- Showed the Volto add-on's stories in the repository's Storybook and configured the Code Block stories' accessibility contrast rule for the Prism themes. @Humanaice 
+
+
+### Documentation
+
+- Gave the add-on a README of its own, so its npm page describes the add-on instead of the repository. @Humanaice 
+- Linked the README to the documentation, and the Storybook to its new address. @ericof 
+
 ## 4.1.0 (2026-11-02)
 
 
