@@ -143,20 +143,28 @@ test.describe('Code Block', () => {
     const pre = page.locator('.code-toolbar pre');
     await expect(pre).toHaveAttribute('data-line', '42,44');
     await expect(pre).toHaveAttribute('data-line-offset', '40');
-    const highlights = pre.locator('.line-highlight');
-    await expect(highlights).toHaveCount(2);
-    const rows = pre.locator('.line-numbers-rows > span');
-    for (const [highlight, row] of [
-      [0, 1],
-      [1, 3],
-    ]) {
-      const highlightBox = await highlights.nth(highlight).boundingBox();
-      const rowBox = await rows.nth(row).boundingBox();
-      if (!highlightBox || !rowBox) {
-        throw new Error('The highlighted lines are not rendered');
-      }
-      expect(Math.abs(highlightBox.y - rowBox.y)).toBeLessThan(2);
-    }
+    await expect(pre.locator('.line-highlight')).toHaveCount(2);
+    // Each highlight starts with its line, the 2nd and the 4th. Both are
+    // measured at once: the page may still move after saving.
+    await expect
+      .poll(() =>
+        pre.evaluate((element) => {
+          const top = (selector: string, index: number) =>
+            element.querySelectorAll(selector)[index].getBoundingClientRect()
+              .top;
+          return [
+            [0, 1],
+            [1, 3],
+          ].map(
+            ([highlight, row]) =>
+              Math.abs(
+                top('.line-highlight', highlight) -
+                  top('.line-numbers-rows > span', row),
+              ) < 2,
+          );
+        }),
+      )
+      .toEqual([true, true]);
   });
 
   for (const style of ['dark', 'light']) {
