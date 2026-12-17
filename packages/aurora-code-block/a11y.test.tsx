@@ -18,13 +18,10 @@ import {
   createMermaidBlockElement,
 } from './components/Plate/codeBlockTransforms';
 
-vi.mock('mermaid/dist/mermaid.esm.mjs', () => ({
-  default: {
-    initialize: vi.fn(),
-    render: vi.fn(async () => ({
-      svg: '<svg role="img" aria-label="Diagram"></svg>',
-    })),
-  },
+vi.mock('pele/lazy', () => ({
+  renderAsync: vi.fn(async () => ({
+    svg: '<svg role="img" aria-label="Diagram"></svg>',
+  })),
 }));
 
 vi.mock('react-gist', () => ({

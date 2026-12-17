@@ -46,4 +46,32 @@ test.describe('Mermaid Block', () => {
       'data-processed',
     );
   });
+
+  test('A kanban board is drawn, as Mermaid 11 defines it', async ({
+    page,
+    request,
+  }) => {
+    await createContent(request, {
+      contentType: 'Document',
+      contentId: 'board',
+      contentTitle: 'Board',
+      bodyModifier: (body) => ({
+        ...body,
+        blocks: {
+          title: { '@type': 'title' },
+          board: {
+            '@type': 'mermaidBlock',
+            code: 'kanban\n  todo[To do]\n    release[Release]\n  done[Done]\n    pele[Pele]',
+          },
+        },
+        blocks_layout: { items: ['title', 'board'] },
+      }),
+    });
+
+    await page.goto('/board');
+    const diagram = page.locator('.mermaidDiagram svg.pele');
+    await expect(diagram).toBeVisible();
+    await expect(diagram).toContainText('Release');
+    await expect(diagram).toContainText('Pele');
+  });
 });

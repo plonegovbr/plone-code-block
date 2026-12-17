@@ -31,13 +31,10 @@ import {
   type TMermaidBlockElement,
 } from './types';
 
-vi.mock('mermaid/dist/mermaid.esm.mjs', () => ({
-  default: {
-    initialize: vi.fn(),
-    render: vi.fn(async () => ({
-      svg: '<svg role="img" aria-label="Diagram"><text>Flow</text></svg>',
-    })),
-  },
+vi.mock('pele/lazy', () => ({
+  renderAsync: vi.fn(async () => ({
+    svg: '<svg role="img" aria-label="Diagram"><text>Flow</text></svg>',
+  })),
 }));
 
 const MINIMAL_EDITOR_PLUGINS = [

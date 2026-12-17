@@ -1,0 +1,1 @@
+Replaced mermaid.js with Pele, a small renderer of Mermaid diagrams without dependencies, which loads each type of diagram as it is drawn. Pele follows the Mermaid 12.1 syntax, with its own layout, coloured with the CSS variables of `.mermaidDiagram`. Diagrams get no links and no images from their definition. @ericof

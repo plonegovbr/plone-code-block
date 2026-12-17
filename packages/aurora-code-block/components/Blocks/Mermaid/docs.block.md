@@ -4,7 +4,7 @@ title: Mermaid Diagram
 document_model: plone.plate
 ---
 
-A native Plate block that draws a diagram (flowchart, sequence diagram, class diagram, pie chart, etc.) from its [Mermaid](https://mermaid.js.org/) definition, with live preview in the editor and an optional caption. Each line of the Mermaid source is a `codeBlockLine` element.
+A native Plate block that draws a diagram (flowchart, sequence diagram, class diagram, pie chart, etc.) from its [Mermaid](https://mermaid.js.org/) definition, with live preview in the editor and an optional caption. Each line of the Mermaid source is a `codeBlockLine` element. [Pele](https://pele.run/) draws the diagram in the browser, following the Mermaid 12.1 syntax, with no links and no images from the definition.
 
 ### Fields
 

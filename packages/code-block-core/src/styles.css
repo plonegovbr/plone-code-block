@@ -643,8 +643,23 @@ https://prismjs.com/download.html#themes=prism-solarizedlight&languages=markup+c
 }
 
 /*
- * Mermaid diagrams fit their block.
+ * Mermaid diagrams fit their block. Pele draws them with the colours and the
+ * font of these variables, here those of Mermaid's default theme, which the
+ * diagrams had before Pele.
  */
+.mermaidDiagram {
+  --pele-bg: #ffffff;
+  --pele-fg: #333333;
+  --pele-fg-on-light: #333333;
+  --pele-muted: #666666;
+  --pele-line: #333333;
+  --pele-surface: #ececff;
+  --pele-surface-alt: #ffffde;
+  --pele-border: #9370db;
+  --pele-accent: #9370db;
+  --pele-font: 'trebuchet ms', verdana, arial, sans-serif;
+}
+
 .mermaidDiagram svg {
   max-width: 100%;
   height: auto;

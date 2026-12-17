@@ -18,8 +18,8 @@ export interface MermaidBlockContentProps
  */
 const MermaidBlockContent = (props: MermaidBlockContentProps) => {
   const { block, code, caption_title, caption_description } = props;
-  // Mermaid finds the diagram by its id in CSS selectors: keep the characters
-  // a selector takes as they are.
+  // The id prefixes the ids in the diagram's SVG, which take letters, digits,
+  // `-` and `_` only.
   const ownId = useId().replace(/[^\w-]/g, '');
   if (!code) {
     return null;

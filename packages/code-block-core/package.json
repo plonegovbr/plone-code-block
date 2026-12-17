@@ -57,7 +57,7 @@
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
-    "mermaid": "10.8.0",
+    "pele": "1.13.0",
     "prismjs": "1.30.0",
     "react-gist": "1.2.4"
   },
