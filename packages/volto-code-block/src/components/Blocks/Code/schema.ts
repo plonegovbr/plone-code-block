@@ -32,6 +32,14 @@ const messages = defineMessages({
     id: 'Starting Line Number',
     defaultMessage: 'Starting Line Number',
   },
+  highlightLines: {
+    id: 'Highlight lines',
+    defaultMessage: 'Highlight lines',
+  },
+  highlightLinesDescription: {
+    id: 'Line numbers or ranges, such as 1-2, 5, 9-20',
+    defaultMessage: 'Line numbers or ranges, such as 1-2, 5, 9-20',
+  },
   caption_title: {
     id: 'Title',
     defaultMessage: 'Title',
@@ -75,6 +83,7 @@ export const codeSchema = (
           'showLineNumbers',
           'wrapLongLines',
           'lineNbr',
+          'highlightLines',
         ],
       },
       {
@@ -112,6 +121,12 @@ export const codeSchema = (
         type: 'integer',
         minimum: 1,
         default: 1,
+      },
+      highlightLines: {
+        title: props.intl.formatMessage(messages.highlightLines),
+        description: props.intl.formatMessage(
+          messages.highlightLinesDescription,
+        ),
       },
       caption_title: {
         title: props.intl.formatMessage(messages.caption_title),

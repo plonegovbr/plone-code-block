@@ -7,6 +7,12 @@ export {
   languages,
 } from './prism/languages';
 export { addLineMarkers } from './helpers/lineNumbers';
+export {
+  isHighlighted,
+  parseHighlightLines,
+  toDataLine,
+} from './helpers/highlightLines';
+export type { LineRange } from './helpers/highlightLines';
 export { CODE_BLOCK_DEFAULTS, CODE_STYLES } from './helpers/styles';
 export type { CodeStyle } from './helpers/styles';
 export type {

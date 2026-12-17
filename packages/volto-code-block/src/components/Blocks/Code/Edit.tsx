@@ -39,6 +39,7 @@ const CodeBlockEdit: React.FC<CodeBlockEditProps> = (props) => {
     caption_description,
     lineNbr = 1,
     showLineNumbers = true,
+    highlightLines,
   } = data;
   const handleChange = (code: string) => {
     setCode(code);
@@ -56,6 +57,7 @@ const CodeBlockEdit: React.FC<CodeBlockEditProps> = (props) => {
           codeStyle={style}
           showLineNumbers={showLineNumbers}
           lineNbr={lineNbr}
+          highlightLines={highlightLines}
           aria-label={intl.formatMessage(messages.code)}
         />
         {caption_title && (

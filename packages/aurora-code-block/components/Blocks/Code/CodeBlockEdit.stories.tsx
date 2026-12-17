@@ -34,6 +34,7 @@ function PlateCodeBlockEditStory({ data, onChangeCode }: Props) {
     showLineNumbers: data.showLineNumbers,
     wrapLongLines: data.wrapLongLines,
     lineNbr: data.lineNbr,
+    highlightLines: data.highlightLines,
     caption_title: data.caption_title,
     caption_description: data.caption_description,
   });
@@ -50,6 +51,7 @@ function PlateCodeBlockEditStory({ data, onChangeCode }: Props) {
       data.showLineNumbers,
       data.wrapLongLines,
       data.lineNbr,
+      data.highlightLines,
     ],
   );
 
@@ -114,5 +116,23 @@ export const Light: Story = {
 export const WithoutLineNumbers: Story = {
   args: {
     data: { ...meta.args.data, code: CODE_PYTHON, showLineNumbers: false },
+  },
+};
+
+/** The lines 2 and 5 to 7 are highlighted, in the editor too. */
+export const HighlightedLines: Story = {
+  args: {
+    data: { ...meta.args.data, code: CODE_PYTHON, highlightLines: '2, 5-7' },
+  },
+};
+
+export const HighlightedLinesLight: Story = {
+  args: {
+    data: {
+      ...meta.args.data,
+      code: CODE_PYTHON,
+      style: 'light',
+      highlightLines: '2, 5-7',
+    },
   },
 };

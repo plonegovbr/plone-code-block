@@ -65,6 +65,11 @@ msgstr "Bloco Gist"
 msgid "Gist Id"
 msgstr "Id do Gist"
 
+#. Default: "Highlight lines"
+#: components/Blocks/Code/schema
+msgid "Highlight lines"
+msgstr "Destacar linhas"
+
 #. Default: "Language"
 #: components/Blocks/Code/schema
 msgid "Language"
@@ -79,6 +84,11 @@ msgstr "Esquerda"
 #: components/Blocks/Code/styles
 msgid "Light"
 msgstr "Claro"
+
+#. Default: "Line numbers or ranges, such as 1-2, 5, 9-20"
+#: components/Blocks/Code/schema
+msgid "Line numbers or ranges, such as 1-2, 5, 9-20"
+msgstr "Números ou intervalos de linhas, como 1-2, 5, 9-20"
 
 #. Default: "Mermaid Diagram"
 #: components/Blocks/Mermaid/schema

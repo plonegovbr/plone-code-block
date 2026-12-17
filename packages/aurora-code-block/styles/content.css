@@ -230,6 +230,20 @@
   color: #6b7f86;
 }
 
+/*
+ * Highlighted lines: a band across the whole line, behind its text, in either
+ * theme. The band is translucent, so the code stays readable.
+ */
+:where(.code-block-wrapper .block-codeBlock__line--highlighted) {
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 3px 0 0 #8b949e;
+}
+
+:where(.code-block-wrapper.light .block-codeBlock__line--highlighted) {
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 3px 0 0 #b58900;
+}
+
 /* Published Mermaid hides its Slate source lines while keeping Slate's tree intact. */
 :where(.block-mermaidBlock__source) {
   display: none;

@@ -65,6 +65,41 @@ describe('CodeEditor', () => {
     expect(onValueChange).toHaveBeenCalledWith('print(1)');
   });
 
+  it('bands the highlighted lines, numbered from the first line', () => {
+    const { container } = render(
+      <Controlled
+        initial={'a\nb\nc'}
+        showLineNumbers
+        lineNbr={10}
+        highlightLines="11, 12"
+      />,
+    );
+    const bands = container.querySelectorAll('pre .line-highlight');
+    expect(bands).toHaveLength(2);
+    expect(bands[0].getAttribute('style')).toContain('lh');
+    expect(bands[0].getAttribute('style')).toContain('calc(10px + 1lh)');
+    expect(bands[1].getAttribute('style')).toContain('calc(10px + 2lh)');
+  });
+
+  it('bands the highlighted lines when the first line is a string', () => {
+    // Volto's number widget stores what was typed, as a string.
+    const { container } = render(
+      <Controlled
+        initial={'a\nb\nc'}
+        lineNbr={'41' as unknown as number}
+        highlightLines="42"
+      />,
+    );
+    const bands = container.querySelectorAll('pre .line-highlight');
+    expect(bands).toHaveLength(1);
+    expect(bands[0].getAttribute('style')).toContain('calc(10px + 1lh)');
+  });
+
+  it('bands no line unless some are highlighted', () => {
+    const { container } = render(<Controlled initial="a\nb" />);
+    expect(container.querySelector('.line-highlight')).toBeNull();
+  });
+
   it('highlights code without a grammar as plain text', () => {
     const { container } = render(
       <CodeEditor value="<b>" onValueChange={() => {}} language="cobol" />,

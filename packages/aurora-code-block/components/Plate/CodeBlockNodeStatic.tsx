@@ -13,6 +13,7 @@ import {
   getLanguages,
 } from '../../helpers/languages';
 import CopyCodeButton from './CopyCodeButton';
+import { HighlightedLines, useIsHighlightedLine } from './codeBlockLines';
 import { getBlockCode } from './codeBlockTransforms';
 import type {
   TCodeBlockElement,
@@ -39,7 +40,7 @@ export function CodeBlockElementStatic(
   const wrapLongLines =
     element.wrapLongLines ?? CODE_BLOCK_DEFAULTS.wrapLongLines;
   const lineNbr = element.lineNbr ?? CODE_BLOCK_DEFAULTS.lineNbr;
-  const { caption_title, caption_description } = element;
+  const { caption_title, caption_description, highlightLines } = element;
 
   const languages = getLanguages();
   const languageLabel = languages[language]?.label ?? language;
@@ -86,7 +87,15 @@ export function CodeBlockElementStatic(
                 }),
               })}
             >
-              <code className={`language-${language}`}>{children}</code>
+              <code className={`language-${language}`}>
+                <HighlightedLines
+                  highlightLines={highlightLines}
+                  lineNbr={lineNbr}
+                  lines={element.children}
+                >
+                  {children}
+                </HighlightedLines>
+              </code>
             </pre>
           </div>
 
@@ -102,10 +111,15 @@ export function CodeBlockElementStatic(
 export function CodeLineElementStatic(
   props: SlateElementProps<TCodeLineElement>,
 ) {
+  const highlighted = useIsHighlightedLine(props.element);
   return (
     <SlateElement
       {...props}
-      className={[props.className, 'block-codeBlock__line']
+      className={[
+        props.className,
+        'block-codeBlock__line',
+        highlighted && 'block-codeBlock__line--highlighted',
+      ]
         .filter(Boolean)
         .join(' ')}
     />

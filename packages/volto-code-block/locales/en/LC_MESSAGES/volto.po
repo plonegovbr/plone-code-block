@@ -65,6 +65,11 @@ msgstr ""
 msgid "Gist Id"
 msgstr ""
 
+#. Default: "Highlight lines"
+#: components/Blocks/Code/schema
+msgid "Highlight lines"
+msgstr ""
+
 #. Default: "Language"
 #: components/Blocks/Code/schema
 msgid "Language"
@@ -78,6 +83,11 @@ msgstr ""
 #. Default: "Light"
 #: components/Blocks/Code/styles
 msgid "Light"
+msgstr ""
+
+#. Default: "Line numbers or ranges, such as 1-2, 5, 9-20"
+#: components/Blocks/Code/schema
+msgid "Line numbers or ranges, such as 1-2, 5, 9-20"
 msgstr ""
 
 #. Default: "Mermaid Diagram"

@@ -1,0 +1,1 @@
+Added the highlighting of lines: `SyntaxHighlighter` and `CodeEditor` take `highlightLines`, in Prism's `data-line` syntax (`1-2, 5`), numbered as the reader sees the lines, with the Line Highlight plugin in the view and bands behind the code in the editor, in the dark and the light style. @ericof

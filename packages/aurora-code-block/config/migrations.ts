@@ -48,6 +48,7 @@ export const migrateVoltoCodeBlockToPlate = (
   const showLineNumbers = asBoolean(block.showLineNumbers);
   const wrapLongLines = asBoolean(block.wrapLongLines);
   const lineNbr = asNumber(block.lineNbr);
+  const highlightLines = asString(block.highlightLines);
   const caption_title = asString(block.caption_title);
   const caption_description = asString(block.caption_description);
   const blockWidth = asString(block.blockWidth);
@@ -62,6 +63,7 @@ export const migrateVoltoCodeBlockToPlate = (
       ...(showLineNumbers !== undefined && { showLineNumbers }),
       ...(wrapLongLines !== undefined && { wrapLongLines }),
       ...(lineNbr !== undefined && { lineNbr }),
+      ...(highlightLines && { highlightLines }),
       ...(caption_title && { caption_title }),
       ...(caption_description && { caption_description }),
       ...(blockWidth && { blockWidth }),

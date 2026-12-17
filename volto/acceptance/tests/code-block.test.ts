@@ -111,6 +111,107 @@ test.describe('Code Block', () => {
     });
   }
 
+  test('As editor I can highlight lines', async ({ page }) => {
+    await editDocument(page, '/document');
+    await addTextBlock(page, 'codeBlock');
+
+    // The second line is long enough to wrap.
+    await page
+      .locator('.code-block-wrapper.edit textarea')
+      .fill(`a = 1\nb = "${'x'.repeat(300)}"\nc = 3\nd = 4`);
+    await page.locator('#field-lineNbr').fill('41');
+    await page.locator('#field-highlightLines').fill('42, 44');
+
+    // The numbers are the ones the reader sees: 42 is the second line.
+    const bands = page.locator('.code-block-wrapper.edit .line-highlight');
+    await expect(bands).toHaveCount(2);
+    const boxes = await bands.evaluateAll((elements) =>
+      elements.map((element) => element.getBoundingClientRect().toJSON()),
+    );
+    const numbers = page.locator('.code-block-wrapper.edit .line-number');
+    const lines = await numbers.evaluateAll((elements) =>
+      elements.map((element) => element.getBoundingClientRect().y),
+    );
+    expect(Math.abs(boxes[0].y - lines[1])).toBeLessThan(2);
+    expect(Math.abs(boxes[1].y - lines[3])).toBeLessThan(2);
+    // The band of the wrapped line covers all of its rows.
+    expect(boxes[0].height).toBeGreaterThan(1.5 * boxes[1].height);
+    expect(Math.abs(boxes[0].y + boxes[0].height - lines[2])).toBeLessThan(2);
+
+    await save(page);
+
+    const pre = page.locator('.code-toolbar pre');
+    await expect(pre).toHaveAttribute('data-line', '42,44');
+    await expect(pre).toHaveAttribute('data-line-offset', '40');
+    const highlights = pre.locator('.line-highlight');
+    await expect(highlights).toHaveCount(2);
+    const rows = pre.locator('.line-numbers-rows > span');
+    for (const [highlight, row] of [
+      [0, 1],
+      [1, 3],
+    ]) {
+      const highlightBox = await highlights.nth(highlight).boundingBox();
+      const rowBox = await rows.nth(row).boundingBox();
+      if (!highlightBox || !rowBox) {
+        throw new Error('The highlighted lines are not rendered');
+      }
+      expect(Math.abs(highlightBox.y - rowBox.y)).toBeLessThan(2);
+    }
+  });
+
+  for (const style of ['dark', 'light']) {
+    test(`The highlighted lines show in the ${style} theme`, async ({
+      page,
+      request,
+    }) => {
+      await createContent(request, {
+        contentType: 'Document',
+        contentId: `highlight-${style}`,
+        contentTitle: `Highlight ${style}`,
+        bodyModifier: (body) => ({
+          ...body,
+          blocks: {
+            title: { '@type': 'title' },
+            code: {
+              '@type': 'codeBlock',
+              code: 'a = 1\nb = 2\nc = 3',
+              language: 'python',
+              showLineNumbers: true,
+              highlightLines: '2',
+              style,
+            },
+          },
+          blocks_layout: { items: ['title', 'code'] },
+        }),
+      });
+
+      // A highlight has a background of its own, unlike the other lines.
+      await page.goto(`/highlight-${style}`);
+      const view = page.locator(
+        `.code-block-wrapper.${style} pre .line-highlight`,
+      );
+      await expect(view).toHaveCount(1);
+      const viewBackground = await view.evaluate((element) => {
+        const css = getComputedStyle(element);
+        return `${css.backgroundColor} ${css.backgroundImage}`;
+      });
+      expect(viewBackground).not.toBe('rgba(0, 0, 0, 0) none');
+      // The band is under the text, which keeps its contrast.
+      await expect(view).toHaveCSS('z-index', '-1');
+      await expect(
+        page.locator(`.code-block-wrapper.${style} pre[data-line]`),
+      ).toHaveCSS('isolation', 'isolate');
+
+      await editDocument(page, `/highlight-${style}`);
+      const band = page.locator(
+        `.code-block-wrapper.edit.${style} .line-highlight`,
+      );
+      await expect(band).toHaveCount(1);
+      await expect(band).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(band).toHaveCSS('z-index', '-1');
+    });
+  }
+
   test('The line numbers survive a full load', async ({ page }) => {
     await editDocument(page, '/document');
     await addTextBlock(page, 'codeBlock');
